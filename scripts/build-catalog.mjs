@@ -272,7 +272,7 @@ batchesFor('question_family_aliases',['alias_family_id','family_id'],aliases);
 const catalogColumns=['id','family_id','type','difficulty','category','prompt_fingerprint','content_json','selection_key','pool','enabled'];
 batchesFor('question_catalog',catalogColumns,[...retiredRows,...activeRows].map(row=>catalogColumns.map(column=>row[column])));
 const version=digest(catalog.map(row=>row.question));
-const updatedAt=schoolCatalog.length?'2026-11-26T00:00:00Z':day;
+const updatedAt=new Date(Math.max(Date.parse(day),...schoolCatalog.map(({question})=>Date.parse(question.provenance.reviewedAt)))).toISOString();
 const sourceName='Wikidata (CC0) + eigene Wissensfragen';
 batchesFor('question_catalog_meta',['key','value'],[['updatedAt',updatedAt],['sourceFactCount',String(facts.length+schoolCatalog.length)],['source',sourceName],['version',version]]);
 await mkdir(resolve(root,'content'),{recursive:true});

@@ -130,7 +130,7 @@ assert.match(query('#daily-mode-note').textContent,/BEREITS FESTGELEGT: MEHR/);
 assert.match(query('#daily-mode-note').textContent,/Diese Runde bleibt für alle gleich/);
 assert.match(query('#daily-mode-note').textContent,/Neue Tagesrunden werden gemischt/);
 execute('instructions()');
-assert.match(query('#main').innerHTML,/bunter Mix aus Allgemeinwissen, Mengenvergleichen und Zeitfragen/);
+assert.match(query('#main').innerHTML,/verständliche Schulfragen mit Kultur- und Alltagswissen/);
 assert.ok(!query('#main').innerHTML.includes('Der Modus wechselt täglich'));
 assert.equal(execute("modeInfo('mix').label"),'Mix','free course labels are unchanged');
 assert.match(query('#main').innerHTML,/genau 3 leichte, 4 mittelschwere und 3 schwere Fragen in dieser Reihenfolge/);
@@ -359,3 +359,21 @@ assert.match(query('#main').innerHTML,/data-level="1">LEICHT<\/span>/,'daily dif
 execute('instructions()');
 assert.match(query('#main').innerHTML,/unter 3.000 m leicht, ab 3.000 m mittel und ab 6.000 m schwer/);
 assert.ok(!query('#main').innerHTML.includes('auch früher Vertiefungen'));
+
+// Reading allowance is visible and follows the immutable server timer.
+setRun({timeLimitMs:46000,deadline:Date.now()+46000,readingBonusMs:24000});
+assert.match(query('#main').innerHTML,/\+24 s Lesezeit/);
+assert.equal(execute('run.timeLimitMs'),46000);
+setRun({readingBonusMs:0});
+assert.ok(!query('#main').innerHTML.includes('reading-time-note'));
+execute("screen='home';version++;selectedMode='mix';");
+handler=()=>({questions:12000,families:10000,remainingFreeFamilies:9000,mixQuestions:300,mixFamilies:300,remainingMixFamilies:280});
+await execute('loadCatalog(version)');
+assert.match(query('#catalog-note').innerHTML,/300 Schul- und Wissensfragen im Mix/);
+assert.match(query('#catalog-note').innerHTML,/280 ungesehene Mix-Fragen/);
+assert.ok(!query('#catalog-note').innerHTML.includes('10.000'));
+execute("selectedMode='common';renderCatalog(catalogData)");
+assert.match(query('#catalog-note').innerHTML,/10\.000 verschiedene Fragen/);
+execute('instructions()');
+assert.match(query('#main').innerHTML,/bis zu 35 Sekunden zusätzliche Lesezeit/);
+assert.match(query('#main').innerHTML,/höchstens 60 Sekunden/);

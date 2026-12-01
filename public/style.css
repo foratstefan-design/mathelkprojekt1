@@ -750,3 +750,6 @@ body[data-screen="feedback"] #hud-condition{position:absolute;width:1px;height:1
 @media(max-width:1100px){
  body[data-screen="question"] #alt-rail,body[data-screen="feedback"] #alt-rail{display:none}
 }
+
+/* The reading allowance is part of the frozen server timer, not a second clock. */
+.reading-time-note{color:var(--cyan);font-weight:500;white-space:normal}

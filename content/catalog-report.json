@@ -1,14 +1,14 @@
 {
-  "version": "00bfff0d48beccd26d967075aef55dab72e83a32c585bc1795af01122a9b69a4",
+  "version": "aa122bd66503455f1ab4b4a853c550cfae2af9601040b2eb6fa8667f0ee451e4",
   "source": "Wikidata (CC0) + eigene Wissensfragen",
-  "updatedAt": "2026-11-26T00:00:00Z",
+  "updatedAt": "2026-12-01T00:00:00.000Z",
   "downloadedFacts": 19136,
   "acceptedFacts": 14778,
-  "sourceFactsUsed": 15242,
+  "sourceFactsUsed": 15314,
   "wikidataFactsUsed": 14657,
-  "schoolQuestions": 360,
+  "schoolQuestions": 432,
   "curatedQuestions": 225,
-  "authoredQuestions": 585,
+  "authoredQuestions": 657,
   "schoolSubjects": [
     "Biologie",
     "Chemie",
@@ -29,52 +29,52 @@
     "Religionen & Weltanschauungen",
     "Sport"
   ],
-  "questions": 11360,
-  "families": 9419,
+  "questions": 11432,
+  "families": 9491,
   "retiredQuestions": 54,
-  "freeFamilies": 8164,
-  "dailyFamilies": 1255,
+  "freeFamilies": 8203,
+  "dailyFamilies": 1288,
   "types": {
     "common": 1716,
     "earlier": 225,
-    "general": 7478,
+    "general": 7550,
     "later": 225,
     "rare": 1716
   },
   "difficulties": {
-    "1": 681,
-    "2": 6917,
-    "3": 3762
+    "1": 705,
+    "2": 6941,
+    "3": 3786
   },
   "categories": {
     "Alltagswissenschaft": 30,
     "Bauwerkshöhen": 16,
-    "Biologie": 36,
-    "Chemie": 36,
-    "Deutsch": 36,
-    "Englisch": 30,
+    "Biologie": 45,
+    "Chemie": 45,
+    "Deutsch": 45,
+    "Englisch": 39,
     "Erdkunde": 36,
     "Film": 673,
     "Flächen": 1970,
     "Geografie": 5983,
-    "Geschichte": 33,
+    "Geschichte": 42,
     "Gründungen": 206,
     "Informatik": 39,
     "Kultur": 385,
     "Kunst": 30,
     "Literatur": 141,
     "Längen": 98,
-    "Mathematik": 39,
+    "Mathematik": 48,
     "Meereshöhen": 1348,
     "Musik": 45,
-    "Physik": 39,
-    "Politik & Wirtschaft": 36,
+    "Physik": 48,
+    "Politik & Wirtschaft": 45,
     "Religionen & Weltanschauungen": 45,
     "Sport": 30
   },
   "pools": {
-    "daily": 2235,
-    "free": 9125
+    "daily": 2268,
+    "free": 9164
   },
   "legacyAliases": 49,
   "rejected": {
@@ -84,7 +84,7 @@
     "notEnoughDistractors": 0,
     "leftoverComparisonFacts": 54
   },
-  "importBatches": 537,
+  "importBatches": 540,
   "largestBatchBytes": 185024,
   "sourceSnapshotSha256": "f59c29229702b0d3fcc08f7b50364c55f2bfae4f2e9628d6c25940cbd7fccae9"
 }

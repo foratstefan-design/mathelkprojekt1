@@ -112,12 +112,12 @@
     "category": "Religionen & Weltanschauungen",
     "basis": "curated",
     "difficulty": 1,
-    "prompt": "Zu welcher Religion gehört ein Gurdwara als Versammlungs- und Gebetsstätte?",
+    "prompt": "Wie heißt ein Gebets- und Versammlungshaus im Sikhismus?",
     "answers": [
-      "Zum Sikhismus",
-      "Zum Judentum",
-      "Zum Islam",
-      "Zum Buddhismus"
+      "Gurdwara",
+      "Synagoge",
+      "Moschee",
+      "Kathedrale"
     ],
     "explanation": "Ein Gurdwara ist eine religiöse und gemeinschaftliche Stätte des Sikhismus. Dort stehen unter anderem das Hören der religiösen Schrift und gemeinsames Zusammenkommen im Mittelpunkt.",
     "source": {

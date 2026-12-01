@@ -27,7 +27,7 @@ test('the installed large catalog is backed by the recorded official Wikidata sn
   assert.equal(installed.questions,report.questions);assert.equal(installed.families,report.families);
   assert.ok(installed.families>=8000,'independent factual questions, not a combinatorial claim');
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM question_catalog WHERE type='general' AND pool='daily' AND json_extract(content_json,'$.basis')='wikidata'").get().n,0,'Wikidata relation questions start in the free pool');
-  assert.equal(school.size,585);assert.equal(report.authoredQuestions,585);assert.equal(report.schoolQuestions,360);assert.equal(report.curatedQuestions,225);assert.equal(report.schoolSubjects.length,10);assert.equal(report.curatedSubjects.length,6);
+  assert.ok(school.size>=585,'authored lessons grow without shrinking the previous release');assert.equal(report.authoredQuestions,school.size);assert.equal(report.schoolQuestions,[...school.values()].filter(q=>q.basis==='school').length);assert.equal(report.curatedQuestions,[...school.values()].filter(q=>q.basis==='curated').length);assert.ok(report.schoolSubjects.length>=10);assert.ok(report.curatedSubjects.length>=6);
 });
 test('every imported solution and comparison value traces to its canonical source fact',()=>{
   const mapped=new Map(db.prepare('SELECT fact_key,family_id FROM question_fact_families').all().map(r=>[r.fact_key,r.family_id]));
@@ -56,16 +56,16 @@ test('every imported solution and comparison value traces to its canonical sourc
   const activeKeys=new Set(db.prepare('SELECT content_json FROM question_catalog WHERE enabled=1').all().flatMap(r=>JSON.parse(r.content_json).factKeys));assert.equal(activeKeys.size,report.sourceFactsUsed);
   const retired=db.prepare('SELECT COUNT(*) AS n FROM question_catalog WHERE enabled=0').get().n;assert.equal(retired,report.retiredQuestions||0);
 });
-test('one thousand real imported questions across flights never repeat an exposed fact family',async()=>{
+test('one thousand real specialist and school-Mix questions never repeat an exposed fact family',async()=>{
   const device='real-catalog-repeat-test',seen=new Set();
   for(let flight=0;flight<10;flight++){
-    const id='real-flight-'+flight;
-    db.prepare('INSERT INTO runs(id,device,mode,seed,status,started_at,content_version) VALUES(?,?,?,?,?,?,2)').run(id,device,'mix',id,'ready',Date.now());
+    const id='real-flight-'+flight,mode=flight<8?'common':flight===8?'earlier':'mix';
+    db.prepare('INSERT INTO runs(id,device,mode,seed,status,started_at,content_version) VALUES(?,?,?,?,?,?,2)').run(id,device,mode,id,'ready',Date.now());
     for(let position=0;position<100;position++){
       const level=(flight*100+position)%3+1,altitude=[0,3000,6000][level-1];
       db.prepare('UPDATE runs SET question_index=?,altitude=? WHERE id=?').run(position,altitude,id);
       const row=db.prepare('SELECT * FROM runs WHERE id=?').get(id),q=await catalog.claimFree(row,3);
-      assert.ok(q);assert.equal(q.difficulty,level,'real Mix remains within the current height band');assert.equal(seen.has(q.familyId),false);seen.add(q.familyId);
+      assert.ok(q);if(mode==='mix'){assert.equal(q.difficulty,level,'real Mix remains within the current height band');assert.ok(['school','curated'].includes(q.basis),'default Mix contains authored lessons only');}assert.equal(seen.has(q.familyId),false);seen.add(q.familyId);
       assert.equal((await catalog.claimFree(row,3)).id,q.id,'retry resumes the same reserved question');
     }
   }
@@ -81,6 +81,7 @@ test('a fresh real Mix spans broad areas instead of disguising twenty geography 
     const q=await catalog.claimFree(db.prepare('SELECT * FROM runs WHERE id=?').get(id),1);
     assert.ok(q);assert.equal(families.has(q.familyId),false);families.add(q.familyId);
     assert.equal(q.difficulty,1,'topic variety stays within the easy altitude band');
+    assert.ok(['school','curated'].includes(q.basis),'a default Mix never samples obscure Wikidata names');
     topics.push(geography.has(q.category)?'geography':q.category);
   }
   assert.equal(families.size,20);assert.ok(new Set(topics).size>=4);
@@ -94,6 +95,8 @@ test('real daily selections stay new across days and remain disjoint from every 
     const questions=await catalog.reserveDaily(date,mode);assert.equal(questions.length,10);
     assert.deepEqual(questions.map(q=>q.difficulty),[1,1,1,2,2,2,2,3,3,3],'daily difficulty advances in the fixed three/four/three order');
     assert.ok(new Set(questions.map(q=>q.type)).size>=1,'subject variety does not require every comparison style');
+    assert.ok(questions.every(q=>['school','curated'].includes(q.basis)));
+    assert.ok(questions.filter(q=>q.basis==='school').length>=6,'an ample real catalog gives the daily Mix a school majority');
     const categoryCounts=new Map();for(const q of questions)categoryCounts.set(q.category,(categoryCounts.get(q.category)||0)+1);assert.ok(categoryCounts.size>=5);assert.ok([...categoryCounts.values()].every(n=>n<=2));
     for(const q of questions){assert.equal(seen.has(q.familyId),false);seen.add(q.familyId);assert.equal(db.prepare("SELECT COUNT(*) AS n FROM seen_questions WHERE family_id=?").get(q.familyId).n,0,'mixed days never borrow an already exposed free fact');}
     assert.deepEqual(await catalog.reserveDaily(date,mode),questions);

@@ -1354,12 +1354,12 @@
     "category": "Physik",
     "basis": "school",
     "difficulty": 3,
-    "prompt": "Warum kann eine zyklische Wärmekraftmaschine zwischen zwei endlichen positiven Reservoirtemperaturen nicht die gesamte aufgenommene Wärme in Arbeit umwandeln?",
+    "prompt": "Warum kann eine ideale Wärmekraftmaschine im Kreisprozess nicht alle aufgenommene Wärme in Arbeit umwandeln?",
     "answers": [
-      "Sie muss nach dem zweiten Hauptsatz auch Wärme an ein kälteres Reservoir abgeben.",
-      "Der erste Hauptsatz verbietet grundsätzlich jede Umwandlung von Wärme in Arbeit.",
-      "Ihr Arbeitsgas muss nach jedem vollständigen Kreisprozess vollständig verbraucht sein.",
-      "Reibung ist selbst bei einer ideal reversiblen Maschine zwingend die einzige Ursache."
+      "Sie muss auch Wärme an eine kältere Umgebung abgeben.",
+      "Der erste Hauptsatz verbietet jede Umwandlung von Wärme.",
+      "Das Arbeitsgas wird in jedem Kreisprozess verbraucht.",
+      "Auch im idealen Modell geht alle Energie durch Reibung verloren."
     ],
     "explanation": "Auch eine ideale reversible Maschine hat durch den zweiten Hauptsatz einen begrenzten Wirkungsgrad. Der Grenzfall wird durch die Carnot-Beziehung beschrieben.",
     "source": {

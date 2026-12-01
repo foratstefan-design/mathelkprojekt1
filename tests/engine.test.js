@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {questions} from '../lib/questions.js';
-import {modes,questionFor,publicQuestion,gradeChoice,timeLimitMs,flightReward,difficultyFor,mixDifficultyFor,dailyModeFor,dailyQuestionFor,QuestionPoolExhaustedError} from '../lib/engine.js';
+import {modes,questionFor,publicQuestion,gradeChoice,timeLimitMs,readingBonusMs,flightReward,difficultyFor,mixDifficultyFor,dailyModeFor,dailyQuestionFor,QuestionPoolExhaustedError} from '../lib/engine.js';
 
 test('160 upper-secondary questions provide concrete facts, unique options and explanations',()=>{
   assert.equal(questions.length,160);
@@ -121,4 +121,27 @@ test('daily reading windows stay equal while practice accelerates gently with a 
     const reward=flightReward(count,remaining,22000);
     assert.ok(reward.points>=10&&reward.points<=30);assert.ok(reward.altitudeGain>=150&&reward.altitudeGain<=500);
   }
+});
+
+
+test('reading allowance uses visible prompt and four option labels, with exact boundaries and no explanation leakage',()=>{
+  const text=length=>({prompt:'x'.repeat(length),options:[]});
+  for(const [length,bonus] of [[0,0],[160,0],[161,1000],[172,1000],[173,2000],[400,20000],[580,35000],[2000,35000]])assert.equal(readingBonusMs(text(length)),bonus);
+  assert.equal(readingBonusMs(null),0);
+  const options=Array.from({length:4},()=>({label:'y'.repeat(50),displayValue:'z'.repeat(1000)}));
+  assert.equal(readingBonusMs({prompt:'x'.repeat(160),options}),17000,'all four choices count as visible text');
+  assert.equal(readingBonusMs({prompt:'short',options:[],explanation:'x'.repeat(10000),source:{title:'x'.repeat(1000)},basisLabel:'x'.repeat(1000)}),0,'only text needed to choose earns reading time');
+  assert.equal(readingBonusMs({prompt:'e\u0301'.repeat(160),options:[]}),0,'normalization counts visible characters');
+  assert.equal(readingBonusMs({prompt:'x'.repeat(160)+'   ',options:[]}),0,'trailing whitespace adds no time');
+});
+
+test('long questions retain their complete reading allowance after free acceleration or recovery',()=>{
+  const question={prompt:'x'.repeat(580),options:[]};
+  assert.equal(timeLimitMs(0,{question}),57000);
+  assert.equal(timeLimitMs(1000,{question}),43000);
+  assert.equal(timeLimitMs(0,{recovering:true,question}),49300);
+  assert.equal(timeLimitMs(1000,{recovering:true,question}),41000);
+  assert.equal(timeLimitMs(0,{daily:true,question}),60000);
+  assert.equal(timeLimitMs(1000,{daily:true,recovering:true,question}),60000,'daily windows remain identical for everyone');
+  assert.deepEqual(flightReward(0,28500,57000),flightReward(0,11000,22000),'reward uses the actual frozen window proportion');
 });

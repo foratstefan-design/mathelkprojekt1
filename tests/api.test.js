@@ -353,3 +353,81 @@ test('a stored shared day set controls every player and later position instead o
     assert.equal(unchanged.questions_json,json); assert.equal(unchanged.created_at,123);
   } finally {Date.now=realNow;f.sqlite.close();}
 });
+
+function longCatalogText(f){
+  for(const row of f.sqlite.prepare('SELECT id,content_json FROM question_catalog').all()){
+    const question=JSON.parse(row.content_json);
+    question.prompt='Ein ausführliches Unterrichtsszenario: '+ 'Text zum Lesen. '.repeat(22);
+    question.options=question.options.map((option,index)=>({...option,label:'Antwort '+(index+1)+': '+ 'Eine mögliche Erklärung. '.repeat(3)}));
+    f.sqlite.prepare('UPDATE question_catalog SET content_json=? WHERE id=?').run(JSON.stringify(question),row.id);
+  }
+}
+
+test('new long free questions freeze their reading bonus, deadline and reward denominator across resumes and retries',async()=>{
+  const f=fixture(),realNow=Date.now;let now=Date.parse('2027-02-01T12:00:00Z');Date.now=()=>now;
+  try{
+    longCatalogText(f);
+    const ready=await f.call('start',{mode:'mix'});assert.equal(ready.readingBonusMs,0);
+    const armed=await f.call('next',{runId:ready.id}),full=q(f,armed);
+    assert.equal(armed.timeLimitMs,57000);assert.equal(full._limitMs,57000);assert.equal(armed.readingBonusMs,35000);assert.equal(full._readingBonusMs,35000);
+    assert.equal(armed.deadline,now+57000);assert.equal(armed.question._limitMs,undefined);assert.equal(armed.question._readingBonusMs,undefined);
+    f.sqlite.prepare('UPDATE runs SET correct_total=500,danger=2 WHERE id=?').run(armed.id);
+    f.sqlite.prepare("UPDATE question_catalog SET content_json=json_set(content_json,'$.prompt','Kurz?')").run();
+    const resumed=await f.call('run?id='+armed.id),retriedNext=await f.call('next',{runId:armed.id});
+    for(const same of [resumed,retriedNext]){
+      assert.deepEqual(same.question,armed.question);assert.equal(same.deadline,armed.deadline);assert.equal(same.timeLimitMs,57000);assert.equal(same.readingBonusMs,35000);
+    }
+    now=armed.deadline-28500;
+    const submission=post(armed,full.correctId),answered=await f.call('answer',submission);
+    assert.equal(answered.result.correct,true);assert.equal(answered.result.timeLimitMs,57000);assert.equal(answered.result.elapsedMs,28500);assert.equal(answered.result.points,20);assert.equal(answered.result.altitudeGain,275);
+    assert.equal(answered.deadline,null);assert.equal(answered.question,null);assert.equal(answered.readingBonusMs,0);
+    const replay=await f.call('answer',submission);assert.deepEqual(replay.result,answered.result);assert.equal(replay.index,answered.index);assert.equal(replay.altitude,answered.altitude);
+  }finally{Date.now=realNow;f.sqlite.close();}
+});
+
+test('a fast late-flight recovery cannot compress the extra reading time of a long question',async()=>{
+  const f=fixture();
+  try{
+    longCatalogText(f);const ready=await f.call('start',{mode:'mix'});
+    f.sqlite.prepare('UPDATE runs SET correct_total=1000,danger=2 WHERE id=?').run(ready.id);
+    const armed=await f.call('next',{runId:ready.id});
+    assert.equal(armed.recovering,true);assert.equal(armed.readingBonusMs,35000);assert.equal(armed.timeLimitMs,41000);
+    const resumed=await f.call('run?id='+ready.id);assert.equal(resumed.timeLimitMs,41000);assert.equal(resumed.deadline,armed.deadline);
+  }finally{f.sqlite.close();}
+});
+
+test('new shared daily questions store equal text-aware windows for every player and position',async()=>{
+  const f=fixture(),realNow=Date.now;Date.now=()=>Date.parse('2027-02-02T12:00:00Z');
+  const peer='long-reading-daily-peer-12345';
+  try{
+    longCatalogText(f);const first=await f.call('start',{mode:'daily'}),other=await f.call('start',{mode:'daily'},peer);
+    const saved=f.sqlite.prepare('SELECT questions_json FROM daily_challenges WHERE day=?').get(first.dailyDate).questions_json;
+    const questions=JSON.parse(saved);assert.equal(questions.length,10);assert.ok(questions.every(question=>question._limitMs===60000&&question._readingBonusMs===35000));
+    const armed=await f.call('next',{runId:first.id}),peerArmed=await f.call('next',{runId:other.id},peer);
+    assert.deepEqual(armed.question,peerArmed.question);assert.equal(armed.timeLimitMs,60000);assert.equal(peerArmed.timeLimitMs,60000);assert.equal(armed.readingBonusMs,35000);
+    await wrong(f,armed);await f.call('answer',post(peerArmed,q(f,peerArmed).correctId),peer);
+    f.sqlite.prepare("UPDATE question_catalog SET content_json=json_set(content_json,'$.prompt','Kurz?')").run();
+    const second=await f.call('next',{runId:first.id}),peerSecond=await f.call('next',{runId:other.id},peer);
+    assert.deepEqual(second.question,peerSecond.question);assert.equal(second.timeLimitMs,60000);assert.equal(peerSecond.timeLimitMs,60000);assert.equal(second.readingBonusMs,35000);
+    assert.equal(f.sqlite.prepare('SELECT questions_json FROM daily_challenges WHERE day=?').get(first.dailyDate).questions_json,saved,'a catalog change cannot rewrite the shared day');
+  }finally{Date.now=realNow;f.sqlite.close();}
+});
+
+test('previously saved daily windows and active free snapshots receive no retroactive reading-time change',async()=>{
+  const f=fixture(),realNow=Date.now;let now=Date.parse('2027-02-03T12:00:00Z');Date.now=()=>now;
+  try{
+    const active=await start(f),full=q(f,active);
+    full.prompt='Ein bereits laufender, sehr langer Aufgabentext. '.repeat(12);full._limitMs=17300;delete full._readingBonusMs;
+    f.sqlite.prepare('UPDATE runs SET question_json=?,deadline=? WHERE id=?').run(JSON.stringify(full),now+17300,active.id);
+    const resumed=await f.call('run?id='+active.id);assert.equal(resumed.timeLimitMs,17300);assert.equal(resumed.readingBonusMs,0);assert.equal(resumed.deadline,now+17300);
+    for(const [date,limit] of [['2027-02-03',25000],['2027-02-04',undefined]]){
+      now=Date.parse(date+'T12:00:00Z');
+      const saved=Array.from({length:10},(_,index)=>({...dailyQuestionFor(date,index),prompt:'Eine lange, bereits gemeinsam gespeicherte Tagesfrage. '.repeat(10),...(limit?{_limitMs:limit}:{})}));
+      const json=JSON.stringify(saved);
+      f.sqlite.prepare('INSERT INTO daily_challenges(day,mode,questions_json,created_at) VALUES(?,?,?,?)').run(date,'mix',json,123);
+      const ready=await f.call('start',{mode:'daily'}),armed=await f.call('next',{runId:ready.id});
+      assert.equal(armed.timeLimitMs,limit||20000);assert.equal(armed.readingBonusMs,0);
+      assert.equal(f.sqlite.prepare('SELECT questions_json FROM daily_challenges WHERE day=?').get(date).questions_json,json);
+    }
+  }finally{Date.now=realNow;f.sqlite.close();}
+});

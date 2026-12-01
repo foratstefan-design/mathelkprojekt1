@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { readFile, readdir } from 'node:fs/promises';
+import {timeLimitMs,readingBonusMs} from '../lib/engine.js';
 import {loadLocalCatalog} from '../lib/local-catalog-seed.js';
 import worker from '../dist/server/index.js';
 import {seedTestCatalog} from '../tests/helpers/catalog-fixture.js';
@@ -39,6 +40,9 @@ for (let index = 0; index < 4; index++) {
   flight = await (await call('/api/next', { runId: flight.id })).json();
   assert.equal(flight.status, 'flying');
   assert.ok(flight.question.options.every(option => option.value === undefined && option.displayValue === undefined));
+  assert.equal(flight.timeLimitMs,timeLimitMs(index,{question:flight.question}));
+  assert.equal(flight.readingBonusMs,readingBonusMs(flight.question));
+  assert.ok(['school','curated'].includes(flight.question.basis));
   const question = JSON.parse(sqlite.prepare('SELECT question_json FROM runs WHERE id = ?').get(flight.id).question_json);
   flight = await (await call('/api/answer', { runId: flight.id, questionId: question.id, questionIndex: flight.index, choiceId: question.correctId })).json();
 }
@@ -66,12 +70,13 @@ assert.equal((await (await call('/api/history')).json()).flights.length, 1);
 let daily = await (await call('/api/start', { mode: 'daily' })).json();
 assert.equal(daily.dailyMode,'mix');
 assert.equal(daily.altitude, 1500);
-assert.equal(daily.timeLimitMs, 25000);
+assert.ok(daily.timeLimitMs>=25000&&daily.timeLimitMs<=60000);
 assert.equal((await (await call('/api/start', { mode: 'daily' })).json()).id, daily.id);
 const dailyTypes=new Set(),dailyCategories=new Set(),dailyLevels=[],dailyBases=[];
 for (let error = 0; error < 10; error++) {
   daily = await (await call('/api/next', { runId: daily.id })).json();
-  assert.equal(daily.timeLimitMs, 25000);
+  assert.equal(daily.timeLimitMs,timeLimitMs(0,{daily:true,question:daily.question}));
+  assert.equal(daily.readingBonusMs,readingBonusMs(daily.question));
   dailyTypes.add(daily.question.type);dailyCategories.add(daily.question.category);
   dailyLevels.push(daily.question.difficulty);dailyBases.push(daily.question.basis);
   daily = await (await call('/api/answer', { runId: daily.id, questionId: daily.question.id, questionIndex: daily.index, choiceId: null, expired: true })).json();
@@ -79,7 +84,7 @@ for (let error = 0; error < 10; error++) {
 assert.deepEqual(dailyLevels,[1,1,1,2,2,2,2,3,3,3]);
 if(!usingSyntheticCatalog)assert.ok(dailyBases.every(basis=>['school','curated'].includes(basis)),'fresh daily lessons prefer authored school and culture topics');
 assert.ok(dailyCategories.size>=5);
-if(!usingSyntheticCatalog){for(const topic of ['Literatur','Musik','Religionen & Weltanschauungen'])assert.ok(dailyCategories.has(topic),topic);assert.ok(dailyBases.filter(basis=>basis==='school').length>=3);}
+if(!usingSyntheticCatalog){for(const topic of ['Literatur','Musik','Religionen & Weltanschauungen'])assert.ok(dailyCategories.has(topic),topic);assert.ok(dailyBases.filter(basis=>basis==='school').length>=6);}
 assert.equal(daily.status, 'finished');
 assert.equal(daily.index, 10);
 assert.equal(daily.completed, true);

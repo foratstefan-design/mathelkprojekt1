@@ -99,6 +99,45 @@ test('free Mix claims exactly its current height band and never falls back to an
   }finally{f.sqlite.close();}
 });
 
+test('new Mix uses authored lessons only; specialist courses and existing slots remain available',async()=>{
+  const f=fixture({freeFamilies:32,dailyFamilies:30});
+  try{
+    f.sqlite.prepare("UPDATE question_catalog SET content_json=json_set(content_json,'$.basis','wikidata')").run();
+    const run=f.run('no-obscure-fallback','mix');
+    assert.equal(await f.catalog.claimFree(run,1),null,'a fresh Wikidata relationship is not an authored school lesson');
+    assert.equal(await f.catalog.dailyAvailable('2027-06-01','mix'),false,'daily cannot fall back to obscure rows either');
+    await assert.rejects(()=>f.catalog.reserveDaily('2027-06-01','mix'),CatalogPoolExhaustedError);
+    assert.equal(f.sqlite.prepare('SELECT COUNT(*) AS n FROM daily_question_slots').get().n,0);
+    const specialist=await f.catalog.claimFree(f.run('specialist-wiki','common','separate-specialist-device-123'),1);
+    assert.equal(specialist.basis,'wikidata','specialist course keeps its comparison bank');
+    const eligible=f.sqlite.prepare("SELECT id,family_id FROM question_catalog WHERE pool='free' AND type='general' AND difficulty=1 LIMIT 1").get();
+    f.sqlite.prepare("UPDATE question_catalog SET content_json=json_set(content_json,'$.basis','school') WHERE id=?").run(eligible.id);
+    const school=await f.catalog.claimFree(run,1);assert.equal(school.id,eligible.id);assert.equal(school.basis,'school');
+    // A reserved slot still resumes exactly that fact after a provenance edit.
+    f.sqlite.prepare("UPDATE question_catalog SET content_json=json_set(content_json,'$.basis','wikidata') WHERE id=?").run(eligible.id);
+    assert.equal((await f.catalog.claimFree(run,1)).id,school.id);
+  }finally{f.sqlite.close();}
+});
+
+test('Mix statistics describe selectable lessons, including alias and personal exclusions',async()=>{
+  const f=fixture({freeFamilies:8,dailyFamilies:0});
+  try{
+    const rows=f.sqlite.prepare("SELECT id,family_id FROM question_catalog WHERE pool='free' AND type='general' ORDER BY id LIMIT 3").all();
+    f.sqlite.prepare("UPDATE question_catalog SET content_json=json_set(content_json,'$.basis','wikidata')").run();
+    for(const {id} of rows)f.sqlite.prepare("UPDATE question_catalog SET content_json=json_set(content_json,'$.basis','school') WHERE id=?").run(id);
+    const initial=await f.catalog.stats(f.device);
+    assert.equal(initial.mixQuestions,3);assert.equal(initial.mixFamilies,3);assert.equal(initial.remainingMixFamilies,3);
+    assert.ok(initial.remainingFreeFamilies>initial.remainingMixFamilies,'specialist bank is reported separately');
+    f.sqlite.prepare('INSERT INTO question_family_aliases(alias_family_id,family_id) VALUES(?,?)').run('old-daily-family',rows[0].family_id);
+    f.sqlite.prepare('INSERT INTO daily_question_slots(day,position,family_id,question_id,content_json) VALUES(?,?,?,?,?)').run('old-day',0,'old-daily-family','old-question','{}');
+    f.sqlite.prepare('INSERT INTO question_family_aliases(alias_family_id,family_id) VALUES(?,?)').run('old-personal-family',rows[1].family_id);
+    f.sqlite.prepare('INSERT INTO seen_questions(device,family_id,question_id,first_seen_at,run_id,position) VALUES(?,?,?,?,?,?)').run(f.device,'old-personal-family','old-personal-question',1,'old-personal-run',0);
+    const after=await f.catalog.stats(f.device);
+    assert.equal(after.mixQuestions,2);assert.equal(after.mixFamilies,2);assert.equal(after.remainingMixFamilies,1);
+    assert.equal((await f.catalog.stats()).remainingMixFamilies,undefined,'anonymous count does not invent a player history');
+  }finally{f.sqlite.close();}
+});
+
 test('arming consumes a family permanently even when the flight is abandoned; inverse modes cannot replay it',async()=>{
   const f=fixture({freeFamilies:8});
   try{
@@ -335,24 +374,25 @@ test('an ample editorial catalog combines school, literature, music and worldvie
     for(const date of ['2027-05-01','2027-05-02']){
       const day=await f.catalog.reserveDaily(date,'mix');
       assert.deepEqual(day.map(q=>q.difficulty),[1,1,1,2,2,2,2,3,3,3]);
-      assert.ok(day.filter(q=>q.basis==='school').length>=3);
+      assert.ok(day.filter(q=>q.basis==='school').length>=6,'new daily Mix prefers a school majority');
       for(const category of ['Literatur','Musik','Religionen & Weltanschauungen'])assert.ok(day.some(q=>q.category===category),category);
       assert.ok(day.every(q=>['school','curated'].includes(q.basis)),'authored culture is not hidden by the Wikidata bank');
       for(const q of day){assert.equal(seen.has(q.familyId),false);seen.add(q.familyId);}
       const counts=new Map();for(const q of day)counts.set(broadArea(q.category),(counts.get(broadArea(q.category))||0)+1);
       assert.ok([...counts.values()].every(n=>n<=2));
     }
-    // Three school facts from one remaining subject can still form a lesson:
+    // Six school facts from one remaining subject can still form a lesson:
     // the preferred subject cap may relax, while exact tiers never do.
     f.sqlite.prepare("UPDATE question_catalog SET category='Mathematik',content_json=json_set(content_json,'$.category','Mathematik') WHERE json_extract(content_json,'$.basis')='school'").run();
     const concentrated=await f.catalog.reserveDaily('2027-05-03','mix');
-    assert.equal(concentrated.filter(q=>q.basis==='school').length,3);
+    assert.equal(concentrated.filter(q=>q.basis==='school').length,6);
     for(const category of ['Literatur','Musik','Religionen & Weltanschauungen'])assert.ok(concentrated.some(q=>q.category===category));
     assert.deepEqual(concentrated.map(q=>q.difficulty),[1,1,1,2,2,2,2,3,3,3]);
     f.sqlite.prepare("UPDATE question_catalog SET enabled=0 WHERE category='Religionen & Weltanschauungen'").run();
     const fallback=await f.catalog.reserveDaily('2027-05-04','mix');
     assert.deepEqual(fallback.map(q=>q.difficulty),[1,1,1,2,2,2,2,3,3,3]);
     assert.ok(fallback.every(q=>q.category!=='Religionen & Weltanschauungen'),'subject shortage relaxes a preference instead of a difficulty band');
+    assert.ok(fallback.filter(q=>q.basis==='school').length>=6,'missing culture does not remove a feasible school majority');
   }finally{f.sqlite.close();}
 });
 
@@ -442,6 +482,26 @@ test('an import racing metadata or atomic reservation cannot change the ordered 
       assert.equal(day.slice(0,3).some(q=>q.id===edited),false);
       assert.equal(f.sqlite.prepare('SELECT COUNT(*) AS n FROM daily_question_slots').get().n,10);
       if(phase==='insert')assert.ok(attempts>=2,'the stale entire plan was rejected, then retried atomically');
+    }finally{f.sqlite.close();}
+  }
+});
+
+test('a provenance edit during daily planning never freezes an unreviewed relationship',async()=>{
+  for(const phase of ['content','insert']){
+    const f=fixture({freeFamilies:40,dailyFamilies:40});
+    try{
+      let edited=null;
+      const obscure=id=>{edited=id;f.sqlite.prepare("UPDATE question_catalog SET content_json=json_set(content_json,'$.basis','wikidata') WHERE id=?").run(id);};
+      const catalog=createCatalog({all:async(sql,params)=>{
+        if(phase==='content'&&!edited&&sql.startsWith('SELECT id,content_json FROM question_catalog WHERE id IN'))obscure(params[0]);
+        return f.sqlite.prepare(sql).all(...params);
+      },run:async(sql,params)=>{
+        if(phase==='insert'&&!edited&&sql.includes('WITH chosen(position,family_id,question_id,content_json)'))obscure(JSON.parse(params[3]).id);
+        return f.sqlite.prepare(sql).run(...params);
+      }});
+      const day=await catalog.reserveDaily('2027-06-02-'+phase,'mix');
+      assert.ok(edited);assert.equal(day.length,10);assert.ok(day.every(q=>['school','curated'].includes(q.basis)));
+      assert.equal(day.some(q=>q.id===edited),false);assert.equal(f.sqlite.prepare('SELECT COUNT(*) AS n FROM daily_question_slots').get().n,10);
     }finally{f.sqlite.close();}
   }
 });

@@ -1,0 +1,1298 @@
+[
+  {
+    "id": "schoolfair-math-flaecheneinheit",
+    "category": "Mathematik",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Wie viele Quadratzentimeter entsprechen einem Quadratmeter?",
+    "answers": [
+      "10.000 cm²",
+      "100 cm²",
+      "1.000 cm²",
+      "10 cm²"
+    ],
+    "explanation": "Ein Meter entspricht 100 Zentimetern. Bei einer Fläche werden beide Seiten umgerechnet: 100 · 100 = 10.000.",
+    "source": {
+      "title": "Wikipedia · Quadratmeter",
+      "url": "https://de.wikipedia.org/wiki/Quadratmeter"
+    }
+  },
+  {
+    "id": "schoolfair-math-runden-zehntel",
+    "category": "Mathematik",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Wie lautet 3,46 auf eine Nachkommastelle gerundet?",
+    "answers": [
+      "3,5",
+      "3,4",
+      "3,46",
+      "4,0"
+    ],
+    "explanation": "Die Hundertstelstelle ist 6. Deshalb wird die Zehntelstelle von 4 auf 5 aufgerundet; das Ergebnis lautet 3,5.",
+    "source": {
+      "title": "Wikipedia · Rundung",
+      "url": "https://de.wikipedia.org/wiki/Rundung"
+    }
+  },
+  {
+    "id": "schoolfair-math-bruch-dezimal",
+    "category": "Mathematik",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Welche Dezimalzahl entspricht dem Bruch 3/5?",
+    "answers": [
+      "0,6",
+      "0,35",
+      "0,53",
+      "1,6"
+    ],
+    "explanation": "Durch Erweitern mit 2 wird aus 3/5 der Bruch 6/10. Sechs Zehntel schreibt man als Dezimalzahl 0,6.",
+    "source": {
+      "title": "Wikipedia · Dezimalbruch",
+      "url": "https://de.wikipedia.org/wiki/Dezimalbruch"
+    }
+  },
+  {
+    "id": "schoolfair-math-nettopreis-rueckwaerts",
+    "category": "Mathematik",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Ein Preis von 119 € enthält 19 % Mehrwertsteuer. Wie hoch ist der Nettopreis?",
+    "answers": [
+      "100 €",
+      "96,39 €",
+      "19 €",
+      "138 €"
+    ],
+    "explanation": "Der Bruttopreis entspricht 119 Prozent des Nettopreises. Deshalb rechnet man 119 € geteilt durch 1,19 und erhält 100 €.",
+    "source": {
+      "title": "Wikipedia · Prozentrechnung",
+      "url": "https://de.wikipedia.org/wiki/Prozentrechnung"
+    }
+  },
+  {
+    "id": "schoolfair-math-gruppenmittel-gewichten",
+    "category": "Mathematik",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "20 Werte haben den Mittelwert 2, weitere 10 den Mittelwert 3. Wie lautet der Mittelwert aller 30 Werte?",
+    "answers": [
+      "2⅓",
+      "2,5",
+      "5",
+      "1⅓"
+    ],
+    "explanation": "Die Summen der beiden Gruppen sind 20 · 2 = 40 und 10 · 3 = 30. Insgesamt ergeben 70 geteilt durch 30 den Mittelwert 2⅓.",
+    "source": {
+      "title": "Wikipedia · Arithmetisches Mittel",
+      "url": "https://de.wikipedia.org/wiki/Arithmetisches_Mittel"
+    }
+  },
+  {
+    "id": "schoolfair-math-ziehen-ohne-zuruecklegen",
+    "category": "Mathematik",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Ein Beutel enthält zwei rote und eine blaue Kugel. Zwei werden ohne Zurücklegen gezogen. Chance auf zwei rote?",
+    "answers": [
+      "1/3",
+      "4/9",
+      "2/3",
+      "1/6"
+    ],
+    "explanation": "Die erste rote Kugel hat Wahrscheinlichkeit 2/3. Danach ist nur noch eine der zwei Kugeln rot: 1/2. Das Produkt ist 1/3.",
+    "source": {
+      "title": "Wikipedia · Urnenmodell",
+      "url": "https://de.wikipedia.org/wiki/Urnenmodell"
+    }
+  },
+  {
+    "id": "schoolfair-math-streuung-verschiebung",
+    "category": "Mathematik",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Zu jedem Messwert werden 5 addiert. Welche Kenngröße bleibt dabei unverändert?",
+    "answers": [
+      "Die Standardabweichung",
+      "Der Mittelwert",
+      "Der Median",
+      "Das Maximum"
+    ],
+    "explanation": "Die Werte und ihr Mittelwert verschieben sich gemeinsam um 5. Ihre Abstände zum Mittelwert und damit die Standardabweichung bleiben gleich.",
+    "source": {
+      "title": "Wikipedia · Standardabweichung",
+      "url": "https://de.wikipedia.org/wiki/Standardabweichung"
+    }
+  },
+  {
+    "id": "schoolfair-math-stichprobe-wurzelregel",
+    "category": "Mathematik",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Es gilt Fehler = k/√n mit konstantem k. Wie ändert sich der Fehler bei vierfachem Stichprobenumfang n?",
+    "answers": [
+      "Er halbiert sich",
+      "Er viertelt sich",
+      "Er verdoppelt sich",
+      "Er bleibt gleich"
+    ],
+    "explanation": "Die Quadratwurzel von 4n ist 2√n. Der Nenner verdoppelt sich und der modellierte Fehler halbiert sich. Mehr Daten helfen also nicht linear.",
+    "source": {
+      "title": "Wikipedia · Standardfehler",
+      "url": "https://de.wikipedia.org/wiki/Standardfehler"
+    }
+  },
+  {
+    "id": "schoolfair-math-umkehrschluss-vermeiden",
+    "category": "Mathematik",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Es gilt: Wenn A wahr ist, dann ist B wahr. B ist wahr. Was folgt daraus über A?",
+    "answers": [
+      "A ist dadurch noch nicht entschieden",
+      "A muss wahr sein",
+      "A muss falsch sein",
+      "A und B müssen falsch sein"
+    ],
+    "explanation": "Aus einer Voraussetzung folgt zwar eine Konsequenz, aber nicht automatisch umgekehrt. Eine nasse Straße kann zum Beispiel auch ohne Regen entstehen.",
+    "source": {
+      "title": "Wikipedia · Implikation",
+      "url": "https://de.wikipedia.org/wiki/Implikation"
+    }
+  },
+  {
+    "id": "schoolfair-physik-haften-beim-gehen",
+    "category": "Physik",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Welche Kraft verhindert auf trockenem Boden meist das Wegrutschen eines aufgesetzten Schuhs?",
+    "answers": [
+      "Die Haftreibung",
+      "Die Magnetkraft",
+      "Der Luftwiderstand",
+      "Die elektrische Abstoßung"
+    ],
+    "explanation": "Solange die Sohle nicht gleitet, kann Haftreibung zwischen Schuh und Boden wirken. Sie ermöglicht den Vortrieb und verhindert gewöhnlich das Rutschen.",
+    "source": {
+      "title": "Wikipedia · Haftreibung",
+      "url": "https://de.wikipedia.org/wiki/Haftreibung"
+    }
+  },
+  {
+    "id": "schoolfair-physik-sehen-reflektiertes-licht",
+    "category": "Physik",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Warum braucht man Licht, um einen nicht selbst leuchtenden Ball zu sehen?",
+    "answers": [
+      "Der Ball wirft Licht zum Auge zurück",
+      "Der Ball erzeugt nur im Dunkeln Licht",
+      "Das Auge beleuchtet den Ball selbst",
+      "Licht ersetzt die Luft vor dem Auge"
+    ],
+    "explanation": "Ein nicht selbst leuchtender Gegenstand wird sichtbar, wenn Licht von ihm in das Auge gelangt. Seine Oberfläche streut oder reflektiert einfallendes Licht.",
+    "source": {
+      "title": "Wikipedia · Reflexion (Physik)",
+      "url": "https://de.wikipedia.org/wiki/Reflexion_(Physik)"
+    }
+  },
+  {
+    "id": "schoolfair-physik-schienen-waermeausdehnung",
+    "category": "Physik",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Warum muss bei langen Metallbauteilen wie Schienen die Erwärmung berücksichtigt werden?",
+    "answers": [
+      "Metall kann sich bei Wärme ausdehnen",
+      "Metall verliert bei Wärme jede Masse",
+      "Metall wird bei Wärme grundsätzlich kürzer",
+      "Metall erzeugt bei Wärme neue Atomarten"
+    ],
+    "explanation": "Viele Metalle dehnen sich beim Erwärmen aus. Ohne geeigneten konstruktiven Ausgleich können dadurch große Spannungen und Verformungen entstehen.",
+    "source": {
+      "title": "Wikipedia · Wärmeausdehnung",
+      "url": "https://de.wikipedia.org/wiki/W%C3%A4rmeausdehnung"
+    }
+  },
+  {
+    "id": "schoolfair-physik-sicherung-abschalten",
+    "category": "Physik",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Warum unterbricht eine passende elektrische Sicherung bei zu großer Stromstärke den Stromkreis?",
+    "answers": [
+      "Sie schützt Leitungen vor Überhitzung",
+      "Sie erhöht dann die Netzspannung",
+      "Sie speichert den überschüssigen Strom",
+      "Sie senkt dauerhaft die Elektronenmasse"
+    ],
+    "explanation": "Eine zu hohe Stromstärke kann Leitungen stark erwärmen. Eine geeignete Sicherung trennt den Stromkreis, bevor diese Belastung gefährlich wird.",
+    "source": {
+      "title": "Wikipedia · Schmelzsicherung",
+      "url": "https://de.wikipedia.org/wiki/Schmelzsicherung"
+    }
+  },
+  {
+    "id": "schoolfair-physik-echo-hin-und-zurueck",
+    "category": "Physik",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Ein Echo braucht 0,2 s hin und zurück. Schall bewegt sich mit 340 m/s. Wie weit entfernt ist die Wand?",
+    "answers": [
+      "34 m",
+      "68 m",
+      "17 m",
+      "340 m"
+    ],
+    "explanation": "In 0,2 Sekunden legt der Schall insgesamt 68 Meter zurück. Da das die Strecke zur Wand und wieder zurück ist, beträgt die Entfernung 34 Meter.",
+    "source": {
+      "title": "Wikipedia · Echo",
+      "url": "https://de.wikipedia.org/wiki/Echo"
+    }
+  },
+  {
+    "id": "schoolfair-physik-schwerpunkt-stabilitaet",
+    "category": "Physik",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Warum stellt man schwere Gegenstände zum kippsicheren Transport besser unten in einen Wagen?",
+    "answers": [
+      "Der Schwerpunkt liegt dadurch tiefer",
+      "Die Erdanziehung verschwindet dadurch",
+      "Die Gesamtmasse wird dadurch kleiner",
+      "Die Räder müssen dadurch nicht rollen"
+    ],
+    "explanation": "Eine tiefe Lage des Schwerpunkts erhöht gewöhnlich die Kippsicherheit. Beim Neigen muss der Schwerpunkt stärker angehoben werden, bevor der Wagen kippt.",
+    "source": {
+      "title": "Wikipedia · Standfestigkeit",
+      "url": "https://de.wikipedia.org/wiki/Standfestigkeit"
+    }
+  },
+  {
+    "id": "schoolfair-physik-licht-abstandsgesetz",
+    "category": "Physik",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Für Licht gilt E = k/r² mit konstantem k. Wie ändert sich die Beleuchtungsstärke E bei doppeltem Abstand r?",
+    "answers": [
+      "Nur ein Viertel der Beleuchtungsstärke",
+      "Die halbe Beleuchtungsstärke",
+      "Die doppelte Beleuchtungsstärke",
+      "Die vierfache Beleuchtungsstärke"
+    ],
+    "explanation": "Im gegebenen Modell steht der Abstand zum Quadrat im Nenner. Bei doppeltem Abstand verteilt sich das Licht auf die vierfache Fläche: 1/2² = 1/4.",
+    "source": {
+      "title": "Wikipedia · Abstandsgesetz",
+      "url": "https://de.wikipedia.org/wiki/Abstandsgesetz"
+    }
+  },
+  {
+    "id": "schoolfair-physik-trafo-windungsregel",
+    "category": "Physik",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Beim idealen Trafo gilt U₂/U₁ = N₂/N₁. Die Sekundärspule hat halb so viele Windungen. Wie groß ist U₂?",
+    "answers": [
+      "Halb so groß wie U₁",
+      "Doppelt so groß wie U₁",
+      "Genauso groß wie U₁",
+      "Viermal so groß wie U₁"
+    ],
+    "explanation": "Das Spannungsverhältnis entspricht beim idealen Transformator dem Windungsverhältnis. Halbe Windungszahl bedeutet deshalb halbe Wechselspannung.",
+    "source": {
+      "title": "Wikipedia · Transformator",
+      "url": "https://de.wikipedia.org/wiki/Transformator"
+    }
+  },
+  {
+    "id": "schoolfair-physik-batterie-klemmenspannung",
+    "category": "Physik",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Für eine Batterie gilt U = U₀ − Rᵢ·I. U₀ und Rᵢ > 0 bleiben fest. Was geschieht mit U, wenn I wächst?",
+    "answers": [
+      "U wird kleiner",
+      "U wird größer",
+      "U bleibt unverändert",
+      "U wird immer sofort null"
+    ],
+    "explanation": "Bei größerer Stromstärke steigt der Spannungsabfall am Innenwiderstand Rᵢ. Daher wird die von außen messbare Klemmenspannung U kleiner.",
+    "source": {
+      "title": "Wikipedia · Innenwiderstand",
+      "url": "https://de.wikipedia.org/wiki/Innenwiderstand"
+    }
+  },
+  {
+    "id": "schoolfair-chem-destillieren-wasser",
+    "category": "Chemie",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Wie lässt sich aus Salzwasser wieder flüssiges Wasser gewinnen?",
+    "answers": [
+      "Durch Destillieren",
+      "Nur durch gewöhnliches Filterpapier",
+      "Nur durch Absetzenlassen",
+      "Mit einem gewöhnlichen Magneten"
+    ],
+    "explanation": "Beim Destillieren verdampft Wasser und wird anschließend wieder verflüssigt. Das gelöste Salz bleibt unter diesen Bedingungen weitgehend zurück.",
+    "source": {
+      "title": "Wikipedia · Destillation",
+      "url": "https://de.wikipedia.org/wiki/Destillation"
+    }
+  },
+  {
+    "id": "schoolfair-chem-kohlenstoff-vollstaendig-verbrennen",
+    "category": "Chemie",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Welches Gas entsteht bei der vollständigen Verbrennung von Kohlenstoff mit genügend Sauerstoff?",
+    "answers": [
+      "Kohlenstoffdioxid",
+      "Wasserstoff",
+      "Stickstoff",
+      "Helium"
+    ],
+    "explanation": "Kohlenstoff reagiert bei vollständiger Verbrennung mit Sauerstoff zu Kohlenstoffdioxid. Dessen Moleküle enthalten ein Kohlenstoff- und zwei Sauerstoffatome.",
+    "source": {
+      "title": "Wikipedia · Verbrennung (Chemie)",
+      "url": "https://de.wikipedia.org/wiki/Verbrennung_(Chemie)"
+    }
+  },
+  {
+    "id": "schoolfair-chem-rost-voraussetzungen",
+    "category": "Chemie",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Was begünstigt die gewöhnliche Rostbildung an ungeschütztem Eisen besonders?",
+    "answers": [
+      "Wasser und Sauerstoff zusammen",
+      "Nur trockenes Helium",
+      "Nur trockener Stickstoff",
+      "Reiner Wasserstoff ohne Wasser"
+    ],
+    "explanation": "Gewöhnlicher Rost entsteht durch elektrochemische Vorgänge unter Beteiligung von Wasser und Sauerstoff. Salz kann diese Korrosion zusätzlich beschleunigen.",
+    "source": {
+      "title": "Wikipedia · Rost",
+      "url": "https://de.wikipedia.org/wiki/Rost"
+    }
+  },
+  {
+    "id": "schoolfair-chem-zucker-oberflaeche",
+    "category": "Chemie",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Warum löst sich zerstoßener Würfelzucker bei sonst gleichen Bedingungen meist schneller?",
+    "answers": [
+      "Er hat mehr Kontaktfläche zum Wasser",
+      "Er enthält insgesamt weniger Zuckermoleküle",
+      "Er wird dadurch zu einem anderen Stoff",
+      "Er kühlt das Wasser grundsätzlich stärker"
+    ],
+    "explanation": "Durch Zerkleinern wächst die zugängliche Oberfläche. Wasser kann an mehr Stellen zugleich mit dem Zucker in Kontakt kommen; seine Stoffart ändert sich dabei nicht.",
+    "source": {
+      "title": "Wikipedia · Lösen (Chemie)",
+      "url": "https://de.wikipedia.org/wiki/L%C3%B6sen_(Chemie)"
+    }
+  },
+  {
+    "id": "schoolfair-chem-salzloesung-leitet",
+    "category": "Chemie",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Warum leitet Kochsalzlösung Strom, während ein trockener Kochsalzkristall kaum Strom leitet?",
+    "answers": [
+      "Die Ionen sind in der Lösung beweglich",
+      "Elektronen wandern wie in einem Metalldraht",
+      "Der Kristall enthält grundsätzlich keine Ionen",
+      "Wasser macht alle Ionen elektrisch neutral"
+    ],
+    "explanation": "Im festen Gitter sitzen die Ionen weitgehend fest. In Wasser sind gelöste Ionen beweglich und können als Ladungsträger elektrischen Strom transportieren.",
+    "source": {
+      "title": "Wikipedia · Elektrolyt",
+      "url": "https://de.wikipedia.org/wiki/Elektrolyt"
+    }
+  },
+  {
+    "id": "schoolfair-chem-kalkwasser-nachweis",
+    "category": "Chemie",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Welches Gas lässt klares Kalkwasser bei vorsichtigem Einleiten zunächst milchig werden?",
+    "answers": [
+      "Kohlenstoffdioxid",
+      "Sauerstoff",
+      "Stickstoff",
+      "Wasserstoff"
+    ],
+    "explanation": "Kohlenstoffdioxid reagiert mit Calciumhydroxid zu schwer löslichem Calciumcarbonat. Der feine Niederschlag macht das zunächst klare Kalkwasser trüb.",
+    "source": {
+      "title": "Wikipedia · Kalkwasserprobe",
+      "url": "https://de.wikipedia.org/wiki/Kalkwasserprobe"
+    }
+  },
+  {
+    "id": "schoolfair-chem-verduennen-konzentration",
+    "category": "Chemie",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Bei einer Verdünnung bleibt die Stoffmenge n gleich, das Volumen V wächst. Was geschieht mit c = n/V?",
+    "answers": [
+      "Die Konzentration sinkt",
+      "Die Konzentration steigt",
+      "Die Konzentration bleibt gleich",
+      "Die Konzentration wird immer sofort null"
+    ],
+    "explanation": "Die gleiche Stoffmenge verteilt sich nach dem Verdünnen auf ein größeres Volumen. Weil V im Nenner steht, sinkt die Stoffmengenkonzentration c.",
+    "source": {
+      "title": "Wikipedia · Stoffmengenkonzentration",
+      "url": "https://de.wikipedia.org/wiki/Stoffmengenkonzentration"
+    }
+  },
+  {
+    "id": "schoolfair-chem-wasser-proton-aufnehmen",
+    "category": "Chemie",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Eine Säure überträgt ein Proton auf ein Wassermolekül H₂O. Welches Teilchen entsteht aus dem Wasser?",
+    "answers": [
+      "H₃O⁺",
+      "OH⁻",
+      "O₂",
+      "H₂O₂"
+    ],
+    "explanation": "Nimmt Wasser ein Proton H⁺ auf, entsteht ein Oxoniumion H₃O⁺. Dieses Modell beschreibt saure wässrige Lösungen genauer als die Vorstellung frei schwimmender Protonen.",
+    "source": {
+      "title": "Wikipedia · Oxonium",
+      "url": "https://de.wikipedia.org/wiki/Oxonium"
+    }
+  },
+  {
+    "id": "schoolfair-chem-zuendung-trotz-waermegewinn",
+    "category": "Chemie",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Eine Reaktion setzt insgesamt Wärme frei. Warum kann zum Start trotzdem Zündenergie nötig sein?",
+    "answers": [
+      "Eine Aktivierungsbarriere muss überwunden werden",
+      "Die Gesamtreaktion verbraucht deshalb Wärme",
+      "Die Produkte sind dann stets energiereicher",
+      "Die Energie entsteht erst durch Abkühlen"
+    ],
+    "explanation": "Auch eine exotherme Reaktion kann zunächst eine Aktivierungsbarriere besitzen. Die nötige Startenergie und die insgesamt frei werdende Reaktionsenergie sind verschiedene Größen.",
+    "source": {
+      "title": "Wikipedia · Aktivierungsenergie",
+      "url": "https://de.wikipedia.org/wiki/Aktivierungsenergie"
+    }
+  },
+  {
+    "id": "schoolfair-bio-zellwand-stuetzen",
+    "category": "Biologie",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Welche Aufgabe hat die Zellwand einer gewöhnlichen Pflanzenzelle besonders?",
+    "answers": [
+      "Sie gibt Form und mechanischen Halt",
+      "Sie ersetzt die gesamte Erbinformation",
+      "Sie pumpt Blut in der Pflanze",
+      "Sie stellt allein alle Proteine her"
+    ],
+    "explanation": "Die Zellwand ist eine feste äußere Struktur, die Pflanzenzellen stützt. Zusammen mit dem Zellinnendruck trägt sie wesentlich zu ihrer Form und Festigkeit bei.",
+    "source": {
+      "title": "Wikipedia · Zellwand",
+      "url": "https://de.wikipedia.org/wiki/Zellwand"
+    }
+  },
+  {
+    "id": "schoolfair-bio-aminosaeuren-bausteine",
+    "category": "Biologie",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Wozu dienen Aminosäuren aus Nahrungsproteinen dem Körper unter anderem?",
+    "answers": [
+      "Als Bausteine körpereigener Proteine",
+      "Als unveränderte Bausteine der DNA",
+      "Als Bausteine reiner Stärkemoleküle",
+      "Als einzelne Sauerstoffmoleküle im Blut"
+    ],
+    "explanation": "Nahrungsproteine werden bei der Verdauung in kleinere Bestandteile zerlegt. Aminosäuren dienen anschließend unter anderem dem Aufbau eigener Enzyme und anderer Proteine.",
+    "source": {
+      "title": "Wikipedia · Aminosäuren",
+      "url": "https://de.wikipedia.org/wiki/Aminos%C3%A4uren"
+    }
+  },
+  {
+    "id": "schoolfair-bio-arterien-richtung",
+    "category": "Biologie",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Welche Blutgefäße führen Blut grundsätzlich vom Herzen weg?",
+    "answers": [
+      "Arterien",
+      "Venen",
+      "Lymphgefäße",
+      "Harnleiter"
+    ],
+    "explanation": "Arterien werden nach ihrer Flussrichtung vom Herzen weg definiert. Ob ihr Blut viel oder wenig Sauerstoff enthält, ist dafür nicht entscheidend, wie die Lungenarterie zeigt.",
+    "source": {
+      "title": "Wikipedia · Arterie",
+      "url": "https://de.wikipedia.org/wiki/Arterie"
+    }
+  },
+  {
+    "id": "schoolfair-bio-blutplaettchen-wunde",
+    "category": "Biologie",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Eine kleine Wunde hört nach kurzer Zeit auf zu bluten. Welche Blutbestandteile unterstützen das besonders?",
+    "answers": [
+      "Blutplättchen",
+      "Rote Blutkörperchen",
+      "Sehzellen",
+      "Pigmentzellen"
+    ],
+    "explanation": "Blutplättchen lagern sich an verletzten Gefäßstellen an und unterstützen den Wundverschluss. Zusammen mit der Gerinnung helfen sie, den Blutverlust zu begrenzen.",
+    "source": {
+      "title": "Wikipedia · Thrombozyt",
+      "url": "https://de.wikipedia.org/wiki/Thrombozyt"
+    }
+  },
+  {
+    "id": "schoolfair-bio-keimling-sauerstoff",
+    "category": "Biologie",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Ein Keimling wächst aus Reserven, noch ohne grüne Blätter. Wofür braucht er dabei meist Sauerstoff?",
+    "answers": [
+      "Für Zellatmung mit gespeicherten Nährstoffen",
+      "Für Fotosynthese ohne Licht",
+      "Für Stärkeaufbau nur aus Sauerstoff",
+      "Damit keine Energie mehr benötigt wird"
+    ],
+    "explanation": "Ein Keimling kann gespeicherte Reservestoffe durch Zellatmung nutzen. Er benötigt deren Energie schon, bevor genügend grüne Blätter Fotosynthese betreiben können.",
+    "source": {
+      "title": "Wikipedia · Keimung",
+      "url": "https://de.wikipedia.org/wiki/Keimung"
+    }
+  },
+  {
+    "id": "schoolfair-bio-nischen-futter",
+    "category": "Biologie",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Zwei Vogelarten leben im selben Baum. Eine frisst Samen, die andere Insekten. Was kann das begünstigen?",
+    "answers": [
+      "Weniger Konkurrenz um dieselbe Nahrung",
+      "Identische Ansprüche an jedes Futter",
+      "Unbegrenzte Vermehrung beider Arten",
+      "Den Wegfall aller natürlichen Feinde"
+    ],
+    "explanation": "Unterschiedliche Nahrung kann die Konkurrenz zwischen Arten verringern. Solche Unterschiede in der Ressourcennutzung gehören zu ihren ökologischen Nischen.",
+    "source": {
+      "title": "Wikipedia · Ökologische Nische",
+      "url": "https://de.wikipedia.org/wiki/%C3%96kologische_Nische"
+    }
+  },
+  {
+    "id": "schoolfair-bio-see-algen-sauerstoff",
+    "category": "Biologie",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Dünger gelangt in einen See. Viele Algen wachsen und sterben ab. Warum kann danach Sauerstoff fehlen?",
+    "answers": [
+      "Zersetzer verbrauchen ihn beim Algenabbau",
+      "Tote Algen erzeugen nur reinen Sauerstoff",
+      "Alle gelösten Nährsalze verdampfen sofort",
+      "Fische stellen bei vielen Algen die Atmung ein"
+    ],
+    "explanation": "Zusätzliche Nährstoffe können starkes Algenwachstum auslösen. Beim Abbau der abgestorbenen Biomasse verbrauchen Mikroorganismen Sauerstoff, der anderen Lebewesen fehlen kann.",
+    "source": {
+      "title": "Wikipedia · Eutrophierung",
+      "url": "https://de.wikipedia.org/wiki/Eutrophierung"
+    }
+  },
+  {
+    "id": "schoolfair-bio-schwitzen-rueckkopplung",
+    "category": "Biologie",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Bei Überwärmung kühlt Schwitzen den Körper. Was macht dies zu einer negativen Rückkopplung?",
+    "answers": [
+      "Die Wirkung schwächt die Ausgangsabweichung",
+      "Die Wirkung verstärkt die Überwärmung",
+      "Die Temperatur sinkt danach unbegrenzt",
+      "Der Körper benötigt keine Regelung mehr"
+    ],
+    "explanation": "Negative Rückkopplung wirkt einer Abweichung entgegen. Die durch Verdunstung unterstützte Kühlung verringert die Überwärmung und damit den Anlass für starkes Schwitzen.",
+    "source": {
+      "title": "Wikipedia · Negative Rückkopplung",
+      "url": "https://de.wikipedia.org/wiki/Negative_R%C3%BCckkopplung"
+    }
+  },
+  {
+    "id": "schoolfair-bio-code-stumme-mutation",
+    "category": "Biologie",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "AAA und AAG codieren beide Lysin. Was gilt für die Aminosäurefolge beim Austausch dieser Codons?",
+    "answers": [
+      "Sie bleibt an dieser Stelle gleich",
+      "Sie verliert immer eine Aminosäure",
+      "Sie erhält immer zwei Aminosäuren",
+      "Sie endet dort auf jeden Fall"
+    ],
+    "explanation": "Mehrere Codons können dieselbe Aminosäure bezeichnen. Ein solcher Austausch ändert die Aminosäure an dieser Stelle nicht; andere mögliche Auswirkungen sind damit nicht beurteilt.",
+    "source": {
+      "title": "Wikipedia · Genetischer Code",
+      "url": "https://de.wikipedia.org/wiki/Genetischer_Code"
+    }
+  },
+  {
+    "id": "schoolfair-de-adjektiv",
+    "category": "Deutsch",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Welches Wort beschreibt in „Der ruhige Hund schläft“ eine Eigenschaft?",
+    "answers": [
+      "ruhige",
+      "Der",
+      "Hund",
+      "schläft"
+    ],
+    "explanation": "Das Adjektiv ruhig beschreibt hier, wie der Hund ist. Seine Endung wird an das Nomen und die grammatische Form angepasst.",
+    "source": {
+      "title": "Wikipedia · Adjektiv",
+      "url": "https://de.wikipedia.org/wiki/Adjektiv"
+    }
+  },
+  {
+    "id": "schoolfair-de-imperativ",
+    "category": "Deutsch",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Welche Absicht drückt „Schließ bitte das Fenster!“ vor allem aus?",
+    "answers": [
+      "Eine Aufforderung",
+      "Eine Frage",
+      "Eine Vermutung",
+      "Einen Bericht über Vergangenes"
+    ],
+    "explanation": "Schließ ist eine Imperativform. Damit fordert die sprechende Person jemanden zu einer Handlung auf; bitte kann die Aufforderung höflicher machen.",
+    "source": {
+      "title": "Wikipedia · Imperativ",
+      "url": "https://de.wikipedia.org/wiki/Imperativ_(Modus)"
+    }
+  },
+  {
+    "id": "schoolfair-de-hauptsatz-verb",
+    "category": "Deutsch",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "An welcher Satzgliedstelle steht das finite Verb in „Heute fährt Leo mit dem Bus“?",
+    "answers": [
+      "An zweiter Stelle",
+      "An erster Stelle",
+      "An dritter Stelle",
+      "Immer an letzter Stelle"
+    ],
+    "explanation": "Im gewöhnlichen deutschen Aussagesatz steht das finite Verb an zweiter Satzgliedstelle. Das erste Satzglied ist hier die Zeitangabe Heute.",
+    "source": {
+      "title": "Wikipedia · Verbzweitstellung",
+      "url": "https://de.wikipedia.org/wiki/Verbzweitstellung"
+    }
+  },
+  {
+    "id": "schoolfair-de-obwohl",
+    "category": "Deutsch",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Welches Verhältnis zeigt „obwohl“ in „Obwohl sie müde war, lernte sie weiter“?",
+    "answers": [
+      "Einen erwartungswidrigen Gegensatz",
+      "Eine zeitliche Reihenfolge",
+      "Ein angestrebtes Ziel",
+      "Eine notwendige Bedingung"
+    ],
+    "explanation": "Obwohl leitet einen Konzessivsatz ein: Müdigkeit spricht hier gegen das Weiterlernen, verhindert es aber nicht. Die Erwartung wird durchbrochen.",
+    "source": {
+      "title": "Wikipedia · Konzessivsatz",
+      "url": "https://de.wikipedia.org/wiki/Konzessivsatz"
+    }
+  },
+  {
+    "id": "schoolfair-de-tatsache-meinung",
+    "category": "Deutsch",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Welche Aussage ist eine persönliche Bewertung statt einer bloßen Tatsachenbehauptung?",
+    "answers": [
+      "Der Film ist langweilig.",
+      "Der Film dauert 95 Minuten.",
+      "Der Film beginnt um 18 Uhr.",
+      "Der Film wurde in Köln gedreht."
+    ],
+    "explanation": "Langweilig ist eine wertende Einschätzung, über die Zuschauende unterschiedlich urteilen können. Dauer, Beginn und Drehort lassen sich dagegen anhand von Belegen prüfen.",
+    "source": {
+      "title": "Wikipedia · Werturteil",
+      "url": "https://de.wikipedia.org/wiki/Werturteil"
+    }
+  },
+  {
+    "id": "schoolfair-de-semikolon",
+    "category": "Deutsch",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Welche Aufgabe kann ein Semikolon zwischen zwei vollständigen Hauptsätzen erfüllen?",
+    "answers": [
+      "Eng zusammengehörige Sätze verbinden",
+      "Eine direkte Frage kennzeichnen",
+      "Ein fehlendes Verb ersetzen",
+      "Ein wörtliches Zitat beginnen"
+    ],
+    "explanation": "Das Semikolon trennt stärker als ein Komma und schwächer als ein Punkt. Es kann zwei grammatisch selbstständige, gedanklich eng verbundene Sätze zusammenhalten.",
+    "source": {
+      "title": "Wikipedia · Semikolon",
+      "url": "https://de.wikipedia.org/wiki/Semikolon"
+    }
+  },
+  {
+    "id": "schoolfair-de-korrelation",
+    "category": "Deutsch",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "An sonnigen Tagen steigen Eisverkauf und Sonnenbrände. Warum beweist das keinen Schaden durch Eis?",
+    "answers": [
+      "Das sonnige Wetter kann beides begünstigen.",
+      "Gleichzeitigkeit beweist stets eine Ursache.",
+      "Die größere Zahl verursacht stets die kleinere.",
+      "Nur schriftliche Daten können Ursachen zeigen."
+    ],
+    "explanation": "Zwei Größen können durch einen dritten Faktor zusammenhängen. Sonniges Wetter begünstigt Eisverkäufe und mehr Aufenthalt draußen; UV-Strahlung kann Sonnenbrand verursachen. Die Korrelation allein zeigt keinen Schaden durch Eis.",
+    "source": {
+      "title": "Wikipedia · Korrelation und Kausalität",
+      "url": "https://de.wikipedia.org/wiki/Korrelation"
+    }
+  },
+  {
+    "id": "schoolfair-de-falsches-dilemma",
+    "category": "Deutsch",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "„Entweder Schuluniformen oder niemand respektiert Regeln.“ Was ist an diesem Argument problematisch?",
+    "answers": [
+      "Es blendet weitere Möglichkeiten aus.",
+      "Es enthält überhaupt keine Behauptung.",
+      "Es belegt den Erfolg jeder Schuluniform.",
+      "Es widerlegt Regeln durch Messdaten."
+    ],
+    "explanation": "Ein falsches Dilemma stellt nur zwei Möglichkeiten dar, obwohl weitere denkbar sind. Respekt vor Regeln kann beispielsweise auch ohne eine Schuluniform entstehen.",
+    "source": {
+      "title": "Wikipedia · Falsches Dilemma",
+      "url": "https://de.wikipedia.org/wiki/Falsches_Dilemma"
+    }
+  },
+  {
+    "id": "schoolfair-de-verbale-ironie",
+    "category": "Deutsch",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Nach der dritten Panne sagt jemand genervt: „Das läuft ja ausgezeichnet.“ Welche Wirkung liegt nahe?",
+    "answers": [
+      "Ironie: Gemeint ist eine negative Bewertung.",
+      "Ein sachlicher Bericht über einen Erfolg",
+      "Eine unverbindliche Frage nach dem Ablauf",
+      "Eine wörtliche Handlungsanweisung"
+    ],
+    "explanation": "Der genervte Ton und die Pannen widersprechen dem positiven Wortlaut. Bei verbaler Ironie erschließt man die gemeinte Bewertung aus solchen Kontextsignalen.",
+    "source": {
+      "title": "Wikipedia · Ironie",
+      "url": "https://de.wikipedia.org/wiki/Ironie"
+    }
+  },
+  {
+    "id": "schoolfair-en-no-entry",
+    "category": "Englisch",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Was bedeutet das Schild „No entry“ an einer Tür?",
+    "answers": [
+      "Zutritt verboten",
+      "Eintritt kostenlos",
+      "Bitte anklopfen",
+      "Ausgang geöffnet"
+    ],
+    "explanation": "No entry verbietet hier das Betreten oder Hineingehen. Entry bezeichnet in diesem Zusammenhang den Zugang, nicht den Preis einer Eintrittskarte.",
+    "source": {
+      "title": "Cambridge Dictionary · no entry",
+      "url": "https://dictionary.cambridge.org/dictionary/english/no-entry"
+    }
+  },
+  {
+    "id": "schoolfair-en-do-question",
+    "category": "Englisch",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Welche Ergänzung bildet eine korrekte Frage: „___ you like this song?“",
+    "answers": [
+      "Do",
+      "Does",
+      "Doing",
+      "Done"
+    ],
+    "explanation": "Bei einer Frage im Simple Present wird mit you das Hilfsverb do verwendet. Does gehört zu he, she und it; das Hauptverb bleibt in der Grundform.",
+    "source": {
+      "title": "British Council · Present simple",
+      "url": "https://learnenglish.britishcouncil.org/grammar/english-grammar-reference/present-simple"
+    }
+  },
+  {
+    "id": "schoolfair-en-comparison-than",
+    "category": "Englisch",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Welches Wort passt: „Lea is taller ___ Ben“?",
+    "answers": [
+      "than",
+      "as",
+      "then",
+      "like"
+    ],
+    "explanation": "Bei einem Größenvergleich nach einer Komparativform wie taller steht than. Then bedeutet dagegen dann und stellt keinen solchen Vergleich her.",
+    "source": {
+      "title": "British Council · Comparative and superlative adjectives",
+      "url": "https://learnenglish.britishcouncil.org/grammar/english-grammar-reference/comparative-and-superlative-adjectives"
+    }
+  },
+  {
+    "id": "schoolfair-en-borrow-lend",
+    "category": "Englisch",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Welche Bitte bedeutet: „Kann ich mir deinen Stift ausleihen?“",
+    "answers": [
+      "Can I borrow your pen?",
+      "Can I lend you my pen?",
+      "Can I sell you my pen?",
+      "Can I keep your pen forever?"
+    ],
+    "explanation": "Borrow betrachtet das Ausleihen aus Sicht der Person, die etwas erhält. Lend beschreibt dagegen das Verleihen aus Sicht der Person, die etwas abgibt.",
+    "source": {
+      "title": "Cambridge Dictionary · borrow",
+      "url": "https://dictionary.cambridge.org/dictionary/english/borrow"
+    }
+  },
+  {
+    "id": "schoolfair-en-fewer-countable",
+    "category": "Englisch",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Welche Ergänzung passt in formellem Standardenglisch: „There are ___ cars today than yesterday“?",
+    "answers": [
+      "fewer",
+      "less",
+      "little",
+      "much"
+    ],
+    "explanation": "Cars ist ein zählbares Substantiv im Plural. Im formellen Standardenglisch verwendet man dafür fewer; less steht typischerweise bei nicht zählbaren Mengen.",
+    "source": {
+      "title": "Cambridge Dictionary · Less or fewer?",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/less-or-fewer"
+    }
+  },
+  {
+    "id": "schoolfair-en-must-not",
+    "category": "Englisch",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Was besagt „You must not touch the wire“?",
+    "answers": [
+      "Du darfst den Draht nicht berühren.",
+      "Du musst den Draht nicht berühren.",
+      "Du wirst den Draht sicher berühren.",
+      "Du hast den Draht schon berührt."
+    ],
+    "explanation": "Must not beziehungsweise mustn’t drückt ein Verbot aus. Das unterscheidet sich von don’t have to: Dabei ist eine Handlung nicht notwendig, aber nicht allein deshalb verboten.",
+    "source": {
+      "title": "British Council · Modals: permission and obligation",
+      "url": "https://learnenglish.britishcouncil.org/grammar/b1-b2-grammar/modals-permission-obligation"
+    }
+  },
+  {
+    "id": "schoolfair-en-second-conditional",
+    "category": "Englisch",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Welche Form beschreibt eine hypothetische Situation: „If I had more time, I ___ a new language“?",
+    "answers": [
+      "would learn",
+      "will learn",
+      "learn",
+      "have learned"
+    ],
+    "explanation": "Im Second Conditional steht im if-Satz gewöhnlich eine Vergangenheitsform und im Hauptsatz would mit Grundform. Gemeint ist hier eine vorgestellte Möglichkeit, keine vergangene Handlung.",
+    "source": {
+      "title": "British Council · Conditionals: zero, first and second",
+      "url": "https://learnenglish.britishcouncil.org/grammar/b1-b2-grammar/conditionals-zero-first-second"
+    }
+  },
+  {
+    "id": "schoolfair-en-despite-rewrite",
+    "category": "Englisch",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Welche Formulierung gibt „Despite the rain, we went outside“ sinngemäß wieder?",
+    "answers": [
+      "Although it rained, we went outside.",
+      "Because it rained, we stayed inside.",
+      "If it rains, we will go outside.",
+      "Before it rained, we stayed inside."
+    ],
+    "explanation": "Despite the rain und although it rained stellen beide einen Gegensatz dar: Es regnete, trotzdem ging die Gruppe hinaus. Despite steht hier vor einer Nominalgruppe, although vor einem Teilsatz.",
+    "source": {
+      "title": "Cambridge Dictionary · In spite of and despite",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/in-spite-of-and-despite"
+    }
+  },
+  {
+    "id": "schoolfair-en-qualified-judgment",
+    "category": "Englisch",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Ein Bericht nennt einen Plan „promising but untested“. Welche Haltung drückt das aus?",
+    "answers": [
+      "Hoffnungsvoll, aber noch vorsichtig",
+      "Vollständig überzeugt ohne jeden Vorbehalt",
+      "Grundsätzlich gegen jede neue Idee",
+      "Sicher, dass der Plan schon gescheitert ist"
+    ],
+    "explanation": "Promising bescheinigt Potenzial, untested weist auf die noch fehlende Erprobung hin. Zusammen ergeben die Wörter eine vorsichtig positive und keine uneingeschränkt zustimmende Bewertung.",
+    "source": {
+      "title": "Cambridge Dictionary · promising",
+      "url": "https://dictionary.cambridge.org/dictionary/english/promising"
+    }
+  },
+  {
+    "id": "schoolfair-history-roman-roads",
+    "category": "Geschichte",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Wozu dienten die ausgebauten Straßen im Römischen Reich unter anderem?",
+    "answers": [
+      "Transport, Handel und Truppenbewegungen",
+      "Nur der Einteilung landwirtschaftlicher Flächen",
+      "Vor allem der Versorgung mit Trinkwasser",
+      "Ausschließlich der Markierung der Reichsgrenze"
+    ],
+    "explanation": "Das Straßennetz verband weit entfernte Teile des Reiches. Es erleichterte militärische Transporte, Nachrichtenübermittlung und den Austausch von Waren.",
+    "source": {
+      "title": "Wikipedia · Römerstraße",
+      "url": "https://de.wikipedia.org/wiki/R%C3%B6merstra%C3%9Fe"
+    }
+  },
+  {
+    "id": "schoolfair-history-giza-tombs",
+    "category": "Geschichte",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Wozu dienten die großen altägyptischen Pyramiden von Gizeh ursprünglich?",
+    "answers": [
+      "Als Grabstätten für Pharaonen",
+      "Als Speicherhäuser für Getreide",
+      "Als Wohnpaläste für Beamte",
+      "Als Wachtürme der Stadtbefestigung"
+    ],
+    "explanation": "Die Pyramiden von Gizeh gehörten zu königlichen Grabanlagen. Ihre Errichtung war mit dem Totenkult und den religiösen Vorstellungen des alten Ägypten verbunden.",
+    "source": {
+      "title": "Wikipedia · Pyramiden von Gizeh",
+      "url": "https://de.wikipedia.org/wiki/Pyramiden_von_Gizeh"
+    }
+  },
+  {
+    "id": "schoolfair-history-material-source",
+    "category": "Geschichte",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Welche Art historischer Quelle ist eine Keramikscherbe aus einer Ausgrabung vor allem?",
+    "answers": [
+      "Eine Sachquelle",
+      "Eine Tonaufnahme",
+      "Ein schriftlicher Augenzeugenbericht",
+      "Eine moderne Romanfigur"
+    ],
+    "explanation": "Sachquellen sind materielle Überreste aus der Vergangenheit. Fundort, Material und Bearbeitung können Forschenden Hinweise auf frühere Lebensweisen geben.",
+    "source": {
+      "title": "Wikipedia · Quelle (Geschichtswissenschaft)",
+      "url": "https://de.wikipedia.org/wiki/Quelle_(Geschichtswissenschaft)"
+    }
+  },
+  {
+    "id": "schoolfair-history-railway-markets",
+    "category": "Geschichte",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Warum erleichterte die Eisenbahn im 19. Jahrhundert den Handel über größere Entfernungen?",
+    "answers": [
+      "Waren ließen sich schneller transportieren.",
+      "Sie ersetzte automatisch sämtliche Zollregeln.",
+      "Sie machte Fabriken von Brennstoffen unabhängig.",
+      "Sie sorgte überall für einheitliche Warenpreise."
+    ],
+    "explanation": "Eisenbahnen konnten große Warenmengen vergleichsweise schnell und regelmäßig transportieren. Dadurch ließen sich Produktion und Absatz über größere Gebiete miteinander verbinden.",
+    "source": {
+      "title": "Wikipedia · Geschichte der Eisenbahn",
+      "url": "https://de.wikipedia.org/wiki/Geschichte_der_Eisenbahn"
+    }
+  },
+  {
+    "id": "schoolfair-history-hanse-trade",
+    "category": "Geschichte",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Welche Aufgabe verband viele Städte und Kaufleute in der mittelalterlichen Hanse?",
+    "answers": [
+      "Handelsinteressen gemeinsam schützen",
+      "Eine gemeinsame Königsdynastie einsetzen",
+      "Europaweit einheitliche Kirchendienste regeln",
+      "Ausschließlich landwirtschaftliche Flächen verteilen"
+    ],
+    "explanation": "Die Hanse war ein Zusammenschluss von Kaufleuten und später Städten mit gemeinsamen Handelsinteressen. Privilegien und die Sicherung von Handelswegen waren wichtige Anliegen.",
+    "source": {
+      "title": "Wikipedia · Hanse",
+      "url": "https://de.wikipedia.org/wiki/Hanse"
+    }
+  },
+  {
+    "id": "schoolfair-history-before-common-era",
+    "category": "Geschichte",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Welches Datum liegt weiter zurück: 200 v. Chr. oder 100 v. Chr.?",
+    "answers": [
+      "200 v. Chr.",
+      "100 v. Chr.",
+      "Beide bezeichnen dasselbe Jahr.",
+      "Das lässt sich aus den Angaben nicht erkennen."
+    ],
+    "explanation": "Bei der üblichen Zählung vor Christus liegen größere Jahreszahlen weiter in der Vergangenheit. Die Zahlen werden auf dem Weg zum Beginn der Zeitrechnung kleiner.",
+    "source": {
+      "title": "Wikipedia · Zeitrechnung",
+      "url": "https://de.wikipedia.org/wiki/Zeitrechnung"
+    }
+  },
+  {
+    "id": "schoolfair-history-surviving-letters",
+    "category": "Geschichte",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Erhaltene Briefe stammen fast nur von wohlhabenden Menschen. Welche Grenze hat ihre Auswertung?",
+    "answers": [
+      "Ärmere Lebenswelten können unterrepräsentiert sein.",
+      "Die Briefe sind damit automatisch gefälscht.",
+      "Wohlhabende Menschen lebten damals als Einzige.",
+      "Jeder Brief beschreibt die gesamte Gesellschaft."
+    ],
+    "explanation": "Überlieferte Quellen bilden die Vergangenheit nicht vollständig ab. Wenn bestimmte Gruppen seltener schreiben konnten oder ihre Texte seltener erhalten blieben, können ihre Sichtweisen im Bestand fehlen.",
+    "source": {
+      "title": "Wikipedia · Quellenkritik",
+      "url": "https://de.wikipedia.org/wiki/Quellenkritik"
+    }
+  },
+  {
+    "id": "schoolfair-history-norm-practice",
+    "category": "Geschichte",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Ein altes Gesetz verbietet Kinderarbeit. Was beweist der Gesetzestext allein noch nicht?",
+    "answers": [
+      "Dass das Verbot überall eingehalten wurde",
+      "Dass ein Verbot schriftlich festgelegt wurde",
+      "Dass der Text eine rechtliche Regel enthält",
+      "Dass Kinderarbeit Gegenstand einer Regel war"
+    ],
+    "explanation": "Ein Gesetz zeigt zunächst, welche Norm festgelegt wurde. Ob sie tatsächlich durchgesetzt und befolgt wurde, muss anhand weiterer Quellen zur Lebens- und Verwaltungspraxis geprüft werden.",
+    "source": {
+      "title": "Wikipedia · Quellenkritik",
+      "url": "https://de.wikipedia.org/wiki/Quellenkritik"
+    }
+  },
+  {
+    "id": "schoolfair-history-map-inference",
+    "category": "Geschichte",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Eine historische Karte zeigt neue Grenzen. Welche Information liefert sie allein normalerweise nicht?",
+    "answers": [
+      "Wie die Bevölkerung den Grenzwechsel bewertete",
+      "Wo die eingezeichneten Grenzen verliefen",
+      "Welche Gebiete die Karte unterscheidet",
+      "Welche Ortsnamen die Karte verwendet"
+    ],
+    "explanation": "Eine Karte stellt ausgewählte räumliche Informationen dar. Einstellungen und Erfahrungen der Bevölkerung lassen sich daraus nicht einfach ablesen; dafür braucht man andere geeignete Quellen.",
+    "source": {
+      "title": "Wikipedia · Historische Karte",
+      "url": "https://de.wikipedia.org/wiki/Historische_Karte"
+    }
+  },
+  {
+    "id": "schoolfair-politics-petition",
+    "category": "Politik & Wirtschaft",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Was erlaubt das Petitionsrecht nach Artikel 17 des Grundgesetzes grundsätzlich?",
+    "answers": [
+      "Bitten oder Beschwerden an zuständige Stellen",
+      "Jede Gerichtsentscheidung selbst aufheben",
+      "Ohne Wahl ein Ministeramt übernehmen",
+      "Jede verlangte Gesetzesänderung erzwingen"
+    ],
+    "explanation": "Alle Menschen dürfen sich schriftlich mit Bitten oder Beschwerden an zuständige Stellen und Volksvertretungen wenden. Das Recht garantiert die Eingabe, nicht die Erfüllung jeder Forderung.",
+    "source": {
+      "title": "Grundgesetz · Artikel 17",
+      "url": "https://www.gesetze-im-internet.de/gg/art_17.html"
+    }
+  },
+  {
+    "id": "schoolfair-politics-coalition",
+    "category": "Politik & Wirtschaft",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Was bedeutet eine Regierungskoalition in einem parlamentarischen System?",
+    "answers": [
+      "Mehrere Parteien bilden gemeinsam die Regierung.",
+      "Eine Partei unterstützt die Regierung nur von außen.",
+      "Mehrere Bundesländer schließen sich zusammen.",
+      "Das Parlament löst die Regierung vorzeitig auf."
+    ],
+    "explanation": "Wenn mehrere Parteien gemeinsam regieren, spricht man von einer Koalition. Sie vereinbaren dazu meist gemeinsame Ziele und die Zusammenarbeit ihrer Fraktionen.",
+    "source": {
+      "title": "Wikipedia · Koalition (Politik)",
+      "url": "https://de.wikipedia.org/wiki/Koalition_(Politik)"
+    }
+  },
+  {
+    "id": "schoolfair-economics-profit-revenue",
+    "category": "Politik & Wirtschaft",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Ein Laden hat 1.000 € Umsatz und 700 € Kosten. Wie hoch ist sein Gewinn in diesem einfachen Modell?",
+    "answers": [
+      "300 €",
+      "700 €",
+      "1.000 €",
+      "1.700 €"
+    ],
+    "explanation": "Im vereinfachten Modell ist der Gewinn gleich Umsatz minus Kosten. Umsatz und Gewinn sind deshalb nicht dasselbe: Ein Teil der Einnahmen wird für Kosten benötigt.",
+    "source": {
+      "title": "Wikipedia · Gewinn",
+      "url": "https://de.wikipedia.org/wiki/Gewinn"
+    }
+  },
+  {
+    "id": "schoolfair-politics-social-insurance",
+    "category": "Politik & Wirtschaft",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Welche Grundidee verbindet die gesetzlichen Sozialversicherungen in Deutschland?",
+    "answers": [
+      "Gemeinsame Absicherung bestimmter Lebensrisiken",
+      "Jede versicherte Person trägt jedes Risiko allein.",
+      "Beiträge sind ausschließlich private Geschenke.",
+      "Versicherung ersetzt alle staatlichen Gesetze."
+    ],
+    "explanation": "Sozialversicherungen sichern beispielsweise Krankheit, Arbeitslosigkeit oder Alter ab. Viele Menschen finanzieren gemeinsam Leistungen nach gesetzlichen Regeln; die einzelnen Zweige unterscheiden sich im Detail.",
+    "source": {
+      "title": "Wikipedia · Sozialversicherung (Deutschland)",
+      "url": "https://de.wikipedia.org/wiki/Sozialversicherung_(Deutschland)"
+    }
+  },
+  {
+    "id": "schoolfair-economics-monopoly",
+    "category": "Politik & Wirtschaft",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Was kennzeichnet ein Angebotsmonopol auf einem betrachteten Markt?",
+    "answers": [
+      "Nur ein Anbieter steht vielen Nachfragenden gegenüber.",
+      "Alle Anbieter haben denselben kleinen Marktanteil.",
+      "Es gibt weder Anbieter noch Nachfragende.",
+      "Jeder Nachfragende stellt sein Produkt selbst her."
+    ],
+    "explanation": "Ein Angebotsmonopol liegt vor, wenn ein einziger Anbieter den betrachteten Markt bedient. Ob dies zutrifft, hängt auch davon ab, welche Produkte und welches Gebiet zum Markt gezählt werden.",
+    "source": {
+      "title": "Wikipedia · Monopol",
+      "url": "https://de.wikipedia.org/wiki/Monopol"
+    }
+  },
+  {
+    "id": "schoolfair-politics-citizen-initiative",
+    "category": "Politik & Wirtschaft",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Was ist eine Bürgerinitiative typischerweise?",
+    "answers": [
+      "Ein Zusammenschluss für ein konkretes Anliegen",
+      "Ein Gericht zur Änderung von Grundrechten",
+      "Eine automatisch im Bundestag vertretene Partei",
+      "Eine Behörde, die Bundessteuern festsetzt"
+    ],
+    "explanation": "Bürgerinitiativen entstehen oft aus einem konkreten örtlichen oder politischen Anliegen. Sie können Öffentlichkeit herstellen und sich politisch einsetzen, ohne selbst eine Partei oder staatliche Stelle zu sein.",
+    "source": {
+      "title": "Wikipedia · Bürgerinitiative",
+      "url": "https://de.wikipedia.org/wiki/B%C3%BCrgerinitiative"
+    }
+  },
+  {
+    "id": "schoolfair-politics-interest-conflict",
+    "category": "Politik & Wirtschaft",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Ein Ratsmitglied besitzt Anteile an einer Firma, die einen Auftrag der Stadt will. Warum ist Offenlegung wichtig?",
+    "answers": [
+      "Private Interessen können das Urteil beeinflussen.",
+      "Firmenanteile garantieren automatisch Korruption.",
+      "Beteiligungen machen einen Auftrag stets billiger.",
+      "Private Interessen ersetzen die Vergaberegeln."
+    ],
+    "explanation": "Ein Interessenkonflikt bedeutet, dass private Interessen mit einer öffentlichen Aufgabe kollidieren können. Transparenz und passende Verfahrensregeln helfen bei der Kontrolle; allein die Beteiligung beweist noch keine Korruption.",
+    "source": {
+      "title": "Wikipedia · Interessenkonflikt",
+      "url": "https://de.wikipedia.org/wiki/Interessenkonflikt"
+    }
+  },
+  {
+    "id": "schoolfair-economics-tax-incidence",
+    "category": "Politik & Wirtschaft",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Eine Firma zahlt eine neue Steuer und erhöht deshalb ihre Preise. Wer kann einen Teil der Steuerlast tragen?",
+    "answers": [
+      "Die Kundschaft über höhere Preise",
+      "Zwingend nur die gesetzlich zahlende Firma",
+      "Ausschließlich die Beschäftigten des Finanzamts",
+      "Niemand, sobald die Preise angepasst wurden"
+    ],
+    "explanation": "Die wirtschaftliche Steuerlast kann weitergegeben werden, etwa über Preise. Wer die Steuer rechtlich abführt und wer ihre Kosten letztlich trägt, muss deshalb nicht dieselbe Person sein.",
+    "source": {
+      "title": "Wikipedia · Steuerinzidenz",
+      "url": "https://de.wikipedia.org/wiki/Steuerinzidenz"
+    }
+  },
+  {
+    "id": "schoolfair-economics-balanced-budget-debt",
+    "category": "Politik & Wirtschaft",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Ein Staat hat alte Schulden und dieses Jahr einen ausgeglichenen Haushalt. Was folgt daraus?",
+    "answers": [
+      "Die alten Schulden verschwinden dadurch nicht.",
+      "Der Staat ist damit automatisch schuldenfrei.",
+      "Er hat zwingend einen Haushaltsüberschuss.",
+      "Jede diesjährige Ausgabe ist ein neuer Kredit."
+    ],
+    "explanation": "Ein ausgeglichener Haushalt bedeutet, dass sich Einnahmen und Ausgaben im betrachteten Zeitraum decken. Der zuvor angesammelte Schuldenbestand wird dadurch nicht automatisch getilgt.",
+    "source": {
+      "title": "Wikipedia · Staatshaushalt",
+      "url": "https://de.wikipedia.org/wiki/Staatshaushalt"
+    }
+  }
+]

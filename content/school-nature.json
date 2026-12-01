@@ -343,7 +343,7 @@
     "id": "bio-hardy-weinberg",
     "category": "Biologie",
     "difficulty": 3,
-    "prompt": "Im Hardy-Weinberg-Gleichgewicht beträgt die Häufigkeit des Allels a 0,3. Wie häufig ist der Genotyp aa?",
+    "prompt": "Im Modell gilt für den Genotyp aa die Häufigkeit q². Bei q = 0,3: Wie häufig ist aa?",
     "answers": [
       "9 %",
       "30 %",
@@ -394,12 +394,12 @@
     "id": "bio-calvinzyklus-rubisco",
     "category": "Biologie",
     "difficulty": 3,
-    "prompt": "Welche Aufgabe erfüllt Rubisco im Calvinzyklus?",
+    "prompt": "Bei der Fotosynthese wird CO₂ in Zucker eingebaut. Welche Aufgabe erfüllt das Enzym Rubisco dabei?",
     "answers": [
-      "Es katalysiert die Bindung von CO₂ an RuBP",
-      "Es spaltet Wasser am Photosystem II",
-      "Es katalysiert die Bildung von ATP aus ADP am Thylakoid",
-      "Es transportiert Elektronen zwischen den beiden Photosystemen"
+      "Bindung von CO₂ an einen Zuckerbaustein",
+      "Spaltung von Wasser am Photosystem II",
+      "Bildung von ATP am Thylakoid",
+      "Transport von Elektronen zwischen den Photosystemen"
     ],
     "explanation": "Rubisco katalysiert die erste CO₂-Fixierung des Calvinzyklus. Der aufgenommene Kohlenstoff kann anschließend in organische Verbindungen eingebaut werden.",
     "source": {
@@ -938,12 +938,12 @@
     "id": "chem-sn1",
     "category": "Chemie",
     "difficulty": 3,
-    "prompt": "Welcher Schritt bestimmt bei einer idealisierten SN1-Reaktion typischerweise die Geschwindigkeit?",
+    "prompt": "Bei SN1 entsteht zuerst langsam ein Carbokation. Der folgende Angriff ist schnell. Was begrenzt meist das Tempo?",
     "answers": [
-      "Die Bildung des Carbokations durch Abgang der Abgangsgruppe",
-      "Der gleichzeitige Angriff des Nukleophils und Abgang der Abgangsgruppe",
-      "Die abschließende schnelle Abgabe eines Protons nach dem Angriff",
-      "Die Diffusion des bereits gebildeten Produkts durch das Lösungsmittel"
+      "Die Bildung des Carbokations im ersten Schritt",
+      "Der schnelle Angriff im zweiten Schritt",
+      "Die Bewegung des fertigen Produkts in der Lösung",
+      "Allein die Farbe der reagierenden Stoffe"
     ],
     "explanation": "Bei SN1 entsteht zunächst in einem langsamen Schritt ein Carbokation. Der nachfolgende nukleophile Angriff ist im einfachen Modell schneller; die Geschwindigkeit hängt daher wesentlich vom Substrat ab.",
     "source": {
