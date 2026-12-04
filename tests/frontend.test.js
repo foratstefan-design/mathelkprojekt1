@@ -367,13 +367,30 @@ assert.equal(execute('run.timeLimitMs'),46000);
 setRun({readingBonusMs:0});
 assert.ok(!query('#main').innerHTML.includes('reading-time-note'));
 execute("screen='home';version++;selectedMode='mix';");
-handler=()=>({questions:12000,families:10000,remainingFreeFamilies:9000,mixQuestions:300,mixFamilies:300,remainingMixFamilies:280});
+handler=()=>({questions:12000,families:10000,remainingFreeFamilies:9000,mixQuestions:300,mixFamilies:300,remainingMixFamilies:280,fullBankQuestions:9500,fullBankFamilies:9000,remainingFullBankFamilies:8500});
 await execute('loadCatalog(version)');
 assert.match(query('#catalog-note').innerHTML,/300 Schul- und Wissensfragen im Mix/);
 assert.match(query('#catalog-note').innerHTML,/280 ungesehene Mix-Fragen/);
-assert.ok(!query('#catalog-note').innerHTML.includes('10.000'));
+assert.match(query('#catalog-note').innerHTML,/Gesamtbestand: 10\.000 unterschiedliche Fragen/);
 execute("selectedMode='common';renderCatalog(catalogData)");
 assert.match(query('#catalog-note').innerHTML,/10\.000 verschiedene Fragen/);
 execute('instructions()');
 assert.match(query('#main').innerHTML,/bis zu 35 Sekunden zusätzliche Lesezeit/);
 assert.match(query('#main').innerHTML,/höchstens 60 Sekunden/);
+
+// The large original bank has an explicit, optional entry point and clear counts.
+execute("selectedMode='explore';renderCatalog(catalogData)");
+assert.match(query('#catalog-note').innerHTML,/9\.000 verschiedene Fragen im Großen Mix/);
+assert.match(query('#catalog-note').innerHTML,/8\.500 ungesehene Fragen im Großen Mix/);
+assert.match(query('#catalog-note').innerHTML,/10\.000 unterschiedliche Fragen/);
+assert.equal(execute("modeInfo('explore').label"),'Großer Mix');
+for(const [altitude,difficulty,label] of [[2999,1,'LEICHT'],[3000,2,'MITTEL'],[6000,3,'SCHWER']]){
+  setRun({mode:'explore',altitude,question:{...q,difficulty}});
+  execute('setAltitude(run.altitude,false)');
+  assert.match(query('#main').innerHTML,new RegExp('data-level="'+difficulty+'">'+label+'</span>'));
+  assert.equal(scenes[0].calls.filter(call=>call[0]==='course').at(-1)[1],'mix');
+}
+execute('instructions()');
+assert.match(query('#main').innerHTML,/Großen Mix/);
+assert.match(query('#main').innerHTML,/Quellfakten sind ebenfalls keine fertigen Quizfragen/);
+assert.match(query('#main').innerHTML,/auch beim Wechsel zwischen Mix und Großem Mix ausgelassen/);

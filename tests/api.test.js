@@ -431,3 +431,33 @@ test('previously saved daily windows and active free snapshots receive no retroa
     }
   }finally{Date.now=realNow;f.sqlite.close();}
 });
+
+
+test('Großer Mix is a supported free mode with reading time, frozen retries and full-bank status',async()=>{
+  const f=fixture();
+  try{
+    f.sqlite.prepare("UPDATE question_catalog SET content_json=json_set(content_json,'$.basis','wikidata')").run();
+    const fresh=await f.call('start',{mode:'explore'});
+    assert.equal(fresh.httpStatus,200);assert.equal(fresh.mode,'explore');assert.equal(fresh.kind,'free');assert.equal(fresh.question,null);
+    const armed=await f.call('next',{runId:fresh.id});assert.equal(armed.status,'flying');assert.equal(armed.question.basis,'wikidata');assert.equal(armed.question.difficulty,1);
+    assert.equal(armed.question.correctId,undefined);assert.equal(armed.question.source,undefined);
+    assert.equal(armed.timeLimitMs,timeLimitMs(0,{question:armed.question}));
+    const resumed=await f.call('run?id='+fresh.id);assert.deepEqual(resumed.question,armed.question);assert.equal(resumed.deadline,armed.deadline);
+    const correctId=q(f,armed).correctId;
+    const answered=await right(f,armed);assert.equal(answered.result.correct,true);assert.equal(answered.question,null);assert.equal(answered.deadline,null);
+    const replay=await f.call('answer',post(armed,correctId));
+    assert.deepEqual(replay.result,answered.result);
+    const catalog=await f.call('catalog');assert.ok(catalog.fullBankFamilies>0);assert.ok(catalog.remainingFullBankFamilies<catalog.fullBankFamilies);assert.equal(catalog.mixFamilies,0);
+    const stats=await f.call('stats');assert.equal(stats.byMode.explore.flights,1);
+    f.sqlite.prepare('UPDATE runs SET altitude=6000 WHERE id=?').run(fresh.id);
+    const expert=await f.call('next',{runId:fresh.id});assert.equal(expert.question.difficulty,3);
+    assert.notEqual(expert.question.familyId,armed.question.familyId);
+    let falling=expert;
+    for(let i=0;i<3;i++){
+      falling=await wrong(f,falling);
+      if(i<2)falling=await f.call('next',{runId:fresh.id});
+    }
+    assert.equal(falling.status,'crashed');
+    const history=await f.call('history');assert.equal(history.flights[0].mode,'explore');
+  }finally{f.sqlite.close();}
+});

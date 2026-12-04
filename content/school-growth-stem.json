@@ -1,0 +1,2162 @@
+[
+  {
+    "id": "schoolmore-math-negative-ordnung",
+    "category": "Mathematik",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Welche Zahl liegt auf der Zahlengeraden zwischen −2 und 0?",
+    "answers": [
+      "−1",
+      "−3",
+      "1",
+      "2"
+    ],
+    "explanation": "Auf der Zahlengeraden wachsen Zahlen nach rechts. Zwischen −2 und 0 liegt −1; −3 liegt links davon.",
+    "source": {
+      "title": "Wikipedia · Zahlengerade",
+      "url": "https://de.wikipedia.org/wiki/Zahlengerade"
+    }
+  },
+  {
+    "id": "schoolmore-math-modus",
+    "category": "Mathematik",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Die Werte lauten 2, 4, 4, 4 und 7. Welcher Wert ist der Modus?",
+    "answers": [
+      "4",
+      "2",
+      "7",
+      "21"
+    ],
+    "explanation": "Der Modus ist der am häufigsten vorkommende Wert. Hier kommt die 4 dreimal und jede andere Zahl nur einmal vor.",
+    "source": {
+      "title": "Wikipedia · Modus (Statistik)",
+      "url": "https://de.wikipedia.org/wiki/Modus_(Statistik)"
+    }
+  },
+  {
+    "id": "schoolmore-math-quader-volumen",
+    "category": "Mathematik",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Ein Quader misst 3 cm × 4 cm × 5 cm. Wie groß ist sein Volumen?",
+    "answers": [
+      "60 cm³",
+      "12 cm³",
+      "20 cm³",
+      "94 cm³"
+    ],
+    "explanation": "Das Volumen eines Quaders ist Länge mal Breite mal Höhe. Die drei Längen ergeben hier 3 · 4 · 5 = 60 Kubikzentimeter.",
+    "source": {
+      "title": "Wikipedia · Quader",
+      "url": "https://de.wikipedia.org/wiki/Quader"
+    }
+  },
+  {
+    "id": "schoolmore-math-prozentpunkte",
+    "category": "Mathematik",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Ein Anteil steigt von 20 % auf 30 %. Um wie viele Prozentpunkte steigt er?",
+    "answers": [
+      "10 Prozentpunkte",
+      "50 Prozentpunkte",
+      "30 Prozentpunkte",
+      "150 Prozentpunkte"
+    ],
+    "explanation": "Prozentpunkte sind die Differenz zweier Prozentangaben: 30 minus 20 ergibt 10. Die relative Zunahme von 50 Prozent ist eine andere Angabe.",
+    "source": {
+      "title": "Wikipedia · Prozentpunkt",
+      "url": "https://de.wikipedia.org/wiki/Prozentpunkt"
+    }
+  },
+  {
+    "id": "schoolmore-math-spannweite",
+    "category": "Mathematik",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Die Messwerte sind 3, 5, 6 und 11. Wie groß ist ihre Spannweite?",
+    "answers": [
+      "8",
+      "11",
+      "25",
+      "5"
+    ],
+    "explanation": "Die Spannweite ist der größte minus der kleinste Wert. Sie beträgt hier 11 − 3 = 8 und berücksichtigt die Werte dazwischen nicht.",
+    "source": {
+      "title": "Wikipedia · Spannweite (Statistik)",
+      "url": "https://de.wikipedia.org/wiki/Spannweite_(Statistik)"
+    }
+  },
+  {
+    "id": "schoolmore-math-antiproportional-arbeit",
+    "category": "Mathematik",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Ein Job dauert mit zwei gleich schnellen Personen 6 Stunden. Wie lange brauchen vier im idealen Modell?",
+    "answers": [
+      "3 Stunden",
+      "12 Stunden",
+      "6 Stunden",
+      "24 Stunden"
+    ],
+    "explanation": "Bei perfekt aufteilbarer Arbeit und gleicher Leistung halbiert doppelte Personenzahl die benötigte Zeit. In der Praxis können Absprachen dieses Modell begrenzen.",
+    "source": {
+      "title": "Wikipedia · Antiproportionalität",
+      "url": "https://de.wikipedia.org/wiki/Antiproportionalität"
+    }
+  },
+  {
+    "id": "schoolmore-math-spitzer-winkel",
+    "category": "Mathematik",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Welche Winkelgröße beschreibt einen spitzen Winkel?",
+    "answers": [
+      "35°",
+      "90°",
+      "120°",
+      "180°"
+    ],
+    "explanation": "Ein spitzer Winkel ist größer als 0 Grad und kleiner als 90 Grad. 90 Grad heißen rechter Winkel, größere Winkel bis 180 Grad stumpf.",
+    "source": {
+      "title": "Wikipedia · Winkel",
+      "url": "https://de.wikipedia.org/wiki/Winkel"
+    }
+  },
+  {
+    "id": "schoolmore-math-zeit-dezimalstunden",
+    "category": "Mathematik",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Wie viele Minuten sind 1,5 Stunden?",
+    "answers": [
+      "90 Minuten",
+      "150 Minuten",
+      "65 Minuten",
+      "75 Minuten"
+    ],
+    "explanation": "Eine Stunde hat 60 Minuten. Deshalb entsprechen 1,5 Stunden den 60 Minuten einer ganzen plus 30 Minuten einer halben Stunde.",
+    "source": {
+      "title": "Wikipedia · Stunde",
+      "url": "https://de.wikipedia.org/wiki/Stunde"
+    }
+  },
+  {
+    "id": "schoolmore-math-dreieck-grundseite-hoehe",
+    "category": "Mathematik",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Ein Dreieck hat Grundseite 8 cm und zugehörige Höhe 5 cm. Wie groß ist seine Fläche?",
+    "answers": [
+      "20 cm²",
+      "40 cm²",
+      "13 cm²",
+      "80 cm²"
+    ],
+    "explanation": "Die Dreiecksfläche ist die Hälfte von Grundseite mal zugehöriger Höhe: 8 · 5 geteilt durch 2 ergibt 20 Quadratzentimeter.",
+    "source": {
+      "title": "Wikipedia · Dreieck",
+      "url": "https://de.wikipedia.org/wiki/Dreieck"
+    }
+  },
+  {
+    "id": "schoolmore-math-funktion-startwert",
+    "category": "Mathematik",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Ein Tarif kostet K(x) = 4 + 0,20x Euro. Welche Bedeutung hat die 4?",
+    "answers": [
+      "Die Kosten auch bei x = 0",
+      "Die Kosten je zusätzlicher Einheit x",
+      "Die größte mögliche Rechnung",
+      "Die Steigung des Graphen"
+    ],
+    "explanation": "Setzt man x = 0 ein, bleibt K(0) = 4. Die 4 ist der feste Startwert beziehungsweise die Grundgebühr, während 0,20 die Änderung je Einheit beschreibt.",
+    "source": {
+      "title": "Wikipedia · Lineare Funktion",
+      "url": "https://de.wikipedia.org/wiki/Lineare_Funktion"
+    }
+  },
+  {
+    "id": "schoolmore-math-ausklammern",
+    "category": "Mathematik",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Welche Form entsteht durch vollständiges Ausklammern von x aus x² + 3x?",
+    "answers": [
+      "x(x + 3)",
+      "x(x² + 3)",
+      "x + 3",
+      "x²(1 + 3)"
+    ],
+    "explanation": "Beide Summanden enthalten den Faktor x. Durch das Distributivgesetz ist x² + 3x genau x · (x + 3), auch für x = 0.",
+    "source": {
+      "title": "Wikipedia · Distributivgesetz",
+      "url": "https://de.wikipedia.org/wiki/Distributivgesetz"
+    }
+  },
+  {
+    "id": "schoolmore-math-ungleichung-negativer-faktor",
+    "category": "Mathematik",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Für x gilt x < 3. Welche Aussage folgt beim Multiplizieren mit −2?",
+    "answers": [
+      "−2x > −6",
+      "−2x < −6",
+      "−2x = −6",
+      "x > 3"
+    ],
+    "explanation": "Bei Multiplikation einer Ungleichung mit einer negativen Zahl kehrt sich das Vergleichszeichen um. Die Reihenfolge auf der Zahlengeraden wird gespiegelt.",
+    "source": {
+      "title": "Wikipedia · Ungleichung",
+      "url": "https://de.wikipedia.org/wiki/Ungleichung"
+    }
+  },
+  {
+    "id": "schoolmore-math-wissenschaftliche-schreibweise",
+    "category": "Mathematik",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Welche wissenschaftliche Schreibweise entspricht 0,00072?",
+    "answers": [
+      "7,2 · 10⁻⁴",
+      "7,2 · 10⁴",
+      "72 · 10⁻²",
+      "7,2 · 10⁻⁵"
+    ],
+    "explanation": "Die negative Zehnerpotenz verschiebt das Komma nach links. Vier Stellen aus 7,2 ergeben 0,00072; der Vorfaktor liegt zwischen 1 und 10.",
+    "source": {
+      "title": "Wikipedia · Wissenschaftliche Notation",
+      "url": "https://de.wikipedia.org/wiki/Wissenschaftliche_Notation"
+    }
+  },
+  {
+    "id": "schoolmore-math-gegenereignis",
+    "category": "Mathematik",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Die Wahrscheinlichkeit für Regen ist 0,3. Wie groß ist die Wahrscheinlichkeit für keinen Regen?",
+    "answers": [
+      "0,7",
+      "0,3",
+      "1,3",
+      "0,09"
+    ],
+    "explanation": "Regen und kein Regen sind in diesem Modell Gegenereignisse. Ihre Wahrscheinlichkeiten addieren sich zu 1, daher ist 1 − 0,3 = 0,7.",
+    "source": {
+      "title": "Wikipedia · Gegenereignis",
+      "url": "https://de.wikipedia.org/wiki/Gegenereignis"
+    }
+  },
+  {
+    "id": "schoolmore-math-aehnlichkeit-flaeche",
+    "category": "Mathematik",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Ein Vieleck wird maßstabsgetreu mit Faktor 3 vergrößert. Wie verändert sich seine Fläche?",
+    "answers": [
+      "Sie wird neunmal so groß",
+      "Sie wird dreimal so groß",
+      "Sie wird sechsmal so groß",
+      "Sie bleibt gleich"
+    ],
+    "explanation": "Bei ähnlichen ebenen Figuren wächst die Fläche mit dem Quadrat des Längenfaktors. Der Faktor 3 für Längen ergibt deshalb den Flächenfaktor 9.",
+    "source": {
+      "title": "Wikipedia · Ähnlichkeit (Geometrie)",
+      "url": "https://de.wikipedia.org/wiki/Ähnlichkeit_(Geometrie)"
+    }
+  },
+  {
+    "id": "schoolmore-math-mengen-ueberschneidung",
+    "category": "Mathematik",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "12 Personen spielen Schach, 9 Tennis, 4 beides. Wie viele spielen mindestens eines der beiden Spiele?",
+    "answers": [
+      "17",
+      "21",
+      "25",
+      "13"
+    ],
+    "explanation": "Beim Addieren von 12 und 9 werden die vier Personen mit beiden Hobbys doppelt gezählt. Man zieht sie einmal ab: 12 + 9 − 4 = 17.",
+    "source": {
+      "title": "Wikipedia · Prinzip von Inklusion und Exklusion",
+      "url": "https://de.wikipedia.org/wiki/Prinzip_von_Inklusion_und_Exklusion"
+    }
+  },
+  {
+    "id": "schoolmore-math-grenzwert-dominante-terme",
+    "category": "Mathematik",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Welchem Wert nähert sich (3x² + 1)/(x² + 5), wenn x beliebig groß wird?",
+    "answers": [
+      "3",
+      "0",
+      "1",
+      "5"
+    ],
+    "explanation": "Teilt man Zähler und Nenner durch x², erhält man (3 + 1/x²)/(1 + 5/x²). Die Brüche mit x² im Nenner verschwinden im Grenzwert.",
+    "source": {
+      "title": "Wikipedia · Grenzwert (Funktion)",
+      "url": "https://de.wikipedia.org/wiki/Grenzwert_(Funktion)"
+    }
+  },
+  {
+    "id": "schoolmore-math-produktregel",
+    "category": "Mathematik",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Welche Ableitung ergibt die Produktregel für f(x) = x² · sin(x)?",
+    "answers": [
+      "2x·sin(x) + x²·cos(x)",
+      "2x·cos(x)",
+      "x²·cos(x)",
+      "2x·sin(x)"
+    ],
+    "explanation": "Die Produktregel lautet (uv)′ = u′v + uv′. Beide Faktoren tragen einen Summanden bei; nur die beiden Ableitungen zu multiplizieren reicht nicht.",
+    "source": {
+      "title": "Wikipedia · Produktregel",
+      "url": "https://de.wikipedia.org/wiki/Produktregel"
+    }
+  },
+  {
+    "id": "schoolmore-math-exponentialfunktion-ableitung",
+    "category": "Mathematik",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Welche Funktion ist die Ableitung von f(x) = eˣ?",
+    "answers": [
+      "eˣ",
+      "x·eˣ",
+      "eˣ⁻¹",
+      "1/x"
+    ],
+    "explanation": "Die natürliche Exponentialfunktion ist ihre eigene Ableitung. Ihre momentane Änderungsrate ist an jeder Stelle gleich ihrem Funktionswert.",
+    "source": {
+      "title": "Wikipedia · Exponentialfunktion",
+      "url": "https://de.wikipedia.org/wiki/Exponentialfunktion"
+    }
+  },
+  {
+    "id": "schoolmore-math-geschwindigkeit-integral-weg",
+    "category": "Mathematik",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "v(t) ist während einer Fahrt nie negativ. Was beschreibt ∫ v(t) dt über die Fahrtdauer?",
+    "answers": [
+      "Die zurückgelegte Strecke",
+      "Die Beschleunigung am Ende",
+      "Die größte Geschwindigkeit",
+      "Die Dauer eines einzelnen Messpunkts"
+    ],
+    "explanation": "Das Integral summiert Geschwindigkeit über kleine Zeitabschnitte. Wenn v nicht negativ wird, entspricht diese aufsummierte Ortsänderung der zurückgelegten Strecke.",
+    "source": {
+      "title": "Wikipedia · Integralrechnung",
+      "url": "https://de.wikipedia.org/wiki/Integralrechnung"
+    }
+  },
+  {
+    "id": "schoolmore-math-betrag-spitze-ableitung",
+    "category": "Mathematik",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "f(x) = |x| hat bei 0 ein Minimum. Warum kann man dort nicht f′(0) = 0 verwenden?",
+    "answers": [
+      "Die Ableitung existiert an der Spitze nicht",
+      "Jedes Minimum hat eine negative Ableitung",
+      "Der Funktionswert ist dort unendlich",
+      "Beträge können keine Minima haben"
+    ],
+    "explanation": "Links von 0 hat die Betragsfunktion Steigung −1, rechts Steigung +1. Die unterschiedlichen einseitigen Steigungen verhindern eine Ableitung an der Spitze.",
+    "source": {
+      "title": "Wikipedia · Betragsfunktion",
+      "url": "https://de.wikipedia.org/wiki/Betragsfunktion"
+    }
+  },
+  {
+    "id": "schoolmore-math-binomial-varianz",
+    "category": "Mathematik",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Für eine Binomialverteilung gilt Var(X) = np(1−p). Wie groß ist Var(X) bei n = 20 und p = 0,5?",
+    "answers": [
+      "5",
+      "10",
+      "20",
+      "0,25"
+    ],
+    "explanation": "Mit der angegebenen Formel erhält man 20 · 0,5 · 0,5 = 5. Die Varianz beschreibt Streuung und ist hier nicht mit dem Erwartungswert 10 identisch.",
+    "source": {
+      "title": "Wikipedia · Binomialverteilung",
+      "url": "https://de.wikipedia.org/wiki/Binomialverteilung"
+    }
+  },
+  {
+    "id": "schoolmore-math-projektion-vektor",
+    "category": "Mathematik",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Die Projektion ist ((u·v)/(v·v))v. Für u=(2,2), v=(4,0): Welche Projektion folgt?",
+    "answers": [
+      "(2,0)",
+      "(0,2)",
+      "(4,4)",
+      "(1,1)"
+    ],
+    "explanation": "Es gilt u·v = 8 und v·v = 16. Der Faktor ist daher 1/2; die Projektion auf die Richtung von v ist (1/2) · (4,0) = (2,0).",
+    "source": {
+      "title": "Wikipedia · Orthogonalprojektion",
+      "url": "https://de.wikipedia.org/wiki/Orthogonalprojektion"
+    }
+  },
+  {
+    "id": "schoolmore-math-komplex-konjugierte",
+    "category": "Mathematik",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Für i gilt i² = −1. Welchen Wert hat (2 + i)(2 − i)?",
+    "answers": [
+      "5",
+      "3",
+      "4 + 2i",
+      "4 − 2i"
+    ],
+    "explanation": "Beim Ausmultiplizieren heben sich die gemischten Terme auf. Übrig bleibt 4 − i² und damit wegen i² = −1 die reelle Zahl 5.",
+    "source": {
+      "title": "Wikipedia · Komplexe Zahl",
+      "url": "https://de.wikipedia.org/wiki/Komplexe_Zahl"
+    }
+  },
+  {
+    "id": "schoolmore-physik-gummi-isolator",
+    "category": "Physik",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Warum umhüllt man viele elektrische Leitungen mit geeignetem Kunststoff oder Gummi?",
+    "answers": [
+      "Die Hülle leitet Strom nur sehr schlecht",
+      "Die Hülle erzeugt zusätzlichen Strom",
+      "Die Hülle ersetzt den metallischen Leiter",
+      "Die Hülle verstärkt jede Spannung"
+    ],
+    "explanation": "Geeignete Kunststoffe und Gummi sind elektrische Isolatoren. Sie helfen, eine unbeabsichtigte Berührung stromführender Teile und Kurzschlüsse zu verhindern.",
+    "source": {
+      "title": "Wikipedia · Isolator",
+      "url": "https://de.wikipedia.org/wiki/Isolator"
+    }
+  },
+  {
+    "id": "schoolmore-physik-batterie-energiequelle",
+    "category": "Physik",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Welche gespeicherte Energie liefert eine gewöhnliche Batterie beim Entladen hauptsächlich?",
+    "answers": [
+      "Chemische Energie",
+      "Schallenergie",
+      "Kernenergie",
+      "Lageenergie"
+    ],
+    "explanation": "Die chemischen Reaktionen in der Batterie können elektrische Energie bereitstellen. Die Batterie erzeugt dabei keine Energie aus dem Nichts.",
+    "source": {
+      "title": "Wikipedia · Batterie (Elektrotechnik)",
+      "url": "https://de.wikipedia.org/wiki/Batterie_(Elektrotechnik)"
+    }
+  },
+  {
+    "id": "schoolmore-physik-joule-einheit",
+    "category": "Physik",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "In welcher SI-Einheit werden Energie und Arbeit angegeben?",
+    "answers": [
+      "Joule",
+      "Watt",
+      "Newton",
+      "Ampere"
+    ],
+    "explanation": "Joule ist die SI-Einheit für Energie und Arbeit. Watt bezeichnet dagegen Leistung, also umgesetzte Energie pro Zeit.",
+    "source": {
+      "title": "Wikipedia · Joule",
+      "url": "https://de.wikipedia.org/wiki/Joule"
+    }
+  },
+  {
+    "id": "schoolmore-physik-prisma-farben",
+    "category": "Physik",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Warum kann ein Glasprisma weißes Licht in ein farbiges Band aufteilen?",
+    "answers": [
+      "Verschiedene Wellenlängen werden verschieden gebrochen",
+      "Das Prisma färbt alle Lichtstrahlen chemisch um",
+      "Jede Farbe wird gleich stark gebrochen",
+      "Das Prisma erzeugt erst die elektrischen Ladungen"
+    ],
+    "explanation": "Der Brechungsindex des Glases hängt von der Wellenlänge ab. Diese Dispersion lenkt die Anteile weißen Lichts unterschiedlich stark ab.",
+    "source": {
+      "title": "Wikipedia · Dispersion (Physik)",
+      "url": "https://de.wikipedia.org/wiki/Dispersion_(Physik)"
+    }
+  },
+  {
+    "id": "schoolmore-physik-gleichnamige-ladungen",
+    "category": "Physik",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Wie wirken zwei ruhende, positiv elektrisch geladene kleine Körper im einfachen Modell aufeinander?",
+    "answers": [
+      "Sie stoßen sich elektrisch ab",
+      "Sie ziehen sich elektrisch an",
+      "Sie beeinflussen sich grundsätzlich nicht",
+      "Sie tauschen zwangsläufig ihre gesamte Ladung"
+    ],
+    "explanation": "Gleichnamige elektrische Ladungen stoßen sich ab, ungleichnamige ziehen sich an. Gemeint ist hier die elektrische Kraft und nicht die zusätzliche Schwerkraft.",
+    "source": {
+      "title": "Wikipedia · Elektrische Ladung",
+      "url": "https://de.wikipedia.org/wiki/Elektrische_Ladung"
+    }
+  },
+  {
+    "id": "schoolmore-physik-kraft-gegenkraft",
+    "category": "Physik",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Du drückst mit der Hand gegen eine Wand. Was gilt für die Kraft der Wand auf deine Hand?",
+    "answers": [
+      "Gleich groß und entgegengesetzt zur Handkraft",
+      "Sie ist stets null",
+      "Sie wirkt in derselben Richtung wie die Handkraft",
+      "Sie entsteht erst, wenn die Wand sich bewegt"
+    ],
+    "explanation": "Nach dem Wechselwirkungsprinzip wirken Kräfte zwischen zwei Körpern paarweise gleich groß und entgegengesetzt. Die beiden Kräfte greifen an verschiedenen Körpern an.",
+    "source": {
+      "title": "Wikipedia · Newtonsche Gesetze",
+      "url": "https://de.wikipedia.org/wiki/Newtonsche_Gesetze"
+    }
+  },
+  {
+    "id": "schoolmore-physik-barometer",
+    "category": "Physik",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Welche Größe misst ein Barometer?",
+    "answers": [
+      "Luftdruck",
+      "Elektrische Spannung",
+      "Lautstärke",
+      "Geschwindigkeit"
+    ],
+    "explanation": "Ein Barometer misst den Druck der Luft. Änderungen des Luftdrucks liefern unter anderem Hinweise auf die Entwicklung der Wetterlage.",
+    "source": {
+      "title": "Wikipedia · Barometer",
+      "url": "https://de.wikipedia.org/wiki/Barometer"
+    }
+  },
+  {
+    "id": "schoolmore-physik-pendel-umkehrpunkt",
+    "category": "Physik",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Ein Pendel kehrt am höchsten Punkt seiner Bahn um. Wie groß ist dort seine momentane Geschwindigkeit?",
+    "answers": [
+      "Null",
+      "Dort am größten",
+      "Die halbe Höchstgeschwindigkeit",
+      "Doppelt so groß wie am tiefsten Punkt"
+    ],
+    "explanation": "Am Umkehrpunkt ändert das Pendel seine Bewegungsrichtung. Seine Geschwindigkeit ist in diesem Augenblick null, obwohl weiterhin eine Beschleunigung wirken kann.",
+    "source": {
+      "title": "Wikipedia · Pendel",
+      "url": "https://de.wikipedia.org/wiki/Pendel"
+    }
+  },
+  {
+    "id": "schoolmore-physik-linse-bildweite",
+    "category": "Physik",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Für eine dünne Linse gilt 1/f = 1/g + 1/b. Bei g = 2f: Wie groß ist b?",
+    "answers": [
+      "2f",
+      "f/2",
+      "f",
+      "4f"
+    ],
+    "explanation": "Setzt man g = 2f ein, folgt 1/b = 1/f − 1/(2f) = 1/(2f). Bei dieser Gegenstandsweite ist auch die Bildweite gleich 2f.",
+    "source": {
+      "title": "Wikipedia · Linsengleichung",
+      "url": "https://de.wikipedia.org/wiki/Linsengleichung"
+    }
+  },
+  {
+    "id": "schoolmore-physik-arbeit-parallele-kraft",
+    "category": "Physik",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Eine konstante Kraft von 10 N verschiebt eine Kiste 2 m in Kraftrichtung. Welche Arbeit verrichtet sie?",
+    "answers": [
+      "20 J",
+      "5 J",
+      "12 J",
+      "200 J"
+    ],
+    "explanation": "Für eine konstante Kraft parallel zur Verschiebung gilt W = F · s. 10 Newton mal 2 Meter ergeben 20 Joule Arbeit.",
+    "source": {
+      "title": "Wikipedia · Arbeit (Physik)",
+      "url": "https://de.wikipedia.org/wiki/Arbeit_(Physik)"
+    }
+  },
+  {
+    "id": "schoolmore-physik-dunkle-oberflaeche-absorption",
+    "category": "Physik",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Zwei gleiche Bleche liegen im Sonnenlicht. Warum erwärmt sich ein matt schwarzes oft stärker als ein helles?",
+    "answers": [
+      "Es absorbiert meist mehr einfallende Strahlung",
+      "Es enthält grundsätzlich mehr Masse",
+      "Es hat grundsätzlich keine Wärmeabgabe",
+      "Helle Oberflächen können gar keine Wärme aufnehmen"
+    ],
+    "explanation": "Die Farbe und Beschaffenheit beeinflussen Absorption und Reflexion. Eine matt schwarze Oberfläche nimmt häufig einen größeren Anteil der Sonnenstrahlung auf.",
+    "source": {
+      "title": "Wikipedia · Absorption (Physik)",
+      "url": "https://de.wikipedia.org/wiki/Absorption_(Physik)"
+    }
+  },
+  {
+    "id": "schoolmore-physik-wellenlaenge-frequenz",
+    "category": "Physik",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Eine Welle hat v = 12 m/s und f = 3 Hz. Welche Wellenlänge folgt aus v = λf?",
+    "answers": [
+      "4 m",
+      "36 m",
+      "0,25 m",
+      "9 m"
+    ],
+    "explanation": "Aus v = λf folgt λ = v/f. Die Welle legt in einer Sekunde 12 Meter zurück und enthält dabei drei vollständige Schwingungsperioden.",
+    "source": {
+      "title": "Wikipedia · Wellenlänge",
+      "url": "https://de.wikipedia.org/wiki/Wellenlänge"
+    }
+  },
+  {
+    "id": "schoolmore-physik-elektromagnet-eisenkern",
+    "category": "Physik",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Warum verstärkt ein geeigneter Eisenkern meist das Magnetfeld einer stromdurchflossenen Spule?",
+    "answers": [
+      "Der Kern wird magnetisiert und bündelt den Fluss",
+      "Eisen verhindert den Strom vollständig",
+      "Der Kern verwandelt Ladung in Masse",
+      "Der Kern macht die Spule grundsätzlich spannungsfrei"
+    ],
+    "explanation": "Ein ferromagnetischer Kern kann durch das Spulenfeld magnetisiert werden. Seine hohe magnetische Permeabilität verstärkt den magnetischen Fluss im Kern.",
+    "source": {
+      "title": "Wikipedia · Elektromagnet",
+      "url": "https://de.wikipedia.org/wiki/Elektromagnet"
+    }
+  },
+  {
+    "id": "schoolmore-physik-siedepunkt-luftdruck",
+    "category": "Physik",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Warum siedet Wasser auf einem hohen Berg meist bei einer niedrigeren Temperatur als am Meer?",
+    "answers": [
+      "Der äußere Luftdruck ist geringer",
+      "Die Wassermoleküle sind dort grundsätzlich leichter",
+      "Wasser hat dort keine Verdampfungswärme",
+      "Der Siedepunkt hängt nur von der Topfform ab"
+    ],
+    "explanation": "Eine Flüssigkeit siedet, wenn ihr Dampfdruck den äußeren Druck erreicht. Bei geringerem Luftdruck wird dieser Zustand schon bei niedrigerer Temperatur erreicht.",
+    "source": {
+      "title": "Wikipedia · Siedepunkt",
+      "url": "https://de.wikipedia.org/wiki/Siedepunkt"
+    }
+  },
+  {
+    "id": "schoolmore-physik-feder-hooke",
+    "category": "Physik",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Für eine Feder gilt im elastischen Bereich F = ks. Wie ändert sich F bei dreifacher Dehnung s?",
+    "answers": [
+      "Die Kraft wird dreimal so groß",
+      "Die Kraft wird neunmal so groß",
+      "Die Kraft wird auf ein Drittel kleiner",
+      "Die Kraft bleibt unverändert"
+    ],
+    "explanation": "Im angegebenen elastischen Bereich ist die Federkraft proportional zur Dehnung. Bei konstantem k verdreifacht sich F, wenn sich s verdreifacht.",
+    "source": {
+      "title": "Wikipedia · Hookesches Gesetz",
+      "url": "https://de.wikipedia.org/wiki/Hookesches_Gesetz"
+    }
+  },
+  {
+    "id": "schoolmore-physik-radioaktiv-halbwertszeit",
+    "category": "Physik",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Nach jeder Halbwertszeit bleibt im Mittel die Hälfte der Kerne übrig. Welcher Anteil bleibt nach zwei?",
+    "answers": [
+      "Ein Viertel",
+      "Die Hälfte",
+      "Drei Viertel",
+      "Keiner"
+    ],
+    "explanation": "Zweimal Halbieren ergibt 1/2 · 1/2 = 1/4. Radioaktiver Zerfall ist ein statistischer Vorgang; die Aussage gilt für die mittlere verbleibende Anzahl.",
+    "source": {
+      "title": "Wikipedia · Halbwertszeit",
+      "url": "https://de.wikipedia.org/wiki/Halbwertszeit"
+    }
+  },
+  {
+    "id": "schoolmore-physik-lorentzkraft-arbeit",
+    "category": "Physik",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Ein Magnetfeld lenkt ein geladenes Teilchen senkrecht zu seiner Geschwindigkeit ab. Was ändert es allein nicht?",
+    "answers": [
+      "Den Betrag der Geschwindigkeit",
+      "Die Bewegungsrichtung",
+      "Die Richtung des Impulses",
+      "Die Form der Flugbahn"
+    ],
+    "explanation": "Eine rein magnetische Lorentzkraft steht senkrecht zur Geschwindigkeit und verrichtet keine Arbeit am Teilchen. Sie kann die Richtung, aber nicht dessen Bewegungsenergie ändern.",
+    "source": {
+      "title": "Wikipedia · Lorentzkraft",
+      "url": "https://de.wikipedia.org/wiki/Lorentzkraft"
+    }
+  },
+  {
+    "id": "schoolmore-physik-massendefekt-energie",
+    "category": "Physik",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Bei einer Kernreaktion sinkt die gesamte Ruhemasse um Δm. Welche frei werdende Energie beschreibt E = Δmc²?",
+    "answers": [
+      "Die Energie aus dem Massendefekt",
+      "Nur die Lageenergie im Schwerefeld",
+      "Immer die Energie eines einzelnen Photons",
+      "Nur die mechanische Reibungswärme"
+    ],
+    "explanation": "Unterschiede in der Ruhemasse entsprechen nach der Masse-Energie-Beziehung einer Energiedifferenz. Diese Energie kann sich auf Bewegung oder Strahlung der Produkte verteilen.",
+    "source": {
+      "title": "Wikipedia · Massendefekt",
+      "url": "https://de.wikipedia.org/wiki/Massendefekt"
+    }
+  },
+  {
+    "id": "schoolmore-physik-dezibel-intensitaet",
+    "category": "Physik",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Es gilt L = 10·log₁₀(I/I₀). Um wie viel steigt L, wenn sich die Schallintensität I verzehnfacht?",
+    "answers": [
+      "Um 10 dB",
+      "Um 1 dB",
+      "Um 100 dB",
+      "Es bleibt gleich"
+    ],
+    "explanation": "Für den Faktor 10 nimmt der Zehnerlogarithmus um 1 zu. Mit dem Vorfaktor 10 steigt der Intensitätspegel somit um 10 Dezibel.",
+    "source": {
+      "title": "Wikipedia · Schallintensitätspegel",
+      "url": "https://de.wikipedia.org/wiki/Schallintensitätspegel"
+    }
+  },
+  {
+    "id": "schoolmore-physik-waermeleitung-dicke",
+    "category": "Physik",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Für eine Wand gilt Wärmestrom = k·A·ΔT/d. Was bewirkt doppelte Dicke d bei sonst gleichen Größen?",
+    "answers": [
+      "Der Wärmestrom halbiert sich",
+      "Der Wärmestrom verdoppelt sich",
+      "Der Wärmestrom vervierfacht sich",
+      "Der Wärmestrom bleibt gleich"
+    ],
+    "explanation": "Die Wanddicke steht im Nenner des angegebenen Modells stationärer Wärmeleitung. Eine doppelt so dicke Wand lässt bei gleichen Randbedingungen nur den halben Wärmestrom durch.",
+    "source": {
+      "title": "Wikipedia · Wärmeleitung",
+      "url": "https://de.wikipedia.org/wiki/Wärmeleitung"
+    }
+  },
+  {
+    "id": "schoolmore-physik-wechselstrom-leistungsfaktor",
+    "category": "Physik",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Bei Wechselstrom gilt P = Ueff·Ieff·cos(φ). Ueff·Ieff = 100 VA und cos(φ) = 0,6. Wie groß ist P?",
+    "answers": [
+      "60 W",
+      "100 W",
+      "160 W",
+      "0,6 W"
+    ],
+    "explanation": "Die Wirkleistung ist das Produkt aus Scheinleistung und Leistungsfaktor. Hier werden aus 100 Voltampere mit dem Faktor 0,6 genau 60 Watt Wirkleistung.",
+    "source": {
+      "title": "Wikipedia · Leistungsfaktor",
+      "url": "https://de.wikipedia.org/wiki/Leistungsfaktor"
+    }
+  },
+  {
+    "id": "schoolmore-physik-isotherm-erster-hauptsatz",
+    "category": "Physik",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Für ein ideales Gas gilt bei konstanter Temperatur ΔU = 0. Was folgt aus ΔU = Q − W bei Expansion?",
+    "answers": [
+      "Zugeführte Wärme Q entspricht der Arbeit W",
+      "Es kann keinerlei Arbeit verrichtet werden",
+      "Die zugeführte Wärme erhöht zwingend die Temperatur",
+      "Die innere Energie nimmt um Q zu"
+    ],
+    "explanation": "Beim idealen Gas hängt die innere Energie nur von der Temperatur ab. Bleibt sie konstant, kann aufgenommene Wärme als Expansionsarbeit abgegeben werden, ohne U zu ändern.",
+    "source": {
+      "title": "Wikipedia · Isotherme Zustandsänderung",
+      "url": "https://de.wikipedia.org/wiki/Isotherme_Zustandsänderung"
+    }
+  },
+  {
+    "id": "schoolmore-physik-stefan-boltzmann",
+    "category": "Physik",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Ein ideal schwarzer Körper strahlt mit P = c·T⁴. Wie verändert sich P bei doppelter absoluter Temperatur T?",
+    "answers": [
+      "P wird 16-mal so groß",
+      "P wird doppelt so groß",
+      "P wird viermal so groß",
+      "P wird achtmal so groß"
+    ],
+    "explanation": "Bei konstantem Vorfaktor liefert das Verdoppeln der absoluten Temperatur den Faktor 2⁴ = 16. Es geht um abgestrahlte Leistung, nicht um die Nettobilanz mit einer Umgebung.",
+    "source": {
+      "title": "Wikipedia · Stefan-Boltzmann-Gesetz",
+      "url": "https://de.wikipedia.org/wiki/Stefan-Boltzmann-Gesetz"
+    }
+  },
+  {
+    "id": "schoolmore-physik-de-broglie-impuls",
+    "category": "Physik",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Für ein Teilchen gilt λ = h/p mit konstantem h. Was bewirkt doppelter Impuls p für seine de-Broglie-Wellenlänge?",
+    "answers": [
+      "Die Wellenlänge halbiert sich",
+      "Die Wellenlänge verdoppelt sich",
+      "Die Wellenlänge vervierfacht sich",
+      "Die Wellenlänge bleibt gleich"
+    ],
+    "explanation": "Die de-Broglie-Beziehung verknüpft Teilchenimpuls mit einer Wellenlänge. Da p im Nenner steht, ergibt doppelter Impuls eine halb so große Wellenlänge.",
+    "source": {
+      "title": "Wikipedia · Materiewelle",
+      "url": "https://de.wikipedia.org/wiki/Materiewelle"
+    }
+  },
+  {
+    "id": "schoolmore-info-passwort-einzigartig",
+    "category": "Informatik",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Welche Passwortwahl schützt Konten am besten vor Folgen eines einzelnen geleakten Passworts?",
+    "answers": [
+      "Für jedes Konto ein eigenes langes Passwort",
+      "Für alle Konten dasselbe lange Passwort",
+      "Überall nur den eigenen Vornamen",
+      "Überall dieselbe kurze Zahlenfolge"
+    ],
+    "explanation": "Ein einzigartiges Passwort verhindert, dass ein bei einem Dienst bekannt gewordenes Passwort unmittelbar für weitere Konten funktioniert. Länge bleibt zusätzlich wichtig.",
+    "source": {
+      "title": "Wikipedia · Passwort",
+      "url": "https://de.wikipedia.org/wiki/Passwort"
+    }
+  },
+  {
+    "id": "schoolmore-info-phishing-nachricht",
+    "category": "Informatik",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Eine unerwartete Nachricht fordert über einen Link sofort dein Passwort. Welches Risiko liegt besonders nahe?",
+    "answers": [
+      "Phishing zum Abgreifen von Zugangsdaten",
+      "Eine notwendige Aktualisierung jeder Bildschirmfarbe",
+      "Eine sichere Bestätigung allein durch ein Logo",
+      "Ein Beweis, dass dein Passwort bereits geändert ist"
+    ],
+    "explanation": "Beim Phishing sollen täuschend echte Nachrichten Menschen zur Preisgabe von Daten verleiten. Ein bekanntes Logo allein belegt keine echte Absenderschaft.",
+    "source": {
+      "title": "Wikipedia · Phishing",
+      "url": "https://de.wikipedia.org/wiki/Phishing"
+    }
+  },
+  {
+    "id": "schoolmore-info-betriebssystem",
+    "category": "Informatik",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Welche Aufgabe hat ein Betriebssystem besonders?",
+    "answers": [
+      "Programme und Hardware-Ressourcen verwalten",
+      "Jede Webseite automatisch übersetzen",
+      "Alle Dateien verlustfrei verkleinern",
+      "Die Stromversorgung vollständig ersetzen"
+    ],
+    "explanation": "Das Betriebssystem vermittelt zwischen Programmen und Hardware. Es organisiert unter anderem Prozesse, Speicher, Dateien und den Zugriff auf Geräte.",
+    "source": {
+      "title": "Wikipedia · Betriebssystem",
+      "url": "https://de.wikipedia.org/wiki/Betriebssystem"
+    }
+  },
+  {
+    "id": "schoolmore-info-pdf-dateiendung",
+    "category": "Informatik",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Worauf weist die Dateiendung .pdf üblicherweise hin?",
+    "answers": [
+      "Auf ein Dokumentformat",
+      "Auf die Länge eines Passworts",
+      "Auf den Akkustand eines Rechners",
+      "Auf einen bestimmten Prozessortakt"
+    ],
+    "explanation": "PDF ist ein verbreitetes Dokumentformat. Eine Dateiendung ist ein Hinweis auf das Format, garantiert aber allein noch keinen passenden oder sicheren Inhalt.",
+    "source": {
+      "title": "Wikipedia · Portable Document Format",
+      "url": "https://de.wikipedia.org/wiki/Portable_Document_Format"
+    }
+  },
+  {
+    "id": "schoolmore-info-dateipfad-ordner",
+    "category": "Informatik",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "In einem Dateipfad „kurs/aufgaben.pdf“: Was bezeichnet „kurs“ gewöhnlich?",
+    "answers": [
+      "Den Ordner mit der Datei",
+      "Den Inhalt aller PDF-Seiten",
+      "Die Bildschirmauflösung",
+      "Die Anzahl der Dateikopien"
+    ],
+    "explanation": "Ein Dateipfad beschreibt die Lage einer Datei in einer Ordnerstruktur. In diesem relativen Pfad liegt aufgaben.pdf im Ordner kurs.",
+    "source": {
+      "title": "Wikipedia · Pfadname",
+      "url": "https://de.wikipedia.org/wiki/Pfadname"
+    }
+  },
+  {
+    "id": "schoolmore-info-cpu-anweisungen",
+    "category": "Informatik",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Welche Aufgabe erfüllt die CPU eines gewöhnlichen Computers hauptsächlich?",
+    "answers": [
+      "Programmanweisungen verarbeiten",
+      "Alle Dateien dauerhaft archivieren",
+      "Nur den Bildschirm beleuchten",
+      "Nur Netzwerkkabel verbinden"
+    ],
+    "explanation": "Die zentrale Verarbeitungseinheit führt Maschinenbefehle aus. Dauerhafte Datenspeicherung und Bildausgabe benötigen weitere Komponenten.",
+    "source": {
+      "title": "Wikipedia · Prozessor",
+      "url": "https://de.wikipedia.org/wiki/Prozessor"
+    }
+  },
+  {
+    "id": "schoolmore-info-ram-fluechtig",
+    "category": "Informatik",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Was geschieht mit ungespeicherten Daten in gewöhnlichem RAM, wenn die Stromversorgung ausfällt?",
+    "answers": [
+      "Sie gehen normalerweise verloren",
+      "Sie werden automatisch zu Papier",
+      "Sie bleiben ohne weitere Technik immer dauerhaft erhalten",
+      "Sie wandern automatisch auf jeden USB-Stick"
+    ],
+    "explanation": "Gewöhnlicher Arbeitsspeicher ist flüchtig und benötigt eine Versorgung. Zum dauerhaften Bewahren müssen Daten auf ein geeignetes Speichermedium geschrieben werden.",
+    "source": {
+      "title": "Wikipedia · Random-Access Memory",
+      "url": "https://de.wikipedia.org/wiki/Random-Access_Memory"
+    }
+  },
+  {
+    "id": "schoolmore-info-zwei-faktor",
+    "category": "Informatik",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Was ergänzt eine Zwei-Faktor-Anmeldung typischerweise zum Passwort?",
+    "answers": [
+      "Einen unabhängigen weiteren Nachweis",
+      "Dasselbe Passwort ein zweites Mal",
+      "Nur einen längeren Benutzernamen",
+      "Nur eine andere Schriftfarbe"
+    ],
+    "explanation": "Ein zweiter Faktor kann beispielsweise auf einem zusätzlich besessenen Gerät beruhen. Entscheidend sind unterschiedliche Nachweisarten, nicht bloß zwei gleiche Passwortabfragen.",
+    "source": {
+      "title": "Wikipedia · Zwei-Faktor-Authentisierung",
+      "url": "https://de.wikipedia.org/wiki/Zwei-Faktor-Authentisierung"
+    }
+  },
+  {
+    "id": "schoolmore-info-https-transport",
+    "category": "Informatik",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Was schützt HTTPS bei korrekter Verbindung besonders?",
+    "answers": [
+      "Die Datenübertragung zwischen Browser und Server",
+      "Die Wahrheit jeder Aussage auf der Webseite",
+      "Vor jedem Fehler im eigenen Betriebssystem",
+      "Automatisch vor allen betrügerischen Angeboten"
+    ],
+    "explanation": "HTTPS schützt die Verbindung unter anderem durch Verschlüsselung und Serverauthentisierung. Eine technisch gesicherte Verbindung macht den Inhalt nicht automatisch vertrauenswürdig.",
+    "source": {
+      "title": "Wikipedia · Hypertext Transfer Protocol Secure",
+      "url": "https://de.wikipedia.org/wiki/Hypertext_Transfer_Protocol_Secure"
+    }
+  },
+  {
+    "id": "schoolmore-info-authentifizierung-berechtigung",
+    "category": "Informatik",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Was prüft eine Autorisierung im Unterschied zur Anmeldung einer Identität?",
+    "answers": [
+      "Welche Aktionen diese Identität ausführen darf",
+      "Ob ein Bildschirm angeschaltet ist",
+      "Wie lang ein Dateiname maximal sein darf",
+      "Ob eine Datei immer kleiner als ein Ordner ist"
+    ],
+    "explanation": "Authentifizierung prüft einen Identitätsnachweis. Autorisierung entscheidet anschließend über Berechtigungen, etwa Lesen oder Bearbeiten eines bestimmten Dokuments.",
+    "source": {
+      "title": "Wikipedia · Autorisierung",
+      "url": "https://de.wikipedia.org/wiki/Autorisierung"
+    }
+  },
+  {
+    "id": "schoolmore-info-programm-ablauf-verfolgen",
+    "category": "Informatik",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "x startet bei 1. Dreimal nacheinander gilt x = x + 2. Welchen Wert hat x danach?",
+    "answers": [
+      "7",
+      "6",
+      "3",
+      "9"
+    ],
+    "explanation": "Die Zuweisung wird dreimal ausgeführt: aus 1 wird 3, dann 5 und schließlich 7. Eine Zuweisung ersetzt jeweils den bisherigen Wert.",
+    "source": {
+      "title": "Wikipedia · Zuweisung",
+      "url": "https://de.wikipedia.org/wiki/Zuweisung"
+    }
+  },
+  {
+    "id": "schoolmore-info-gleitkomma-rundung",
+    "category": "Informatik",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Warum kann ein Computer 0,1 + 0,2 mit binären Gleitkommazahlen leicht anders als exakt 0,3 speichern?",
+    "answers": [
+      "Nicht alle Dezimalbrüche sind binär endlich darstellbar",
+      "Computer können grundsätzlich nicht addieren",
+      "Jede Addition löscht eine Ziffer des Programms",
+      "Die Zahlen ändern durch Verschlüsselung ihren Wert"
+    ],
+    "explanation": "Viele Dezimalbrüche besitzen im Binärsystem eine unendliche Darstellung. Begrenzter Speicher erzwingt Rundung, die sich bei Rechnungen bemerkbar machen kann.",
+    "source": {
+      "title": "Wikipedia · Gleitkommazahl",
+      "url": "https://de.wikipedia.org/wiki/Gleitkommazahl"
+    }
+  },
+  {
+    "id": "schoolmore-info-sql-group-by",
+    "category": "Informatik",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Eine Tabelle enthält Verkäufe pro Filiale. Wozu kann GROUP BY Filiale bei einer Summenabfrage dienen?",
+    "answers": [
+      "Für jede Filiale eine eigene Summe berechnen",
+      "Jede Zeile garantiert löschen",
+      "Alle Filialnamen automatisch übersetzen",
+      "Eine beliebige neue Spalte mit Zufallswerten füllen"
+    ],
+    "explanation": "GROUP BY fasst Datensätze mit gleichem Gruppierungswert zusammen. Eine Aggregatfunktion wie SUM kann anschließend je Gruppe eine eigene Summe liefern.",
+    "source": {
+      "title": "Wikipedia · SQL",
+      "url": "https://de.wikipedia.org/wiki/SQL"
+    }
+  },
+  {
+    "id": "schoolmore-info-vektorgrafik-skalieren",
+    "category": "Informatik",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Warum bleiben einfache Formen einer Vektorgrafik beim starken Vergrößern meist glatt?",
+    "answers": [
+      "Sie werden aus geometrischen Beschreibungen neu gezeichnet",
+      "Sie bestehen immer aus unendlich vielen gespeicherten Pixeln",
+      "Die Dateigröße wird grundsätzlich null",
+      "Der Bildschirm bekommt physisch neue Bildpunkte"
+    ],
+    "explanation": "Vektorgrafiken speichern Formen wie Linien und Kurven mathematisch. Bei der Ausgabe werden sie für die benötigte Größe erneut gerastert.",
+    "source": {
+      "title": "Wikipedia · Vektorgrafik",
+      "url": "https://de.wikipedia.org/wiki/Vektorgrafik"
+    }
+  },
+  {
+    "id": "schoolmore-info-http-viernullvier",
+    "category": "Informatik",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Was bedeutet der HTTP-Status 404 beim Abruf einer Webadresse gewöhnlich?",
+    "answers": [
+      "Die angeforderte Ressource wurde nicht gefunden",
+      "Das Passwort wurde sicher geändert",
+      "Die Verbindung ist immer besonders schnell",
+      "Die Webseite wurde erfolgreich gespeichert"
+    ],
+    "explanation": "404 ist die standardisierte Rückmeldung Not Found. Der Server konnte für die angeforderte Adresse keine entsprechende Ressource bereitstellen.",
+    "source": {
+      "title": "Wikipedia · HTTP-Statuscode",
+      "url": "https://de.wikipedia.org/wiki/HTTP-Statuscode"
+    }
+  },
+  {
+    "id": "schoolmore-info-lokale-variable",
+    "category": "Informatik",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Eine Funktion verwendet eine nur dort sichtbare lokale Variable. Was begrenzt diese Sichtbarkeit?",
+    "answers": [
+      "Der Gültigkeitsbereich der Variable",
+      "Die Farbe ihres Namens",
+      "Die Größe des Bildschirms",
+      "Die Anzahl offener Browserfenster"
+    ],
+    "explanation": "Der Gültigkeitsbereich legt fest, wo ein Name im Programm verwendet werden kann. Lokale Variablen sind normalerweise an einen Funktions- oder Blockbereich gebunden.",
+    "source": {
+      "title": "Wikipedia · Gültigkeitsbereich",
+      "url": "https://de.wikipedia.org/wiki/Gültigkeitsbereich"
+    }
+  },
+  {
+    "id": "schoolmore-info-sql-join-mehrere-treffer",
+    "category": "Informatik",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Ein INNER JOIN findet zu einer Bestellung genau zwei passende Positionen. Wie viele Ergebniszeilen entstehen dafür?",
+    "answers": [
+      "Zwei",
+      "Eine, weil nur eine Bestellung existiert",
+      "Keine, weil mehrere Treffer verboten sind",
+      "Immer vier"
+    ],
+    "explanation": "Ein INNER JOIN erzeugt die Kombinationen passender Zeilen beider Seiten. Zwei passende Positionen zu einer Bestellung ergeben deshalb zwei Zeilen.",
+    "source": {
+      "title": "Wikipedia · Join (SQL)",
+      "url": "https://de.wikipedia.org/wiki/Join_(SQL)"
+    }
+  },
+  {
+    "id": "schoolmore-info-transaktion-atomar",
+    "category": "Informatik",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Eine Datenbankänderung besteht aus zwei Schritten. Was bedeutet eine atomare Transaktion dafür?",
+    "answers": [
+      "Entweder gelten beide Schritte oder keiner",
+      "Jeder Schritt muss eine Stunde dauern",
+      "Die Reihenfolge aller Tabellen wird zufällig",
+      "Nur der erste Schritt kann gespeichert werden"
+    ],
+    "explanation": "Atomarität schützt vor einem halb ausgeführten Gesamtvorgang. Bei einem Abbruch werden die Änderungen der Transaktion nicht nur teilweise dauerhaft übernommen.",
+    "source": {
+      "title": "Wikipedia · Transaktion (Informatik)",
+      "url": "https://de.wikipedia.org/wiki/Transaktion_(Informatik)"
+    }
+  },
+  {
+    "id": "schoolmore-info-dijkstra-nichtnegative-kanten",
+    "category": "Informatik",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Welche Bedingung benötigen die Kantengewichte für den üblichen Dijkstra-Algorithmus?",
+    "answers": [
+      "Alle Kantengewichte sind nicht negativ",
+      "Alle Kantengewichte sind negativ",
+      "Jeder Knoten hat genau zwei Nachbarn",
+      "Jeder Weg muss gleich viele Kanten haben"
+    ],
+    "explanation": "Der übliche Dijkstra-Algorithmus legt kürzeste Entfernungen schrittweise endgültig fest. Negative Kanten können diese Begründung verletzen und erfordern andere Verfahren.",
+    "source": {
+      "title": "Wikipedia · Dijkstra-Algorithmus",
+      "url": "https://de.wikipedia.org/wiki/Dijkstra-Algorithmus"
+    }
+  },
+  {
+    "id": "schoolmore-info-memoisierung",
+    "category": "Informatik",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Ein rekursives Programm löst dasselbe Teilproblem oft erneut. Was kann Memoisierung verbessern?",
+    "answers": [
+      "Bereits berechnete Ergebnisse wiederverwenden",
+      "Jeden Basisfall absichtlich entfernen",
+      "Alle Ergebnisse nach jedem Aufruf löschen",
+      "Jede Wiederholung zwingend langsamer machen"
+    ],
+    "explanation": "Memoisierung speichert Ergebnisse von Funktionsaufrufen zu ihren Eingaben. Beim erneuten Auftreten desselben Teilproblems kann die Berechnung entfallen.",
+    "source": {
+      "title": "Wikipedia · Memoisation",
+      "url": "https://de.wikipedia.org/wiki/Memoisation"
+    }
+  },
+  {
+    "id": "schoolmore-info-passwort-salt",
+    "category": "Informatik",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Warum speichert man Passwort-Hashes häufig mit einem zufälligen Salt pro Passwort?",
+    "answers": [
+      "Gleiche Passwörter sollen unterschiedliche Hashes ergeben",
+      "Ein Salt macht jedes kurze Passwort automatisch sicher",
+      "Das Passwort soll im Klartext lesbar werden",
+      "Der Hash soll immer kürzer als ein Bit sein"
+    ],
+    "explanation": "Ein individueller Salt verhindert gleiche gespeicherte Hashwerte für gleiche Passwörter bei sonst gleichem Verfahren. Er erschwert auch die Wiederverwendung vorberechneter Hash-Tabellen.",
+    "source": {
+      "title": "Wikipedia · Salt (Kryptologie)",
+      "url": "https://de.wikipedia.org/wiki/Salt_(Kryptologie)"
+    }
+  },
+  {
+    "id": "schoolmore-info-asymmetrisch-empfaenger",
+    "category": "Informatik",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Welchen Schlüssel verwendet man zur Verschlüsselung für eine Empfängerin beim passenden asymmetrischen Verfahren?",
+    "answers": [
+      "Ihren öffentlichen Schlüssel",
+      "Ihren geheimen privaten Schlüssel",
+      "Den privaten Schlüssel aller anderen",
+      "Nur einen beliebigen Dateinamen"
+    ],
+    "explanation": "Die Nachricht wird mit dem öffentlichen Schlüssel der Empfängerin verschlüsselt. Der zugehörige private Schlüssel erlaubt ihr die Entschlüsselung und bleibt geheim.",
+    "source": {
+      "title": "Wikipedia · Asymmetrisches Kryptosystem",
+      "url": "https://de.wikipedia.org/wiki/Asymmetrisches_Kryptosystem"
+    }
+  },
+  {
+    "id": "schoolmore-info-sql-null-vergleich",
+    "category": "Informatik",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Wie prüft man in SQL üblicherweise, ob ein Wert NULL ist?",
+    "answers": [
+      "Mit IS NULL",
+      "Mit = NULL",
+      "Mit = 0, weil NULL immer 0 bedeutet",
+      "Mit LIKE *, weil NULL ein Dateiname ist"
+    ],
+    "explanation": "NULL steht in SQL für einen fehlenden oder unbekannten Wert. Der normale Gleichheitsvergleich mit NULL ergibt keinen wahren Vergleich; dafür gibt es IS NULL.",
+    "source": {
+      "title": "Wikipedia · Nullwert",
+      "url": "https://de.wikipedia.org/wiki/Nullwert"
+    }
+  },
+  {
+    "id": "schoolmore-info-cache-ungueltig",
+    "category": "Informatik",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Ein Cache liefert nach einer Änderung alte Daten. Welche zusätzliche Regel braucht das System besonders?",
+    "answers": [
+      "Wann Cache-Einträge erneuert oder entfernt werden",
+      "Dass alte Einträge niemals geändert werden dürfen",
+      "Dass jede Datenquelle vollständig gelöscht werden muss",
+      "Dass Ergebnisse zufällig vertauscht werden"
+    ],
+    "explanation": "Ein Cache ist eine zwischengespeicherte Kopie. Ohne eine passende Aktualisierungs- oder Ungültigkeitsregel kann diese Kopie vom aktuellen Stand der Quelle abweichen.",
+    "source": {
+      "title": "Wikipedia · Cache",
+      "url": "https://de.wikipedia.org/wiki/Cache"
+    }
+  },
+  {
+    "id": "schoolmore-chem-sauerstoff-verbrennung",
+    "category": "Chemie",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Welcher Bestandteil der Luft ermöglicht eine gewöhnliche Verbrennung?",
+    "answers": [
+      "Sauerstoff",
+      "Stickstoff",
+      "Argon",
+      "Helium"
+    ],
+    "explanation": "Bei gewöhnlichen Verbrennungen reagiert ein Brennstoff mit Sauerstoff. Stickstoff bildet zwar den größten Anteil der Luft, unterstützt diese Verbrennung aber nicht.",
+    "source": {
+      "title": "Wikipedia · Verbrennung (Chemie)",
+      "url": "https://de.wikipedia.org/wiki/Verbrennung_(Chemie)"
+    }
+  },
+  {
+    "id": "schoolmore-chem-eisensymbol",
+    "category": "Chemie",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Für welches chemische Element steht das Symbol Fe?",
+    "answers": [
+      "Eisen",
+      "Fluor",
+      "Kupfer",
+      "Zink"
+    ],
+    "explanation": "Fe steht für Eisen und leitet sich vom lateinischen Namen ferrum ab. Die international verwendeten Elementsymbole hängen deshalb nicht immer vom deutschen Namen ab.",
+    "source": {
+      "title": "Wikipedia · Eisen",
+      "url": "https://de.wikipedia.org/wiki/Eisen"
+    }
+  },
+  {
+    "id": "schoolmore-chem-sauerstoffmolekuel",
+    "category": "Chemie",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Was bedeutet die tiefgestellte 2 in der Formel O₂?",
+    "answers": [
+      "Zwei Sauerstoffatome bilden ein Molekül",
+      "Ein Sauerstoffatom trägt zwei positive Ladungen",
+      "Zwei verschiedene Elemente sind verbunden",
+      "Das Molekül enthält zwei Elektronen insgesamt"
+    ],
+    "explanation": "Die tiefgestellte Zahl zählt Atome des davorstehenden Elements. O₂ besteht aus zwei Sauerstoffatomen; eine elektrische Ladung würde rechts oben angegeben.",
+    "source": {
+      "title": "Wikipedia · Summenformel",
+      "url": "https://de.wikipedia.org/wiki/Summenformel"
+    }
+  },
+  {
+    "id": "schoolmore-chem-gas-komprimieren",
+    "category": "Chemie",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Warum lässt sich Luft viel leichter zusammendrücken als flüssiges Wasser?",
+    "answers": [
+      "Zwischen Gasteilchen liegen größere Abstände",
+      "Gasteilchen verlieren beim Drücken ihre Masse",
+      "Wasserteilchen enthalten grundsätzlich kein Volumen",
+      "Die Atome eines Gases werden dabei zerlegt"
+    ],
+    "explanation": "In einem Gas sind die Teilchen im Mittel weit voneinander entfernt. Beim Zusammendrücken werden vor allem diese Abstände kleiner, nicht die Atome selbst.",
+    "source": {
+      "title": "Wikipedia · Gas",
+      "url": "https://de.wikipedia.org/wiki/Gas"
+    }
+  },
+  {
+    "id": "schoolmore-chem-sieben-korngroesse",
+    "category": "Chemie",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Wie trennt man trockenen groben Kies von viel kleineren Sandkörnern am einfachsten?",
+    "answers": [
+      "Mit einem passenden Sieb",
+      "Durch Destillieren",
+      "Mit einem pH-Indikator",
+      "Durch vollständiges Auflösen in Öl"
+    ],
+    "explanation": "Ein Sieb trennt feste Teilchen nach ihrer Größe. Die kleineren Sandkörner passen durch geeignete Öffnungen, während die größeren Kiesstücke zurückbleiben.",
+    "source": {
+      "title": "Wikipedia · Sieb",
+      "url": "https://de.wikipedia.org/wiki/Sieb"
+    }
+  },
+  {
+    "id": "schoolmore-chem-magnet-trennung",
+    "category": "Chemie",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Wie lassen sich Eisenspäne aus einem trockenen Gemisch mit Sand abtrennen?",
+    "answers": [
+      "Mit einem Magneten",
+      "Mit einem gewöhnlichen Papierfilter ohne Wasser",
+      "Durch Messen des pH-Wertes",
+      "Durch Abkühlen auf Zimmertemperatur"
+    ],
+    "explanation": "Eisen wird von einem ausreichend starken Magneten angezogen, gewöhnlicher Sand dagegen nicht in vergleichbarer Weise. Diese Stoffeigenschaft ermöglicht die Trennung.",
+    "source": {
+      "title": "Wikipedia · Magnetscheider",
+      "url": "https://de.wikipedia.org/wiki/Magnetscheider"
+    }
+  },
+  {
+    "id": "schoolmore-chem-piktogramm-flamme",
+    "category": "Chemie",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Welches Gefahrstoff-Piktogramm warnt unter anderem vor Entzündbarkeit?",
+    "answers": [
+      "Eine Flamme",
+      "Ein Totenkopf mit gekreuzten Knochen",
+      "Eine Gasflasche",
+      "Ein abgestorbener Baum mit Fisch"
+    ],
+    "explanation": "Das GHS-Piktogramm mit der Flamme kennzeichnet unter anderem entzündbare Stoffe. Gefahrzeichen müssen immer zusammen mit den zugehörigen Sicherheitshinweisen gelesen werden.",
+    "source": {
+      "title": "Wikipedia · GHS-Gefahrenpiktogramm",
+      "url": "https://de.wikipedia.org/wiki/GHS-Gefahrenpiktogramm"
+    }
+  },
+  {
+    "id": "schoolmore-chem-schutzbrille-zweck",
+    "category": "Chemie",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Warum trägt man bei geeigneten Schulversuchen eine Schutzbrille?",
+    "answers": [
+      "Sie schützt die Augen vor Spritzern und Teilchen",
+      "Sie ersetzt jede andere Sicherheitsregel",
+      "Sie macht alle Chemikalien ungefährlich",
+      "Sie verhindert automatisch jede Gasentwicklung"
+    ],
+    "explanation": "Eine geeignete Schutzbrille schützt die Augen besonders vor Spritzern und umherfliegenden Teilchen. Sie ergänzt weitere Schutzmaßnahmen und ersetzt keine Sicherheitsregeln.",
+    "source": {
+      "title": "Wikipedia · Schutzbrille",
+      "url": "https://de.wikipedia.org/wiki/Schutzbrille"
+    }
+  },
+  {
+    "id": "schoolmore-chem-alkalimetalle-aussenelektron",
+    "category": "Chemie",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Was haben Natrium und Kalium als Alkalimetalle in ihren neutralen Atomen gemeinsam?",
+    "answers": [
+      "Je ein Elektron auf der äußersten Schale",
+      "Je acht Protonen im Atomkern",
+      "Je eine vollständig leere Elektronenhülle",
+      "Dieselbe Anzahl von Elektronenschalen"
+    ],
+    "explanation": "Natrium und Kalium stehen in derselben Hauptgruppe und besitzen jeweils ein Außenelektron. Ihre Zahl besetzter Schalen unterscheidet sich dagegen.",
+    "source": {
+      "title": "Wikipedia · Alkalimetalle",
+      "url": "https://de.wikipedia.org/wiki/Alkalimetalle"
+    }
+  },
+  {
+    "id": "schoolmore-chem-neutralisation-produkte",
+    "category": "Chemie",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Was entsteht bei vollständiger Neutralisation von Salzsäure mit Natronlauge?",
+    "answers": [
+      "Natriumchlorid und Wasser",
+      "Kohlenstoffdioxid und Wasser",
+      "Sauerstoff und Wasserstoff",
+      "Natrium und Chlorgas"
+    ],
+    "explanation": "Die Oxonium- und Hydroxid-Ionen reagieren zu Wasser. Natrium- und Chlorid-Ionen bleiben in Lösung; beim Entfernen des Wassers kann Natriumchlorid zurückbleiben.",
+    "source": {
+      "title": "Wikipedia · Neutralisation (Chemie)",
+      "url": "https://de.wikipedia.org/wiki/Neutralisation_(Chemie)"
+    }
+  },
+  {
+    "id": "schoolmore-chem-saettigung-stoffmenge",
+    "category": "Chemie",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "In einer gesättigten Zuckerlösung bleibt bei gleicher Temperatur Zucker liegen. Was erklärt das?",
+    "answers": [
+      "Die Löslichkeitsgrenze ist erreicht",
+      "Rühren kann unbegrenzt Zucker lösen",
+      "Zucker wird dabei zu einem neuen Element",
+      "Gelöster Zucker hat keine Teilchen mehr"
+    ],
+    "explanation": "Bei einer bestimmten Temperatur kann nur eine begrenzte Menge Zucker im gegebenen Wasser gelöst sein. Schnelleres Rühren verändert diese Gleichgewichtsgrenze nicht.",
+    "source": {
+      "title": "Wikipedia · Sättigung (Chemie)",
+      "url": "https://de.wikipedia.org/wiki/S%C3%A4ttigung_(Chemie)"
+    }
+  },
+  {
+    "id": "schoolmore-chem-chromatografie-wanderung",
+    "category": "Chemie",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Warum wandern Farbstoffe bei Papierchromatografie oft verschieden weit?",
+    "answers": [
+      "Sie haften und lösen sich unterschiedlich stark",
+      "Alle Farbstoffe besitzen dieselbe Wanderungsgeschwindigkeit",
+      "Das Papier wandelt jeden Farbstoff in Wasser um",
+      "Nur die Farbe legt ihre Masse eindeutig fest"
+    ],
+    "explanation": "Die Stoffe verteilen sich unterschiedlich zwischen dem Papier und dem fließenden Lösungsmittel. Dadurch werden sie verschieden stark mitgenommen und lassen sich trennen.",
+    "source": {
+      "title": "Wikipedia · Papierchromatographie",
+      "url": "https://de.wikipedia.org/wiki/Papierchromatographie"
+    }
+  },
+  {
+    "id": "schoolmore-chem-alkane-homologe-reihe",
+    "category": "Chemie",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Um welche Atomgruppe unterscheiden sich aufeinanderfolgende unverzweigte Alkane?",
+    "answers": [
+      "CH₂",
+      "CO₂",
+      "H₂O",
+      "NH₃"
+    ],
+    "explanation": "Die Formeln aufeinanderfolgender Alkane unterscheiden sich um eine CH₂-Gruppe, zum Beispiel Methan CH₄ und Ethan C₂H₆. Sie bilden eine homologe Reihe.",
+    "source": {
+      "title": "Wikipedia · Alkane",
+      "url": "https://de.wikipedia.org/wiki/Alkane"
+    }
+  },
+  {
+    "id": "schoolmore-chem-allotropie-kohlenstoff",
+    "category": "Chemie",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Warum haben Diamant und Grafit trotz gleicher Atomsorte unterschiedliche Eigenschaften?",
+    "answers": [
+      "Ihre Atome sind anders angeordnet und gebunden",
+      "Ihre Kohlenstoffatome haben andere Protonenzahlen",
+      "Sie bestehen stets aus verschiedenen chemischen Elementen",
+      "Nur eines enthält überhaupt Elektronen"
+    ],
+    "explanation": "Beide Stoffe bestehen aus Kohlenstoff, ihre Bindungsstrukturen unterscheiden sich aber deutlich. Verschiedene Strukturformen eines Elements heißen allotrope Formen.",
+    "source": {
+      "title": "Wikipedia · Allotropie",
+      "url": "https://de.wikipedia.org/wiki/Allotropie"
+    }
+  },
+  {
+    "id": "schoolmore-chem-konstitutionsisomerie",
+    "category": "Chemie",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Warum können n-Butan und Isobutan trotz gleicher Summenformel verschiedene Eigenschaften haben?",
+    "answers": [
+      "Die Atome sind unterschiedlich miteinander verknüpft",
+      "Eines besteht nur aus Wasserstoff",
+      "Die Summenformel legt jede Bindung eindeutig fest",
+      "Sie enthalten zwingend unterschiedliche Elementsorten"
+    ],
+    "explanation": "Beide Stoffe besitzen die Summenformel C₄H₁₀. Ihre Atome bilden jedoch unterschiedliche Bindungsgerüste; solche Stoffe sind Konstitutionsisomere.",
+    "source": {
+      "title": "Wikipedia · Konstitutionsisomerie",
+      "url": "https://de.wikipedia.org/wiki/Konstitutionsisomerie"
+    }
+  },
+  {
+    "id": "schoolmore-chem-ionenkristall-sproedigkeit",
+    "category": "Chemie",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Warum kann ein Ionenkristall brechen, wenn seine Ionenschichten gegeneinander verschoben werden?",
+    "answers": [
+      "Benachbarte gleichnamige Ionen stoßen sich ab",
+      "Die Ionen verlieren dabei automatisch alle Elektronen",
+      "Alle Anziehungskräfte werden zu Magnetfeldern",
+      "Die positive und negative Ladung verschwindet vollständig"
+    ],
+    "explanation": "Im ungestörten Gitter wechseln sich positive und negative Ionen ab. Eine Verschiebung kann gleichnamige Ladungen benachbaren, deren Abstoßung den Kristall spaltet.",
+    "source": {
+      "title": "Wikipedia · Ionengitter",
+      "url": "https://de.wikipedia.org/wiki/Ionengitter"
+    }
+  },
+  {
+    "id": "schoolmore-chem-molare-masse-umrechnen",
+    "category": "Chemie",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Es gilt n = m/M. CO₂ hat M = 44 g/mol. Welche Stoffmenge enthalten 22 g CO₂?",
+    "answers": [
+      "0,5 mol",
+      "2 mol",
+      "22 mol",
+      "44 mol"
+    ],
+    "explanation": "Die Stoffmenge erhält man durch Teilen der Masse durch die molare Masse. Hier ist n = 22 g / (44 g/mol) = 0,5 mol.",
+    "source": {
+      "title": "Wikipedia · Molare Masse",
+      "url": "https://de.wikipedia.org/wiki/Molare_Masse"
+    }
+  },
+  {
+    "id": "schoolmore-chem-ph-logarithmisch",
+    "category": "Chemie",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Für c in mol/L gilt pH = −log₁₀ c(H₃O⁺). Die Konzentration steigt um den Faktor 10. Was geschieht mit dem pH?",
+    "answers": [
+      "Er sinkt um 1",
+      "Er steigt um 1",
+      "Er wird zehnmal so groß",
+      "Er bleibt unverändert"
+    ],
+    "explanation": "Der Zehnerlogarithmus wächst bei einer Verzehnfachung seines Arguments um eins. Wegen des Minuszeichens vor dem Logarithmus sinkt der pH-Wert um eins.",
+    "source": {
+      "title": "Wikipedia · PH-Wert",
+      "url": "https://de.wikipedia.org/wiki/PH-Wert"
+    }
+  },
+  {
+    "id": "schoolmore-chem-exothermes-gleichgewicht-waerme",
+    "category": "Chemie",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Die Hinreaktion A ⇌ B setzt Wärme frei. Welche Richtung begünstigt Erwärmen im Gleichgewicht?",
+    "answers": [
+      "Die Rückreaktion zu A",
+      "Die Hinreaktion zu B",
+      "Keine Verschiebung der Zusammensetzung",
+      "Die Bildung eines Katalysators aus A"
+    ],
+    "explanation": "Eine Temperaturerhöhung begünstigt die wärmeverbrauchende Richtung. Ist die Hinreaktion exotherm, verschiebt sich das Gleichgewicht beim Erwärmen in Richtung der Ausgangsstoffe.",
+    "source": {
+      "title": "Wikipedia · Prinzip vom kleinsten Zwang",
+      "url": "https://de.wikipedia.org/wiki/Prinzip_vom_kleinsten_Zwang"
+    }
+  },
+  {
+    "id": "schoolmore-chem-titration-stoffmengen",
+    "category": "Chemie",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Am Äquivalenzpunkt sind 2 mmol Base verbraucht. Verhältnis 1:1: Wie viel Säure enthielt die Probe?",
+    "answers": [
+      "2 mmol",
+      "1 mmol",
+      "4 mmol",
+      "Ohne Kenntnis der Farbe immer 0 mmol"
+    ],
+    "explanation": "Am Äquivalenzpunkt wurden die Stoffe im Verhältnis der Reaktionsgleichung umgesetzt. Bei einem Verhältnis von 1:1 entsprechen zwei Millimol Base zwei Millimol Säure.",
+    "source": {
+      "title": "Wikipedia · Äquivalenzpunkt",
+      "url": "https://de.wikipedia.org/wiki/%C3%84quivalenzpunkt"
+    }
+  },
+  {
+    "id": "schoolmore-chem-limitierendes-reagenz",
+    "category": "Chemie",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Für A + 2 B → C stehen 3 mol A und 4 mol B bereit. Wie viel C kann höchstens entstehen?",
+    "answers": [
+      "2 mol",
+      "3 mol",
+      "4 mol",
+      "7 mol"
+    ],
+    "explanation": "Für jedes Mol C werden zwei Mol B benötigt. Vier Mol B reichen daher für zwei Mol C; B begrenzt die Ausbeute und ein Mol A bleibt übrig.",
+    "source": {
+      "title": "Wikipedia · Stöchiometrie",
+      "url": "https://de.wikipedia.org/wiki/St%C3%B6chiometrie"
+    }
+  },
+  {
+    "id": "schoolmore-chem-salzbruecke-ladungsausgleich",
+    "category": "Chemie",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "In einer galvanischen Zelle fließen außen Elektronen. Wozu dient eine Salzbrücke zwischen den Halbzellen?",
+    "answers": [
+      "Ionenbewegung gleicht Ladungsverschiebungen aus",
+      "Sie leitet Elektronen direkt durch feste Salzkristalle",
+      "Sie verhindert jeden Ladungstransport in der Lösung",
+      "Sie ersetzt sämtliche chemischen Reaktionen"
+    ],
+    "explanation": "Die Salzbrücke ermöglicht einen Ionentransport zwischen den Halbzellen. Dieser Ladungsausgleich verhindert einen Ladungsstau, der den weiteren Elektronenfluss behindern würde.",
+    "source": {
+      "title": "Wikipedia · Galvanische Zelle",
+      "url": "https://de.wikipedia.org/wiki/Galvanische_Zelle"
+    }
+  },
+  {
+    "id": "schoolmore-chem-elektrolyse-elektronenbilanz",
+    "category": "Chemie",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Es gilt Cu²⁺ + 2 e⁻ → Cu. Wie viel Kupfer entsteht ideal aus 0,10 mol übertragenen Elektronen?",
+    "answers": [
+      "0,05 mol",
+      "0,10 mol",
+      "0,20 mol",
+      "2,00 mol"
+    ],
+    "explanation": "Für ein Kupferatom werden zwei Elektronen benötigt. Daher entspricht die Kupferstoffmenge der halben Elektronenstoffmenge: 0,10 mol / 2 = 0,05 mol.",
+    "source": {
+      "title": "Wikipedia · Faradaysche Gesetze",
+      "url": "https://de.wikipedia.org/wiki/Faradaysche_Gesetze"
+    }
+  },
+  {
+    "id": "schoolmore-chem-massenwirkung-verhaeltnis",
+    "category": "Chemie",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Für A ⇌ B gilt K = c(B)/c(A) = 2. Momentan beträgt das Verhältnis 4. Was überwiegt zunächst?",
+    "answers": [
+      "Die Umwandlung von B zu A",
+      "Die Umwandlung von A zu B",
+      "Beide Konzentrationen müssen sofort null sein",
+      "Es kann grundsätzlich keine Reaktion stattfinden"
+    ],
+    "explanation": "Es liegt im Verhältnis zu viel B vor. Die Rückreaktion senkt c(B) und erhöht c(A), sodass sich der Reaktionsquotient wieder dem Gleichgewichtswert zwei nähert.",
+    "source": {
+      "title": "Wikipedia · Massenwirkungsgesetz",
+      "url": "https://de.wikipedia.org/wiki/Massenwirkungsgesetz"
+    }
+  },
+  {
+    "id": "schoolmore-bio-herz-pumpe",
+    "category": "Biologie",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Welche Hauptaufgabe erfüllt das menschliche Herz im Blutkreislauf?",
+    "answers": [
+      "Es pumpt Blut durch den Körper",
+      "Es erzeugt die gesamte Atemluft",
+      "Es verdaut sämtliche Nährstoffe",
+      "Es speichert den größten Teil der Erbinformation"
+    ],
+    "explanation": "Die rhythmische Muskelarbeit des Herzens hält den Blutstrom aufrecht. So gelangen unter anderem Sauerstoff und Nährstoffe zu den Geweben.",
+    "source": {
+      "title": "Wikipedia · Herz",
+      "url": "https://de.wikipedia.org/wiki/Herz"
+    }
+  },
+  {
+    "id": "schoolmore-bio-niere-urinbildung",
+    "category": "Biologie",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Welche Organe bilden beim gesunden Menschen den Urin?",
+    "answers": [
+      "Die Nieren",
+      "Die Lungen",
+      "Die Speicheldrüsen",
+      "Die Milz"
+    ],
+    "explanation": "Die Nieren filtern Blutplasma und verändern das Filtrat durch Rückaufnahme und Abgabe von Stoffen. Der entstehende Urin wird anschließend zur Harnblase geleitet.",
+    "source": {
+      "title": "Wikipedia · Niere",
+      "url": "https://de.wikipedia.org/wiki/Niere"
+    }
+  },
+  {
+    "id": "schoolmore-bio-schaedel-schutz",
+    "category": "Biologie",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Welches Organ wird durch den Schädel besonders geschützt?",
+    "answers": [
+      "Das Gehirn",
+      "Der Magen",
+      "Die Bauchspeicheldrüse",
+      "Die Harnblase"
+    ],
+    "explanation": "Die Knochen des Hirnschädels umgeben und schützen das Gehirn. Zusätzlich tragen Hirnhäute und Flüssigkeit zu seinem Schutz bei.",
+    "source": {
+      "title": "Wikipedia · Schädel",
+      "url": "https://de.wikipedia.org/wiki/Sch%C3%A4del"
+    }
+  },
+  {
+    "id": "schoolmore-bio-pupille-lichtmenge",
+    "category": "Biologie",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Welche Wirkung hat eine engere Pupille bei sonst gleichen Bedingungen?",
+    "answers": [
+      "Weniger Licht gelangt ins Auge",
+      "Mehr Licht gelangt ins Auge",
+      "Die Netzhaut verschwindet",
+      "Die Hornhaut wird zu einer Lichtquelle"
+    ],
+    "explanation": "Die Pupille ist die Öffnung in der Iris. Wird sie kleiner, begrenzt sie den Lichteinfall auf die Netzhaut, ähnlich der Blende einer Kamera.",
+    "source": {
+      "title": "Wikipedia · Pupille",
+      "url": "https://de.wikipedia.org/wiki/Pupille"
+    }
+  },
+  {
+    "id": "schoolmore-bio-wurzel-aufnahme",
+    "category": "Biologie",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Was nehmen die Wurzeln vieler Landpflanzen aus dem Boden auf?",
+    "answers": [
+      "Wasser und gelöste Mineralstoffe",
+      "Fertige Holzstücke als Nahrung",
+      "Vor allem das Sonnenlicht",
+      "Ausschließlich festen Stickstoff"
+    ],
+    "explanation": "Wurzeln nehmen Wasser und darin gelöste Mineralstoffe auf. Wurzelhaare vergrößern die Austauschfläche zwischen Pflanze und Boden.",
+    "source": {
+      "title": "Wikipedia · Wurzel (Pflanze)",
+      "url": "https://de.wikipedia.org/wiki/Wurzel_(Pflanze)"
+    }
+  },
+  {
+    "id": "schoolmore-bio-bestaeubung-definition",
+    "category": "Biologie",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Was wird bei der Bestäubung einer Blütenpflanze übertragen?",
+    "answers": [
+      "Pollen auf eine passende Narbe",
+      "Fertige Samen in die Wurzel",
+      "Wasser von einem Blatt ins nächste",
+      "Chloroplasten von einem Baum zum anderen"
+    ],
+    "explanation": "Bestäubung bezeichnet die Übertragung von Pollen auf eine geeignete Narbe. Sie ist von der späteren Befruchtung, also der Verschmelzung von Keimzellen, zu unterscheiden.",
+    "source": {
+      "title": "Wikipedia · Bestäubung",
+      "url": "https://de.wikipedia.org/wiki/Best%C3%A4ubung"
+    }
+  },
+  {
+    "id": "schoolmore-bio-reflex-automatisch",
+    "category": "Biologie",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Was kennzeichnet einen einfachen Schutzreflex wie das Zurückziehen bei einem Schmerzreiz?",
+    "answers": [
+      "Eine rasche, weitgehend automatische Reaktion",
+      "Eine immer minutenlange bewusste Planung",
+      "Eine Reaktion ohne beteiligte Nervenzellen",
+      "Eine absichtliche Veränderung der Erbinformation"
+    ],
+    "explanation": "Ein Reflex läuft über einen festgelegten neuronalen Schaltweg ab. Er ermöglicht eine schnelle Reaktion, bevor eine ausführliche bewusste Entscheidung nötig ist.",
+    "source": {
+      "title": "Wikipedia · Reflex",
+      "url": "https://de.wikipedia.org/wiki/Reflex"
+    }
+  },
+  {
+    "id": "schoolmore-bio-saeugetiere-merkmale",
+    "category": "Biologie",
+    "basis": "school",
+    "difficulty": 1,
+    "prompt": "Welches Merkmal ist typisch für Säugetiere?",
+    "answers": [
+      "Sie ernähren Junge mit Milch aus Milchdrüsen",
+      "Alle legen Eier mit harter Kalkschale",
+      "Alle atmen ausschließlich durch Kiemen",
+      "Sie besitzen grundsätzlich keine Wirbelsäule"
+    ],
+    "explanation": "Die Milchdrüsen, mit denen Junge ernährt werden, geben Säugetieren ihren Namen. Einige Säugetiere legen Eier; deshalb ist Lebendgeburt kein ausnahmsloses Gruppenmerkmal.",
+    "source": {
+      "title": "Wikipedia · Säugetiere",
+      "url": "https://de.wikipedia.org/wiki/S%C3%A4ugetiere"
+    }
+  },
+  {
+    "id": "schoolmore-bio-ribosom-proteinsynthese",
+    "category": "Biologie",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "An welcher Zellstruktur werden nach der Information einer mRNA Proteine aufgebaut?",
+    "answers": [
+      "An Ribosomen",
+      "An der Zellwand",
+      "An Stärkekörnern",
+      "Ausschließlich in der Zellsaftvakuole"
+    ],
+    "explanation": "Ribosomen lesen die Basenfolge der mRNA in Dreiergruppen. Passende Aminosäuren werden dabei in der vorgegebenen Reihenfolge zu einer Kette verknüpft.",
+    "source": {
+      "title": "Wikipedia · Ribosom",
+      "url": "https://de.wikipedia.org/wiki/Ribosom"
+    }
+  },
+  {
+    "id": "schoolmore-bio-zellmembran-austausch",
+    "category": "Biologie",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Welche Aufgabe hat die Zellmembran besonders?",
+    "answers": [
+      "Sie grenzt ab und regelt den Stoffaustausch",
+      "Sie ersetzt in jeder Zelle sämtliche Enzyme",
+      "Sie speichert grundsätzlich alle Chromosomen",
+      "Sie bildet die harte Außenschicht jedes Virus"
+    ],
+    "explanation": "Die Zellmembran trennt Innenraum und Umgebung. Ihre Lipidschicht und eingelagerten Proteine bestimmen mit, welche Stoffe die Grenze passieren können.",
+    "source": {
+      "title": "Wikipedia · Zellmembran",
+      "url": "https://de.wikipedia.org/wiki/Zellmembran"
+    }
+  },
+  {
+    "id": "schoolmore-bio-hefe-gaerung-teig",
+    "category": "Biologie",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Welches bei der alkoholischen Gärung von Hefe gebildete Gas lockert einen Brotteig?",
+    "answers": [
+      "Kohlenstoffdioxid",
+      "Sauerstoff",
+      "Helium",
+      "Chlor"
+    ],
+    "explanation": "Hefe baut Zucker bei der alkoholischen Gärung unter anderem zu Ethanol und Kohlenstoffdioxid ab. Das Gas bildet im Teig Blasen und vergrößert sein Volumen.",
+    "source": {
+      "title": "Wikipedia · Alkoholische Gärung",
+      "url": "https://de.wikipedia.org/wiki/Alkoholische_G%C3%A4rung"
+    }
+  },
+  {
+    "id": "schoolmore-bio-symbiose-flechte",
+    "category": "Biologie",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Eine Flechte verbindet Pilz und Fotosynthesepartner. Wie können beide von der Partnerschaft profitieren?",
+    "answers": [
+      "Zucker gegen Schutz und Versorgung mit Wasser",
+      "Beide verzichten dauerhaft auf jeden Stoffwechsel",
+      "Der Pilz stellt allein durch Licht Zucker her",
+      "Der Fotosynthesepartner erhält keine Gegenleistung"
+    ],
+    "explanation": "Der Fotosynthesepartner liefert organische Stoffe. Der Pilz kann unter anderem Wasser, Mineralstoffe und Schutz bereitstellen; die Beziehung wird als Symbiose beschrieben.",
+    "source": {
+      "title": "Wikipedia · Flechte",
+      "url": "https://de.wikipedia.org/wiki/Flechte"
+    }
+  },
+  {
+    "id": "schoolmore-bio-antibiotikum-virusribosomen",
+    "category": "Biologie",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Ein Antibiotikum greift bakterielle Ribosomen an. Warum hemmt es Viren damit nicht direkt?",
+    "answers": [
+      "Viren besitzen keine eigenen Ribosomen",
+      "Viren bestehen aus besonders großen Bakterien",
+      "Bakterielle Ribosomen bilden die Virushülle",
+      "Viren benötigen grundsätzlich keine Wirtszellen"
+    ],
+    "explanation": "Viren besitzen keine eigenen Ribosomen und nutzen für ihre Vermehrung die Ausstattung einer Wirtszelle. Ein Angriffspunkt an bakteriellen Ribosomen fehlt ihnen daher.",
+    "source": {
+      "title": "Wikipedia · Virus",
+      "url": "https://de.wikipedia.org/wiki/Virus"
+    }
+  },
+  {
+    "id": "schoolmore-bio-kapillaren-austausch",
+    "category": "Biologie",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Warum sind die Wände vieler Blutkapillaren besonders dünn?",
+    "answers": [
+      "Sie erleichtern den Austausch mit dem Gewebe",
+      "Sie sollen jede Stoffbewegung vollständig verhindern",
+      "Sie ersetzen die Pumpfunktion des Herzens",
+      "Sie machen den gesamten Blutstrom luftgefüllt"
+    ],
+    "explanation": "Dünne Kapillarwände verkürzen die Austauschwege. So können unter anderem Sauerstoff, Nährstoffe und Stoffwechselprodukte zwischen Blut und Gewebe ausgetauscht werden.",
+    "source": {
+      "title": "Wikipedia · Kapillare (Anatomie)",
+      "url": "https://de.wikipedia.org/wiki/Kapillare_(Anatomie)"
+    }
+  },
+  {
+    "id": "schoolmore-bio-nahrungskette-energieverlust",
+    "category": "Biologie",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Warum steht in einer Nahrungskette auf höheren Stufen meist weniger Energie zur Verfügung?",
+    "answers": [
+      "Stoffwechsel gibt Energie als Wärme an die Umwelt ab",
+      "Bei jedem Fressen wird neue Energie erzeugt",
+      "Konsumenten wandeln jede Nahrungsenergie in Körpermasse um",
+      "Produzenten geben grundsätzlich keine Energie ab"
+    ],
+    "explanation": "Organismen verbrauchen einen großen Teil der aufgenommenen Energie für ihren Stoffwechsel und geben dabei Wärme ab. Außerdem wird nicht die gesamte Biomasse gefressen und genutzt.",
+    "source": {
+      "title": "Wikipedia · Nahrungskette",
+      "url": "https://de.wikipedia.org/wiki/Nahrungskette"
+    }
+  },
+  {
+    "id": "schoolmore-bio-umwelt-phaenotyp",
+    "category": "Biologie",
+    "basis": "school",
+    "difficulty": 2,
+    "prompt": "Genetisch gleiche Stecklinge wachsen bei verschiedenem Licht unterschiedlich. Was zeigt das?",
+    "answers": [
+      "Auch die Umwelt beeinflusst den Phänotyp",
+      "Unterschiedliches Wachstum beweist stets andere Gene",
+      "Licht verändert immer alle Gene gleichzeitig",
+      "Pflanzen besitzen grundsätzlich keine Gene"
+    ],
+    "explanation": "Der Phänotyp entsteht im Zusammenwirken von Erbanlagen und Umwelt. Gleiche Gene können je nach Umweltbedingungen unterschiedlich ausgeprägt werden.",
+    "source": {
+      "title": "Wikipedia · Modifikation (Biologie)",
+      "url": "https://de.wikipedia.org/wiki/Modifikation_(Biologie)"
+    }
+  },
+  {
+    "id": "schoolmore-bio-unabhaengige-gameten",
+    "category": "Biologie",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Ein Individuum ist AaBb. Die Gene werden unabhängig verteilt. Welche Keimzelltypen sind möglich?",
+    "answers": [
+      "AB, Ab, aB und ab",
+      "Nur Aa und Bb",
+      "Nur AB und ab",
+      "Nur AABB und aabb"
+    ],
+    "explanation": "Jede Keimzelle erhält an jedem der beiden Genorte nur ein Allel. Bei unabhängiger Verteilung sind die vier Kombinationen AB, Ab, aB und ab möglich.",
+    "source": {
+      "title": "Wikipedia · Mendelsche Regeln",
+      "url": "https://de.wikipedia.org/wiki/Mendelsche_Regeln"
+    }
+  },
+  {
+    "id": "schoolmore-bio-x-chromosom-vererbung",
+    "category": "Biologie",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Im Modell ist a X-rezessiv. Eine Mutter ist XᴬXᵃ. Welcher Anteil ihrer Söhne erhält von ihr Xᵃ?",
+    "answers": [
+      "Die Hälfte",
+      "Alle",
+      "Keiner",
+      "Ein Viertel"
+    ],
+    "explanation": "Söhne erhalten ihr X-Chromosom von der Mutter. Im gegebenen einfachen Modell gibt sie jedes ihrer beiden X-Chromosomen mit gleicher Wahrscheinlichkeit weiter.",
+    "source": {
+      "title": "Wikipedia · Erbgang",
+      "url": "https://de.wikipedia.org/wiki/Erbgang"
+    }
+  },
+  {
+    "id": "schoolmore-bio-fang-wiederfang",
+    "category": "Biologie",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Zur Schätzung gilt N ≈ M·n/m. Mit M = 30, n = 20 und m = 6 ergibt sich ungefähr welche Populationsgröße?",
+    "answers": [
+      "100",
+      "56",
+      "10",
+      "3.600"
+    ],
+    "explanation": "In der Fang-Wiederfang-Schätzung steht M für markierte Tiere, n für die zweite Stichprobe und m für darin wiedergefangene Markierte. Hier ergibt 30 · 20 / 6 den Wert 100.",
+    "source": {
+      "title": "Wikipedia · Rückfangmethode",
+      "url": "https://de.wikipedia.org/wiki/R%C3%BCckfangmethode"
+    }
+  },
+  {
+    "id": "schoolmore-bio-pcr-zyklenvergleich",
+    "category": "Biologie",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "DNA verdoppelt sich pro PCR-Zyklus. A erreicht dieselbe Schwelle 3 Zyklen früher als B. Was folgt im idealen Modell?",
+    "answers": [
+      "A hatte die achtfache DNA-Anfangsmenge",
+      "A hatte ein Drittel der DNA-Anfangsmenge",
+      "A hatte dieselbe DNA-Anfangsmenge",
+      "A hatte die dreifache DNA-Anfangsmenge"
+    ],
+    "explanation": "Bei Verdopplung pro Zyklus entsprechen drei Zyklen einem Faktor 2³ = 8. Eine um drei Zyklen frühere Schwelle weist im idealisierten Vergleich auf die achtfache Anfangsmenge hin.",
+    "source": {
+      "title": "Wikipedia · Quantitative Echtzeit-PCR",
+      "url": "https://de.wikipedia.org/wiki/Quantitative_Echtzeit-PCR"
+    }
+  },
+  {
+    "id": "schoolmore-bio-genfunktion-rueckrettung",
+    "category": "Biologie",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Gen aus: kein Pigment. Dasselbe Gen wieder an: Pigment zurück. Sonst bleibt alles gleich. Welche Deutung passt?",
+    "answers": [
+      "Das Gen trägt zur Pigmentbildung bei",
+      "Das Gen ist nachweislich an keinem Vorgang beteiligt",
+      "Pigmentbildung ist grundsätzlich unabhängig von Genen",
+      "Alle Gene des Organismus wurden dadurch entfernt"
+    ],
+    "explanation": "Das Abschalten und anschließende Wiederherstellen der Funktion stützt einen ursächlichen Beitrag des Gens. Es beweist nicht, dass dieses Gen allein für die gesamte Pigmentbildung genügt.",
+    "source": {
+      "title": "Wikipedia · Gen-Knockout",
+      "url": "https://de.wikipedia.org/wiki/Gen-Knockout"
+    }
+  },
+  {
+    "id": "schoolmore-bio-enzymsaettigung",
+    "category": "Biologie",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Bei konstantem Enzymangebot steigt die Reaktionsrate trotz mehr Substrat kaum noch. Was erklärt dies oft?",
+    "answers": [
+      "Die aktiven Zentren sind weitgehend besetzt",
+      "Das Substrat besitzt plötzlich keine Teilchen mehr",
+      "Jedes Enzym wird durch Substrat automatisch neu gebildet",
+      "Die Temperatur muss dabei zwingend null sein"
+    ],
+    "explanation": "Sind die aktiven Zentren überwiegend besetzt, begrenzt die verfügbare Enzymmenge die Reaktionsrate. Zusätzliches Substrat kann sie dann kaum noch steigern.",
+    "source": {
+      "title": "Wikipedia · Michaelis-Menten-Theorie",
+      "url": "https://de.wikipedia.org/wiki/Michaelis-Menten-Theorie"
+    }
+  },
+  {
+    "id": "schoolmore-bio-endosymbiose-hinweis",
+    "category": "Biologie",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Mitochondrien besitzen eigene DNA und bakterienähnliche Ribosomen. Welche Erklärung stützen diese Merkmale?",
+    "answers": [
+      "Sie gehen auf aufgenommene bakterielle Vorfahren zurück",
+      "Sie entstehen aus fertigen Knochenzellen",
+      "Sie besitzen deshalb überhaupt keinen Stoffwechsel",
+      "Sie wurden ursprünglich aus Zellwänden aufgebaut"
+    ],
+    "explanation": "Die Endosymbiontentheorie erklärt Mitochondrien als Nachfahren ursprünglich selbstständiger Bakterien. Eigene DNA und bakterienähnliche Merkmale sind wichtige Hinweise.",
+    "source": {
+      "title": "Wikipedia · Endosymbiontentheorie",
+      "url": "https://de.wikipedia.org/wiki/Endosymbiontentheorie"
+    }
+  },
+  {
+    "id": "schoolmore-bio-populationsbilanz",
+    "category": "Biologie",
+    "basis": "school",
+    "difficulty": 3,
+    "prompt": "Eine Population zählt 80 Geburten, 50 Todesfälle, 20 Zu- und 10 Abwanderungen. Wie ändert sich ihre Größe?",
+    "answers": [
+      "Sie nimmt um 40 zu",
+      "Sie nimmt um 30 zu",
+      "Sie nimmt um 60 ab",
+      "Sie nimmt um 160 zu"
+    ],
+    "explanation": "Die Bilanz lautet Geburten minus Todesfälle plus Zuwanderung minus Abwanderung. Hier ergibt 80 − 50 + 20 − 10 eine Zunahme um 40 Individuen.",
+    "source": {
+      "title": "Wikipedia · Populationsdynamik",
+      "url": "https://de.wikipedia.org/wiki/Populationsdynamik"
+    }
+  }
+]

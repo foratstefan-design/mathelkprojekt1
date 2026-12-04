@@ -3,7 +3,7 @@
  */
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
-const files=['school-stem.json','school-nature.json','school-humanities.json','school-extra.json','school-accessible.json','culture-literature-music.json','culture-beliefs.json','culture-everyday.json'];
+const files=['school-stem.json','school-nature.json','school-humanities.json','school-extra.json','school-accessible.json','school-growth-stem.json','school-growth-humanities.json','culture-literature-music.json','culture-beliefs.json','culture-everyday.json'];
 const digest=value=>createHash('sha256').update(typeof value==='string'?value:JSON.stringify(value)).digest('hex');
 const normalized=value=>String(value).normalize('NFKC').toLocaleLowerCase('de-DE').replace(/ß/g,'ss').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 
@@ -27,7 +27,7 @@ export async function loadSchoolCatalog(){
     const correctId=choices[0].id;
     choices.sort((a,b)=>digest(id+':'+a.id).localeCompare(digest(id+':'+b.id)));
     const levels=basis==='school'?['Klassen 7–9: Grundlagen','Klassen 9–11: Zusammenhänge','Oberstufe: Anwendung und Transfer']:['Vertraute Grundlagen','Wissen und Zusammenhänge','Vertiefung und Anwendung'];
-    const question={id,familyId,factKeys:[familyId],type:'general',category:item.category,difficulty:item.difficulty,prompt:item.prompt,options:choices,correctId,explanation:item.explanation,source:item.source,relatedSources:item.relatedSources||[],basis,basisLabel:(basis==='school'?'Schulwissen':'Wissen')+' · '+item.category,provenance:{kind:basis==='school'?'original-school-question':'original-curated-question',reviewedAt:'2026-12-01',sources:[item.source],difficultyBasis:levels[item.difficulty-1]}};
+    const question={id,familyId,factKeys:[familyId],type:'general',category:item.category,difficulty:item.difficulty,prompt:item.prompt,options:choices,correctId,explanation:item.explanation,source:item.source,relatedSources:item.relatedSources||[],basis,basisLabel:(basis==='school'?'Schulwissen':'Wissen')+' · '+item.category,provenance:{kind:basis==='school'?'original-school-question':'original-curated-question',reviewedAt:'2026-12-03',sources:[item.source],difficultyBasis:levels[item.difficulty-1]}};
     // A stable hash assigns the pool once; adding other questions cannot move
     // existing facts between pools and bypass their permanent exposure ledger.
     return {question,pool:parseInt(digest(familyId).slice(0,2),16)%2?'daily':'free',promptFingerprint,selectionKey:parseInt(digest(id).slice(0,8),16)};

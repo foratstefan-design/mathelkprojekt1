@@ -19,7 +19,7 @@ function fixture(){
   return {sqlite,db};
 }
 
-test('editorial release installs 657 real school and culture questions without rewriting player state or old daily sets',async()=>{
+test('editorial release installs 897 real school and culture questions without rewriting player state or old daily sets',async()=>{
   const {sqlite,db}=fixture();
   try{
     sqlite.prepare('INSERT INTO runs(id,device,mode,seed,status,started_at) VALUES(?,?,?,?,?,?)').run('old-flight','old-player-123456789','mix','old','ready',1);
@@ -27,8 +27,8 @@ test('editorial release installs 657 real school and culture questions without r
     sqlite.prepare('INSERT INTO seen_questions(device,family_id,question_id,first_seen_at,run_id,position) VALUES(?,?,?,?,?,?)').run('old-player-123456789','mss-general-inflation','mss-general-inflation',1,'old-flight',0);
     const before=sqlite.prepare('SELECT * FROM runs').all(),count=sqlite.prepare('SELECT COUNT(*) AS n FROM question_catalog').get().n;
     assert.equal((await installCatalogRelease(db,release)).skipped,false);
-    assert.equal(sqlite.prepare('SELECT COUNT(*) AS n FROM question_catalog').get().n,count+657);
-    assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM question_catalog WHERE json_extract(content_json,'$.basis')='school'").get().n,432);
+    assert.equal(sqlite.prepare('SELECT COUNT(*) AS n FROM question_catalog').get().n,count+897);
+    assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM question_catalog WHERE json_extract(content_json,'$.basis')='school'").get().n,672);
     assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM question_catalog WHERE id LIKE 'curated-%'").get().n,225);
     assert.deepEqual(sqlite.prepare('SELECT * FROM runs').all(),before);
     assert.equal(sqlite.prepare('SELECT questions_json FROM daily_challenges').get().questions_json,'[]');
@@ -45,8 +45,8 @@ test('a failed school data batch leaves the completion marker absent and retries
     await assert.rejects(installCatalogRelease({...db,batch:statements=>{if(++number===3)throw Error('simulated interruption');return db.batch(statements);}},release),/simulated interruption/);
     assert.equal(sqlite.prepare("SELECT value FROM question_catalog_meta WHERE key='schoolRelease'").get(),undefined);
     await installCatalogRelease(db,release);
-    assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM question_catalog WHERE id LIKE 'school-%'").get().n,432);
-    assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM question_fact_families WHERE fact_key LIKE 'school:%'").get().n,432);
+    assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM question_catalog WHERE id LIKE 'school-%'").get().n,672);
+    assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM question_fact_families WHERE fact_key LIKE 'school:%'").get().n,672);
     assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM question_catalog WHERE id LIKE 'curated-%'").get().n,225);
   }finally{sqlite.close();}
 });
@@ -65,18 +65,18 @@ test('expanding the published school bank preserves old questions, pool identiti
     await installCatalogRelease(db,release);
     for(const row of before)assert.deepEqual(sqlite.prepare('SELECT id,family_id,pool,content_json FROM question_catalog WHERE id=?').get(row.id),row);
     assert.equal(sqlite.prepare('SELECT family_id FROM seen_questions WHERE device=?').get('returning-player-1234567').family_id,first.family_id);
-    assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM question_catalog WHERE id LIKE 'school-%' OR id LIKE 'curated-%'").get().n,657);
+    assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM question_catalog WHERE id LIKE 'school-%' OR id LIKE 'curated-%'").get().n,897);
   }finally{sqlite.close();}
 });
 
 test('school and culture curriculum has balanced difficulty bands and stable identities with exactly one authored solution',async()=>{
   const entries=await loadSchoolCatalog(),subjects=new Map(),positions=new Set();
-  assert.equal(entries.length,657);assert.equal(new Set(entries.map(q=>q.question.familyId)).size,657);assert.equal(entries.filter(e=>e.question.basis==='school').length,432);assert.equal(entries.filter(e=>e.question.basis==='curated').length,225);
+  assert.equal(entries.length,897);assert.equal(new Set(entries.map(q=>q.question.familyId)).size,897);assert.equal(entries.filter(e=>e.question.basis==='school').length,672);assert.equal(entries.filter(e=>e.question.basis==='curated').length,225);
   for(const {question:q,pool} of entries){
     if(!subjects.has(q.category))subjects.set(q.category,[0,0,0]);subjects.get(q.category)[q.difficulty-1]++;
     assert.ok(['free','daily'].includes(pool));assert.equal(q.options.filter(o=>o.id===q.correctId).length,1);
     assert.equal(q.options.find(o=>o.id===q.correctId).value,0);positions.add(q.options.findIndex(o=>o.id===q.correctId));
   }
-  assert.equal(subjects.size,16);assert.deepEqual(entries.reduce((counts,{question:q})=>{counts[q.difficulty-1]++;return counts;},[0,0,0]),[219,219,219]);for(const counts of subjects.values())assert.ok(counts.every(n=>n>=10));
+  assert.equal(subjects.size,16);assert.deepEqual(entries.reduce((counts,{question:q})=>{counts[q.difficulty-1]++;return counts;},[0,0,0]),[299,299,299]);for(const counts of subjects.values())assert.ok(counts.every(n=>n>=10));
   assert.equal(positions.size,4,'correct answers are not always in the same position');
 });

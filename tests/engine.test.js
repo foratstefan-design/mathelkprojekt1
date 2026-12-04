@@ -77,7 +77,7 @@ test('free Mix difficulty uses exact current-height bands independent of index o
 test('all modes exhaust finite factual families without recycling or generated number clones',()=>{
   for(const mode of modes.map(m=>m.id)){
     const context={altitude:20000,startAltitude:0,seenIds:[],seenFamilies:[]};
-    const eligible=questions.filter(q=>(['mix','daily'].includes(mode)||q.type===mode)&&(mode!=='mix'||q.difficulty===3));
+    const eligible=questions.filter(q=>(['mix','explore','daily'].includes(mode)||q.type===mode)&&(!['mix','explore'].includes(mode)||q.difficulty===3));
     const expected=new Set(eligible.map(q=>q.familyId)).size;
     for(let position=0;position<expected;position++){
       const q=questionFor('finite',32+position,mode,context);
@@ -144,4 +144,16 @@ test('long questions retain their complete reading allowance after free accelera
   assert.equal(timeLimitMs(0,{daily:true,question}),60000);
   assert.equal(timeLimitMs(1000,{daily:true,recovering:true,question}),60000,'daily windows remain identical for everyone');
   assert.deepEqual(flightReward(0,28500,57000),flightReward(0,11000,22000),'reward uses the actual frozen window proportion');
+});
+
+
+test('full-bank explore mode uses current-height bands and finite fact-family exposure',()=>{
+  assert.ok(modes.some(mode=>mode.id==='explore'&&mode.label==='Großer Mix'));
+  for(const [altitude,level] of [[2999,1],[3000,2],[5999,2],[6000,3]]){
+    assert.equal(difficultyFor(altitude,10000,500,'explore'),level);
+    const q=questionFor('full-bank-height',0,'explore',{altitude,seenFamilies:[]});
+    assert.equal(q.difficulty,level);
+    const other=questionFor('full-bank-height',0,'mix',{altitude,seenFamilies:[q.familyId]});
+    assert.notEqual(other.familyId,q.familyId);
+  }
 });

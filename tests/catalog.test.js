@@ -559,3 +559,67 @@ test('daily shortage never falls back to expert difficulty or reserves a partial
     assert.equal(f.sqlite.prepare('SELECT COUNT(*) AS n FROM daily_question_slots').get().n,0);
   }finally{f.sqlite.close();}
 });
+
+
+test('Großer Mix reopens every free question type while school Mix stays editorial and height-banded',async()=>{
+  const f=fixture({freeFamilies:8,dailyFamilies:0});
+  try{
+    f.sqlite.prepare("UPDATE question_catalog SET content_json=json_set(content_json,'$.basis','wikidata')").run();
+    const school=f.run('school-stays-editorial','mix');
+    assert.equal(await f.catalog.claimFree(school,1),null);
+    const explore=f.run('full-bank-easy','explore'),types=new Set(),families=new Set();
+    for(let position=0;position<18;position++){
+      f.sqlite.prepare('UPDATE runs SET question_index=? WHERE id=?').run(position,explore.id);
+      const row=f.sqlite.prepare('SELECT * FROM runs WHERE id=?').get(explore.id),q=await f.catalog.claimFree(row,3);
+      assert.ok(q);assert.equal(q.difficulty,1);assert.equal(q.basis,'wikidata');
+      assert.equal(families.has(q.familyId),false);families.add(q.familyId);types.add(q.type);
+      assert.equal((await f.catalog.claimFree({...row,altitude:6000},3)).id,q.id,'an already reserved question stays frozen');
+    }
+    assert.ok(types.has('general'),'old relationship questions are playable again');
+    assert.ok(types.has('common')||types.has('rare'));assert.ok(types.has('earlier')||types.has('later'));
+    assert.equal(families.size,18);
+  }finally{f.sqlite.close();}
+});
+
+test('Großer Mix shares seen families with school Mix and comparison courses in both directions',async()=>{
+  const f=fixture({freeFamilies:32,dailyFamilies:0});
+  try{
+    const first=await f.catalog.claimFree(f.run('school-first','mix'),1);
+    const second=await f.catalog.claimFree(f.run('full-after-school','explore'),1);
+    assert.notEqual(second.familyId,first.familyId);
+    const third=await f.catalog.claimFree(f.run('school-after-full','mix'),1);
+    assert.ok(![first.familyId,second.familyId].includes(third.familyId));
+    const common=await f.catalog.claimFree(f.run('common-after-full','common'),1);
+    const fullAgain=await f.catalog.claimFree(f.run('full-after-common','explore'),1);
+    assert.ok(![first.familyId,second.familyId,third.familyId,common.familyId].includes(fullAgain.familyId));
+    for(const [altitude,level] of [[2999,1],[3000,2],[5999,2],[6000,3]]){
+      const row=f.run('full-band-'+altitude,'explore','full-band-device-'+altitude);
+      f.sqlite.prepare('UPDATE runs SET altitude=?,start_altitude=9000,question_index=100 WHERE id=?').run(altitude,row.id);
+      const q=await f.catalog.claimFree(f.sqlite.prepare('SELECT * FROM runs WHERE id=?').get(row.id),1);
+      assert.equal(q.difficulty,level);
+    }
+  }finally{f.sqlite.close();}
+});
+
+test('full-bank statistics exclude protected and personally seen aliases instead of advertising total source facts',async()=>{
+  const f=fixture({freeFamilies:8,dailyFamilies:0});
+  try{
+    const initial=await f.catalog.stats(f.device);
+    assert.equal(initial.fullBankQuestions,40);assert.equal(initial.fullBankFamilies,24);assert.equal(initial.remainingFullBankFamilies,24);
+    const rows=f.sqlite.prepare("SELECT id,family_id FROM question_catalog WHERE pool='free' AND type='general' ORDER BY id LIMIT 2").all();
+    f.sqlite.prepare('INSERT INTO question_family_aliases(alias_family_id,family_id) VALUES(?,?)').run('full-old-day',rows[0].family_id);
+    f.sqlite.prepare('INSERT INTO daily_question_slots(day,position,family_id,question_id,content_json) VALUES(?,?,?,?,?)').run('full-old-day',0,'full-old-day','full-old-question','{}');
+    f.sqlite.prepare('INSERT INTO question_family_aliases(alias_family_id,family_id) VALUES(?,?)').run('full-old-personal',rows[1].family_id);
+    f.sqlite.prepare('INSERT INTO seen_questions(device,family_id,question_id,first_seen_at,run_id,position) VALUES(?,?,?,?,?,?)').run(f.device,'full-old-personal','full-old-personal-question',1,'full-old-personal-run',0);
+    const after=await f.catalog.stats(f.device);
+    assert.equal(after.fullBankQuestions,39);assert.equal(after.fullBankFamilies,23);assert.equal(after.remainingFullBankFamilies,22);
+    assert.equal(after.remainingFullBankFamilies,after.remainingFreeFamilies);
+    assert.equal((await f.catalog.stats()).remainingFullBankFamilies,undefined);
+    const explore=f.run('full-alias-exclusions','explore');
+    for(let i=0;i<16;i++){
+      f.sqlite.prepare('UPDATE runs SET question_index=? WHERE id=?').run(i,explore.id);
+      const q=await f.catalog.claimFree(f.sqlite.prepare('SELECT * FROM runs WHERE id=?').get(explore.id),1);
+      assert.ok(q);assert.ok(!rows.some(row=>row.family_id===q.familyId));
+    }
+  }finally{f.sqlite.close();}
+});

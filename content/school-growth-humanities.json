@@ -1,0 +1,2162 @@
+[
+  {
+    "id": "schoolmore-de-fluss-ss",
+    "basis": "school",
+    "category": "Deutsch",
+    "difficulty": 1,
+    "prompt": "Warum schreibt man „Fluss“ mit ss und nicht mit ß?",
+    "answers": [
+      "Der betonte Vokal davor ist kurz.",
+      "Der betonte Vokal davor ist lang.",
+      "Das Wort bezeichnet ein Gewässer.",
+      "Das Wort steht immer im Plural."
+    ],
+    "explanation": "Nach einem kurzen betonten Vokal wird der stimmlose s-Laut in solchen Wörtern mit ss geschrieben. Nach langem Vokal oder Diphthong kann dagegen ß stehen, etwa in „Fuß“ oder „heiß“.",
+    "source": {
+      "title": "Rat für deutsche Rechtschreibung · Regeln und Wörterverzeichnis",
+      "url": "https://www.rechtschreibrat.com/regeln-und-woerterverzeichnis/"
+    }
+  },
+  {
+    "id": "schoolmore-de-synonym-beginnen",
+    "basis": "school",
+    "category": "Deutsch",
+    "difficulty": 1,
+    "prompt": "Welches Wort hat ungefähr dieselbe Bedeutung wie „beginnen“?",
+    "answers": [
+      "anfangen",
+      "aufhören",
+      "fortsetzen",
+      "unterbrechen"
+    ],
+    "explanation": "„Beginnen“ und „anfangen“ sind in vielen Zusammenhängen austauschbar und damit Synonyme. Die anderen Wörter bezeichnen ein Ende, eine Fortführung oder eine Pause.",
+    "source": {
+      "title": "DWDS · beginnen",
+      "url": "https://www.dwds.de/wb/beginnen"
+    }
+  },
+  {
+    "id": "schoolmore-de-kompositum-grundwort",
+    "basis": "school",
+    "category": "Deutsch",
+    "difficulty": 1,
+    "prompt": "Warum heißt es „die Haustür“, obwohl es „das Haus“ heißt?",
+    "answers": [
+      "Das Grundwort „Tür“ bestimmt das Genus.",
+      "Das erste Wort bestimmt immer das Genus.",
+      "Zusammensetzungen sind immer weiblich.",
+      "Wörter mit „Haus“ werden immer weiblich."
+    ],
+    "explanation": "Bei gewöhnlichen zusammengesetzten Nomen bestimmt das rechte Grundwort das grammatische Geschlecht: die Tür ergibt die Haustür. „Haus“ grenzt nur die Art der Tür näher ein.",
+    "source": {
+      "title": "IDS grammis · Systematische Grammatik",
+      "url": "https://grammis.ids-mannheim.de/systematische-grammatik"
+    }
+  },
+  {
+    "id": "schoolmore-de-wortfamilie-stamm",
+    "basis": "school",
+    "category": "Deutsch",
+    "difficulty": 1,
+    "prompt": "Welche Wörter gehören wegen ihres gemeinsamen Wortstamms zur selben Wortfamilie?",
+    "answers": [
+      "spielen – Spieler – Spielzeug",
+      "Tisch – Stuhl – Schrank",
+      "laufen – rennen – gehen",
+      "heute – morgen – gestern"
+    ],
+    "explanation": "Wörter einer Wortfamilie sind durch einen gemeinsamen Stamm verwandt. „Spielen“, „Spieler“ und „Spielzeug“ enthalten den Stamm spiel; die anderen Gruppen sind nur thematisch oder in ihrer Bedeutung verwandt.",
+    "source": {
+      "title": "IDS grammis · Fachausdrücke der Sprachwissenschaft",
+      "url": "https://grammis.ids-mannheim.de/terminologie"
+    }
+  },
+  {
+    "id": "schoolmore-de-zeitliche-verknuepfung",
+    "basis": "school",
+    "category": "Deutsch",
+    "difficulty": 1,
+    "prompt": "Was signalisiert „anschließend“ in einer Beschreibung mehrerer Arbeitsschritte?",
+    "answers": [
+      "Der nächste Schritt folgt zeitlich darauf.",
+      "Der nächste Schritt begründet den vorigen.",
+      "Der nächste Schritt widerspricht dem vorigen.",
+      "Der nächste Schritt ist nur eine Möglichkeit."
+    ],
+    "explanation": "„Anschließend“ ordnet Schritte zeitlich: Ein Vorgang geschieht nach dem zuvor genannten. Das Wort liefert für sich genommen keine Begründung und kennzeichnet auch keinen Gegensatz.",
+    "source": {
+      "title": "DWDS · anschließend",
+      "url": "https://www.dwds.de/wb/anschlie%C3%9Fend"
+    }
+  },
+  {
+    "id": "schoolmore-de-absatz-funktion",
+    "basis": "school",
+    "category": "Deutsch",
+    "difficulty": 1,
+    "prompt": "Wozu setzt man in einem längeren Sachtext sinnvoll Absätze?",
+    "answers": [
+      "Um zusammengehörige Gedanken zu bündeln",
+      "Um jeden Satz als Überschrift darzustellen",
+      "Um alle Begründungen aus dem Text zu entfernen",
+      "Um eine feste Wortzahl pro Zeile einzuhalten"
+    ],
+    "explanation": "Ein Absatz fasst typischerweise einen zusammengehörigen Gedanken oder Teilaspekt zusammen. Absatzwechsel helfen den Lesenden, den Aufbau und Übergänge zu neuen Aspekten zu erkennen.",
+    "source": {
+      "title": "Wikipedia · Absatz (Text)",
+      "url": "https://de.wikipedia.org/wiki/Absatz_(Text)"
+    }
+  },
+  {
+    "id": "schoolmore-de-woerterbuch-reihenfolge",
+    "basis": "school",
+    "category": "Deutsch",
+    "difficulty": 1,
+    "prompt": "In welcher Reihenfolge stehen diese Wörter in einem alphabetischen Wörterbuch?",
+    "answers": [
+      "Kabel – Kakao – Kamm – Karte",
+      "Kakao – Kabel – Karte – Kamm",
+      "Kamm – Karte – Kabel – Kakao",
+      "Karte – Kamm – Kakao – Kabel"
+    ],
+    "explanation": "Man vergleicht Buchstaben von links nach rechts. Nach dem gemeinsamen „Ka“ entscheiden hier b, k, m und r über die Reihenfolge: Kabel, Kakao, Kamm, Karte.",
+    "source": {
+      "title": "Wikipedia · Alphabetische Sortierung",
+      "url": "https://de.wikipedia.org/wiki/Alphabetische_Sortierung"
+    }
+  },
+  {
+    "id": "schoolmore-de-hoeflichkeitsanrede",
+    "basis": "school",
+    "category": "Deutsch",
+    "difficulty": 1,
+    "prompt": "Warum wird „Sie“ in „Könnten Sie mir helfen?“ großgeschrieben?",
+    "answers": [
+      "Es ist hier die höfliche Anrede.",
+      "Jedes Subjekt wird großgeschrieben.",
+      "Alle Pronomen nach Verben schreibt man groß.",
+      "Es bezeichnet hier zwingend mehrere Personen."
+    ],
+    "explanation": "Das Anredepronomen „Sie“ wird bei der höflichen Anrede großgeschrieben. Das kleingeschriebene „sie“ kann dagegen eine dritte Person oder mehrere andere Personen bezeichnen.",
+    "source": {
+      "title": "Rat für deutsche Rechtschreibung · Regeln und Wörterverzeichnis",
+      "url": "https://www.rechtschreibrat.com/regeln-und-woerterverzeichnis/"
+    }
+  },
+  {
+    "id": "schoolmore-de-infinitivgruppe-um",
+    "basis": "school",
+    "category": "Deutsch",
+    "difficulty": 2,
+    "prompt": "Welcher Satz setzt das erforderliche Komma bei der mit „um“ eingeleiteten Infinitivgruppe richtig?",
+    "answers": [
+      "Sie liest, um sich zu informieren.",
+      "Sie, liest um sich zu informieren.",
+      "Sie liest um, sich zu informieren.",
+      "Sie liest um sich, zu informieren."
+    ],
+    "explanation": "Infinitivgruppen, die mit „um“ eingeleitet sind, werden durch ein Komma vom übrigen Satz getrennt. „Um sich zu informieren“ gibt hier das Ziel des Lesens an.",
+    "source": {
+      "title": "Rat für deutsche Rechtschreibung · Regeln und Wörterverzeichnis",
+      "url": "https://www.rechtschreibrat.com/regeln-und-woerterverzeichnis/"
+    }
+  },
+  {
+    "id": "schoolmore-de-indirekte-charakterisierung",
+    "basis": "school",
+    "category": "Deutsch",
+    "difficulty": 2,
+    "prompt": "„Nora teilte ihr letztes Brot mit dem Fremden.“ Wie wird Nora hier charakterisiert?",
+    "answers": [
+      "Indirekt durch ihr Verhalten",
+      "Direkt durch eine Eigenschaftsliste",
+      "Direkt durch eine Datumsangabe",
+      "Indirekt durch einen bloßen Ortsnamen"
+    ],
+    "explanation": "Die Lesenden erschließen eine Eigenschaft wie Hilfsbereitschaft aus Noras Handlung. Bei direkter Charakterisierung würde der Text die Eigenschaft ausdrücklich benennen, etwa „Nora war hilfsbereit“.",
+    "source": {
+      "title": "Wikipedia · Charakterisierung",
+      "url": "https://de.wikipedia.org/wiki/Charakterisierung"
+    }
+  },
+  {
+    "id": "schoolmore-de-nominalstil-verbalstil",
+    "basis": "school",
+    "category": "Deutsch",
+    "difficulty": 2,
+    "prompt": "Welche Formulierung löst „Nach der Ankunft des Zuges gingen wir los“ in einen Nebensatz auf?",
+    "answers": [
+      "Nachdem der Zug angekommen war, gingen wir los.",
+      "Obwohl der Zug ankam, gingen wir los.",
+      "Damit der Zug ankam, gingen wir los.",
+      "Bevor der Zug ankam, gingen wir los."
+    ],
+    "explanation": "„Nach der Ankunft“ bezeichnet ein vorher abgeschlossenes Ereignis. Der temporale Nebensatz mit „nachdem“ und Plusquamperfekt gibt dieselbe Reihenfolge mit einem Verb statt der Nominalgruppe wieder.",
+    "source": {
+      "title": "IDS grammis · Systematische Grammatik",
+      "url": "https://grammis.ids-mannheim.de/systematische-grammatik"
+    }
+  },
+  {
+    "id": "schoolmore-de-personifikation",
+    "basis": "school",
+    "category": "Deutsch",
+    "difficulty": 2,
+    "prompt": "Welches Stilmittel liegt in „Der Wind flüstert durch die Gassen“ besonders nahe?",
+    "answers": [
+      "Personifikation",
+      "Klimax",
+      "Euphemismus",
+      "Anrede"
+    ],
+    "explanation": "Dem Wind wird mit „flüstern“ eine menschliche Tätigkeit zugeschrieben. Diese Vermenschlichung von Dingen oder Naturerscheinungen bezeichnet man als Personifikation.",
+    "source": {
+      "title": "Wikipedia · Personifikation",
+      "url": "https://de.wikipedia.org/wiki/Personifikation"
+    }
+  },
+  {
+    "id": "schoolmore-de-zitat-auslassung",
+    "basis": "school",
+    "category": "Deutsch",
+    "difficulty": 2,
+    "prompt": "Was zeigt „[…]“ innerhalb eines wörtlichen Zitats üblicherweise an?",
+    "answers": [
+      "Eine gekennzeichnete Auslassung",
+      "Eine Korrektur eines Rechtschreibfehlers",
+      "Eine besonders betonte Passage",
+      "Einen Wechsel zur sprechenden Person"
+    ],
+    "explanation": "Auslassungspunkte in eckigen Klammern zeigen, dass die zitierende Person Text weggelassen hat. Die Kürzung muss den Sinn des Originals wahren; die Markierung gehört nicht automatisch zum Originaltext.",
+    "source": {
+      "title": "Wikipedia · Zitat",
+      "url": "https://de.wikipedia.org/wiki/Zitat"
+    }
+  },
+  {
+    "id": "schoolmore-de-praesens-zukunft",
+    "basis": "school",
+    "category": "Deutsch",
+    "difficulty": 2,
+    "prompt": "„Morgen schreibe ich die Prüfung.“ Welche Aussage über die Zeitform stimmt?",
+    "answers": [
+      "Präsens kann hier auf die Zukunft verweisen.",
+      "Präsens kann hier nur die Gegenwart meinen.",
+      "Das Wort „morgen“ macht das Verb zu Futur I.",
+      "„Schreibe“ ist hier eine Form des Präteritums."
+    ],
+    "explanation": "Die Verbform „schreibe“ steht im Präsens. Die Zeitangabe „morgen“ macht deutlich, dass das Ereignis in der Zukunft liegt; grammatische Zeitform und zeitlicher Bezug müssen also nicht übereinstimmen.",
+    "source": {
+      "title": "IDS grammis · Systematische Grammatik",
+      "url": "https://grammis.ids-mannheim.de/systematische-grammatik"
+    }
+  },
+  {
+    "id": "schoolmore-de-scheinbar-anscheinend",
+    "basis": "school",
+    "category": "Deutsch",
+    "difficulty": 2,
+    "prompt": "Welche Aussage entspricht „Die Tür ist nur scheinbar verschlossen“ im präzisen Standardgebrauch?",
+    "answers": [
+      "Sie wirkt verschlossen, ist es aber nicht.",
+      "Sie ist vermutlich tatsächlich verschlossen.",
+      "Sie war früher verschlossen, jetzt aber offen.",
+      "Sie lässt sich ausschließlich von außen öffnen."
+    ],
+    "explanation": "„Scheinbar“ bezeichnet einen bloßen Schein: Die Tür ist tatsächlich nicht verschlossen. „Anscheinend“ würde dagegen eine Vermutung ausdrücken, dass sie wirklich verschlossen ist.",
+    "source": {
+      "title": "DWDS · scheinbar",
+      "url": "https://www.dwds.de/wb/scheinbar"
+    }
+  },
+  {
+    "id": "schoolmore-de-kongruenz-subjektkopf",
+    "basis": "school",
+    "category": "Deutsch",
+    "difficulty": 2,
+    "prompt": "Welche Verbform passt: „Die Anzahl der Teilnehmenden ___ von Jahr zu Jahr“?",
+    "answers": [
+      "steigt",
+      "steigen",
+      "steigend",
+      "gestiegen"
+    ],
+    "explanation": "Der Kopf des Subjekts ist das singularische Nomen „Anzahl“. „Der Teilnehmenden“ ist eine nähere Bestimmung im Genitiv und macht das Subjekt nicht zum Plural; daher heißt es „steigt“.",
+    "source": {
+      "title": "IDS grammis · Systematische Grammatik",
+      "url": "https://grammis.ids-mannheim.de/systematische-grammatik"
+    }
+  },
+  {
+    "id": "schoolmore-de-minimalpaar-phonem",
+    "basis": "school",
+    "category": "Deutsch",
+    "difficulty": 3,
+    "prompt": "„Bein“ und „Pein“ unterscheiden sich nur in /b/ und /p/. Was zeigt dieses Minimalpaar?",
+    "answers": [
+      "Ein Lautunterschied kann die Bedeutung ändern",
+      "Die Wörter müssen dieselbe Bedeutung haben",
+      "Die Buchstaben b und p sind immer austauschbar",
+      "Wörter mit einem Lautunterschied sind keine Wörter"
+    ],
+    "explanation": "Bei einem Minimalpaar führt der Austausch genau eines Lautes zu einem anderen Wort. Solche bedeutungsunterscheidenden Lautklassen nennt man Phoneme.",
+    "source": {
+      "title": "Wikipedia · Minimalpaar",
+      "url": "https://de.wikipedia.org/wiki/Minimalpaar"
+    }
+  },
+  {
+    "id": "schoolmore-de-arbitraritaet",
+    "basis": "school",
+    "category": "Deutsch",
+    "difficulty": 3,
+    "prompt": "Dasselbe Tier heißt deutsch „Hund“, englisch „dog“. Was veranschaulicht das am sprachlichen Zeichen?",
+    "answers": [
+      "Die Lautform ist durch Sprachkonvention zugeordnet.",
+      "Die Lautform bildet das Tier naturgetreu ab.",
+      "Die Bedeutung ergibt sich aus der Wortlänge.",
+      "Die Bedeutung hängt allein von der Lautstärke ab."
+    ],
+    "explanation": "Zwischen der Lautform eines Wortes und seiner Bedeutung besteht gewöhnlich keine natürliche Ähnlichkeitsbeziehung. Die Zuordnung beruht auf einer Sprachkonvention; dieses Prinzip nennt man Arbitrarität.",
+    "source": {
+      "title": "Wikipedia · Arbitrarität",
+      "url": "https://de.wikipedia.org/wiki/Arbitrarit%C3%A4t"
+    }
+  },
+  {
+    "id": "schoolmore-de-metakommunikation",
+    "basis": "school",
+    "category": "Deutsch",
+    "difficulty": 3,
+    "prompt": "Im Streit sagt jemand: „Wir unterbrechen uns ständig. Lassen wir einander ausreden.“ Was geschieht hier?",
+    "answers": [
+      "Das Gesprächsverhalten wird selbst zum Thema.",
+      "Die ursprüngliche Sachfrage wird endgültig gelöst.",
+      "Die Gegenposition wird wörtlich zitiert.",
+      "Die Gesprächsteilnehmenden wechseln ins Erzählen."
+    ],
+    "explanation": "Die Person spricht über den Ablauf der Kommunikation, insbesondere über das Unterbrechen. Solche Verständigung über das eigene Gespräch heißt Metakommunikation und kann helfen, Gesprächsregeln zu klären.",
+    "source": {
+      "title": "Wikipedia · Metakommunikation",
+      "url": "https://de.wikipedia.org/wiki/Metakommunikation"
+    }
+  },
+  {
+    "id": "schoolmore-de-kohaesion-kohaerenz",
+    "basis": "school",
+    "category": "Deutsch",
+    "difficulty": 3,
+    "prompt": "„Die Lampe ist rot. Deshalb ist Mittwoch ein Tier.“ Warum ergibt „deshalb“ allein noch keinen sinnvollen Text?",
+    "answers": [
+      "Eine Verknüpfung ersetzt keine sinnvolle Beziehung.",
+      "Eine Konjunktion verhindert stets jedes Verstehen.",
+      "Ein Absatz benötigt immer genau drei Sätze.",
+      "Ein Pronomen wäre zwingend statt „deshalb“ nötig."
+    ],
+    "explanation": "Sprachliche Verknüpfungsmittel können Kohäsion herstellen. Für Kohärenz müssen die Aussagen aber auch inhaltlich nachvollziehbar zusammenhängen; „deshalb“ schafft hier keine plausible Begründungsbeziehung.",
+    "source": {
+      "title": "Wikipedia · Kohärenz (Linguistik)",
+      "url": "https://de.wikipedia.org/wiki/Koh%C3%A4renz_(Linguistik)"
+    }
+  },
+  {
+    "id": "schoolmore-de-enjambement-aufloesung",
+    "basis": "school",
+    "category": "Deutsch",
+    "difficulty": 3,
+    "prompt": "Eine Gedichtzeile lautet „Wir kamen an“, die nächste „den Fluss“. Welche Wirkung ermöglicht dieser Zeilenbruch?",
+    "answers": [
+      "Er verzögert kurz die syntaktische Auflösung.",
+      "Er beendet zwingend den vollständigen Satz.",
+      "Er legt eine Rückblende in der Handlung fest.",
+      "Er erzeugt zwingend einen Reim der beiden Zeilen."
+    ],
+    "explanation": "Am Zeilenende kann „kamen an“ zunächst wie das vollständige Verb „ankommen“ wirken. „Den Fluss“ führt „an“ als Präposition weiter; der Zeilensprung lässt die endgültige Satzstruktur erst beim Weiterlesen erkennen.",
+    "source": {
+      "title": "Wikipedia · Enjambement",
+      "url": "https://de.wikipedia.org/wiki/Enjambement"
+    }
+  },
+  {
+    "id": "schoolmore-de-historisches-praesens",
+    "basis": "school",
+    "category": "Deutsch",
+    "difficulty": 3,
+    "prompt": "Eine Erzählung wechselt von „Wir warteten“ zu „Plötzlich öffnet sich die Tür“. Welche Wirkung kann das haben?",
+    "answers": [
+      "Das vergangene Ereignis erscheint unmittelbarer.",
+      "Das Ereignis wird zwingend in die Zukunft verlegt.",
+      "Der Erzähler gibt damit seine Unzuverlässigkeit zu.",
+      "Der Text wechselt dadurch zwingend in indirekte Rede."
+    ],
+    "explanation": "Das historische beziehungsweise szenische Präsens kann vergangene Vorgänge so darstellen, als ereigneten sie sich gerade. Der Tempuswechsel kann dadurch Nähe und Anschaulichkeit erzeugen, ohne die Handlungszeit zu ändern.",
+    "source": {
+      "title": "IDS grammis · Systematische Grammatik",
+      "url": "https://grammis.ids-mannheim.de/systematische-grammatik"
+    }
+  },
+  {
+    "id": "schoolmore-de-modalverb-bericht",
+    "basis": "school",
+    "category": "Deutsch",
+    "difficulty": 3,
+    "prompt": "„Laut Zeugenaussagen soll der Fahrer gebremst haben.“ Was leistet „soll“ hier?",
+    "answers": [
+      "Es kennzeichnet eine Aussage aus fremder Quelle.",
+      "Es verpflichtet den Fahrer zu einer künftigen Tat.",
+      "Es beweist die Darstellung der Zeugen endgültig.",
+      "Es kennzeichnet einen unerfüllten Wunsch des Fahrers."
+    ],
+    "explanation": "„Sollen“ kann neben einer Verpflichtung auch eine von anderen übernommene Behauptung kennzeichnen. Mit „laut Zeugenaussagen“ ist hier der berichtende Gebrauch gemeint; die Aussage wird damit noch nicht als bewiesen dargestellt.",
+    "source": {
+      "title": "IDS grammis · Systematische Grammatik",
+      "url": "https://grammis.ids-mannheim.de/systematische-grammatik"
+    }
+  },
+  {
+    "id": "schoolmore-de-rhetorische-frage-funktion",
+    "basis": "school",
+    "category": "Deutsch",
+    "difficulty": 3,
+    "prompt": "Eine Rede wirbt für einen Park: „Wer möchte nicht saubere Luft?“ Welche Strategie liegt besonders nahe?",
+    "answers": [
+      "Sie legt Zustimmung nahe, ohne sie erst zu erfragen.",
+      "Sie erhebt eine offene Umfrage mit gezählten Antworten.",
+      "Sie nennt einen messbaren Beleg für die Luftqualität.",
+      "Sie definiert fachlich den chemischen Aufbau der Luft."
+    ],
+    "explanation": "Die rhetorische Frage erwartet hier keine ergebnisoffene Antwort. Die naheliegende Zustimmung zur sauberen Luft wird genutzt, um auch den Vorschlag überzeugend erscheinen zu lassen; einen Messbeleg ersetzt sie nicht.",
+    "source": {
+      "title": "Wikipedia · Rhetorische Frage",
+      "url": "https://de.wikipedia.org/wiki/Rhetorische_Frage"
+    }
+  },
+  {
+    "id": "schoolmore-en-present-continuous-now",
+    "basis": "school",
+    "category": "Englisch",
+    "difficulty": 1,
+    "prompt": "Welche Form passt zur gerade laufenden Handlung: „Look! The dog ___ in the garden“?",
+    "answers": [
+      "is running",
+      "run",
+      "has run",
+      "was run"
+    ],
+    "explanation": "Das Present Continuous wird mit einer Form von „be“ und der ing-Form gebildet. „Look!“ lenkt hier auf eine Handlung, die gerade stattfindet: „The dog is running“.",
+    "source": {
+      "title": "British Council · English grammar reference",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference"
+    }
+  },
+  {
+    "id": "schoolmore-en-demonstrative-those",
+    "basis": "school",
+    "category": "Englisch",
+    "difficulty": 1,
+    "prompt": "Welches englische Demonstrativpronomen bezeichnet mehrere räumlich entfernte Dinge?",
+    "answers": [
+      "those",
+      "these",
+      "that",
+      "this"
+    ],
+    "explanation": "„Those“ bezeichnet mehrere weiter entfernte Dinge; „these“ mehrere nähere Dinge. Bei einzelnen Dingen verwendet man entsprechend „that“ für etwas Entfernteres und „this“ für etwas Näheres.",
+    "source": {
+      "title": "British Council · Demonstratives",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/demonstratives"
+    }
+  },
+  {
+    "id": "schoolmore-en-possessive-apostrophe",
+    "basis": "school",
+    "category": "Englisch",
+    "difficulty": 1,
+    "prompt": "Welche Formulierung bedeutet „das Fahrrad einer bestimmten Schülerin namens Emma“?",
+    "answers": [
+      "Emma's bike",
+      "Emma bike",
+      "Emmas' bike",
+      "Emma is bike"
+    ],
+    "explanation": "Bei einem einzelnen Namen wie Emma bildet Apostroph plus s den Besitzfall: „Emma’s bike“. Die Form „Emmas’“ würde sich auf mehrere Personen beziehen, die alle Emma heißen.",
+    "source": {
+      "title": "British Council · Possessives: nouns",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/possessives-nouns"
+    }
+  },
+  {
+    "id": "schoolmore-en-question-word-why",
+    "basis": "school",
+    "category": "Englisch",
+    "difficulty": 1,
+    "prompt": "Welches Fragewort fragt nach dem Grund: „___ are you late?“ – „Because I missed the bus“?",
+    "answers": [
+      "Why",
+      "Where",
+      "When",
+      "Who"
+    ],
+    "explanation": "„Why“ fragt nach einem Grund oder einer Ursache. Deshalb passt eine Antwort mit „because“; „where“ fragt nach einem Ort, „when“ nach einem Zeitpunkt und „who“ nach einer Person.",
+    "source": {
+      "title": "Cambridge Dictionary · Questions: wh-questions",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/questions-wh-questions"
+    }
+  },
+  {
+    "id": "schoolmore-en-time-on-monday",
+    "basis": "school",
+    "category": "Englisch",
+    "difficulty": 1,
+    "prompt": "Welche Präposition bedeutet hier „am Montag“: „The club meets ___ Monday“?",
+    "answers": [
+      "on",
+      "at",
+      "in",
+      "of"
+    ],
+    "explanation": "Für einen bestimmten Wochentag verwendet man im Englischen normalerweise „on“: „on Monday“. „At“ steht etwa bei Uhrzeiten und „in“ etwa bei Monaten; „of“ nennt hier keinen passenden Zeitpunkt.",
+    "source": {
+      "title": "Cambridge Dictionary · At, on and in (time)",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/at-on-and-in-time"
+    }
+  },
+  {
+    "id": "schoolmore-en-there-is-singular",
+    "basis": "school",
+    "category": "Englisch",
+    "difficulty": 1,
+    "prompt": "Welche Ergänzung ist richtig: „There ___ a new student in our class“?",
+    "answers": [
+      "is",
+      "are",
+      "be",
+      "were"
+    ],
+    "explanation": "Die Konstruktion „there is“ führt hier eine einzelne Person ein. „A new student“ ist Singular; „there are“ würde normalerweise mit einer Mehrzahl wie „two new students“ stehen.",
+    "source": {
+      "title": "British Council · Using 'there is' and 'there are'",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/using-there-there-are"
+    }
+  },
+  {
+    "id": "schoolmore-en-negative-imperative",
+    "basis": "school",
+    "category": "Englisch",
+    "difficulty": 1,
+    "prompt": "Welche Aufforderung bedeutet „Lauf nicht auf die Straße!“?",
+    "answers": [
+      "Don't run into the road!",
+      "Doesn't run into the road!",
+      "Not running into the road!",
+      "No to run into the road!"
+    ],
+    "explanation": "Eine verneinte Aufforderung bildet man mit „do not“ beziehungsweise „don’t“ und der Grundform des Verbs. Ein ausgesprochenes Subjekt ist beim gewöhnlichen englischen Imperativ nicht nötig.",
+    "source": {
+      "title": "Cambridge Dictionary · Imperative clauses",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/imperative-clauses-be-quiet"
+    }
+  },
+  {
+    "id": "schoolmore-en-antonym-expensive",
+    "basis": "school",
+    "category": "Englisch",
+    "difficulty": 1,
+    "prompt": "Welches englische Wort bedeutet das Gegenteil von „expensive“?",
+    "answers": [
+      "cheap",
+      "costly",
+      "valuable",
+      "priceless"
+    ],
+    "explanation": "„Expensive“ bedeutet teuer, das Gegenteil „cheap“ bedeutet billig oder preiswert. „Costly“ bedeutet ebenfalls teuer; „valuable“ und „priceless“ beschreiben einen hohen Wert.",
+    "source": {
+      "title": "Cambridge Dictionary · expensive",
+      "url": "https://dictionary.cambridge.org/dictionary/english/expensive"
+    }
+  },
+  {
+    "id": "schoolmore-en-present-perfect-result",
+    "basis": "school",
+    "category": "Englisch",
+    "difficulty": 2,
+    "prompt": "„I have lost my key, so I cannot open the door.“ Was hebt das Present Perfect hier hervor?",
+    "answers": [
+      "Ein vergangenes Ereignis mit Folgen für jetzt",
+      "Eine Handlung, die erst morgen beginnen soll",
+      "Eine regelmäßig wiederholte Gewohnheit",
+      "Ein Ereignis vor einem anderen vergangenen Ereignis"
+    ],
+    "explanation": "Der Schlüssel ging zuvor verloren, und das Ergebnis ist jetzt relevant: Die Tür lässt sich nicht öffnen. Das Present Perfect verbindet ein vergangenes Ereignis mit der Gegenwart.",
+    "source": {
+      "title": "British Council · Present perfect",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/present-perfect"
+    }
+  },
+  {
+    "id": "schoolmore-en-past-perfect-before",
+    "basis": "school",
+    "category": "Englisch",
+    "difficulty": 2,
+    "prompt": "Der Film begann vor unserer Ankunft. Was passt: „When we arrived, the film ___ already ___“?",
+    "answers": [
+      "had – started",
+      "will – start",
+      "is – starting",
+      "has – start"
+    ],
+    "explanation": "Das Past Perfect besteht aus „had“ und dem Past Participle. Es kennzeichnet hier den Filmbeginn als das frühere von zwei vergangenen Ereignissen: Erst begann der Film, dann kamen wir an.",
+    "source": {
+      "title": "British Council · Past perfect",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/past-perfect"
+    }
+  },
+  {
+    "id": "schoolmore-en-going-to-intention",
+    "basis": "school",
+    "category": "Englisch",
+    "difficulty": 2,
+    "prompt": "„We are going to paint the room next week.“ Welche Bedeutung von „going to“ liegt hier nahe?",
+    "answers": [
+      "Eine bereits bestehende Absicht für die Zukunft",
+      "Eine abgeschlossene Handlung in der Vergangenheit",
+      "Eine gerade laufende Bewegung zu einem Ort",
+      "Eine regelmäßig wiederkehrende Gewohnheit"
+    ],
+    "explanation": "„Be going to“ vor einem Verb kann eine schon bestehende Absicht oder einen Plan ausdrücken. Hier geht es um das geplante Streichen; „going“ beschreibt keine räumliche Bewegung.",
+    "source": {
+      "title": "British Council · Future forms: 'will', 'be going to' and present continuous",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/future-forms-will-be-going-present-continuous"
+    }
+  },
+  {
+    "id": "schoolmore-en-question-tag",
+    "basis": "school",
+    "category": "Englisch",
+    "difficulty": 2,
+    "prompt": "Welche Rückfrage passt: „You are coming with us, ___?“",
+    "answers": [
+      "aren't you",
+      "don't you",
+      "isn't it",
+      "are they"
+    ],
+    "explanation": "Ein gewöhnliches Question Tag übernimmt Hilfsverb und Subjekt des Hauptsatzes. Auf das bejahte „you are“ folgt daher das verneinte „aren’t you?“.",
+    "source": {
+      "title": "British Council · Question tags",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/question-tags"
+    }
+  },
+  {
+    "id": "schoolmore-en-bored-boring",
+    "basis": "school",
+    "category": "Englisch",
+    "difficulty": 2,
+    "prompt": "Welche Ergänzung unterscheidet Gefühl und Auslöser richtig: „I felt ___ because the film was ___“?",
+    "answers": [
+      "bored – boring",
+      "boring – bored",
+      "bored – bored",
+      "boring – boring"
+    ],
+    "explanation": "„Bored“ beschreibt, wie die Person sich fühlt; „boring“ beschreibt, dass der Film Langeweile hervorruft. Bei vielen solchen Adjektivpaaren bezeichnet die ed-Form den Zustand und die ing-Form dessen Auslöser.",
+    "source": {
+      "title": "British Council · Adjectives ending in -ed and -ing",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/adjectives-ending-ed-ing"
+    }
+  },
+  {
+    "id": "schoolmore-en-reflexive-himself",
+    "basis": "school",
+    "category": "Englisch",
+    "difficulty": 2,
+    "prompt": "Ben verletzte versehentlich seine eigene Hand. Was passt: „Ben hurt ___ while cooking“?",
+    "answers": [
+      "himself",
+      "herself",
+      "yourself",
+      "ourselves"
+    ],
+    "explanation": "„Himself“ ist das Reflexivpronomen für die dritte Person Singular männlich. Es zeigt hier, dass die handelnde und die verletzte Person dieselbe ist: Ben verletzte sich selbst.",
+    "source": {
+      "title": "British Council · Reflexive pronouns",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/reflexive-pronouns"
+    }
+  },
+  {
+    "id": "schoolmore-en-too-to-result",
+    "basis": "school",
+    "category": "Englisch",
+    "difficulty": 2,
+    "prompt": "Was bedeutet „The box is too heavy for me to lift“?",
+    "answers": [
+      "Die Kiste ist so schwer, dass ich sie nicht heben kann.",
+      "Die Kiste ist schwer, aber ich hebe sie mühelos.",
+      "Ich muss die Kiste erst noch schwerer machen.",
+      "Ich habe die Kiste bereits mehrmals gehoben."
+    ],
+    "explanation": "„Too ... to“ kennzeichnet hier eine überschrittene Grenze: Das Gewicht verhindert, dass die Person die Kiste heben kann. „Too heavy“ bedeutet in diesem Zusammenhang „zu schwer“, nicht bloß „sehr schwer“.",
+    "source": {
+      "title": "Cambridge Dictionary · Too",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/too"
+    }
+  },
+  {
+    "id": "schoolmore-en-phrasal-verb-pronoun",
+    "basis": "school",
+    "category": "Englisch",
+    "difficulty": 2,
+    "prompt": "Welcher Satz stellt „it“ beim trennbaren Phrasal Verb „turn off“ richtig?",
+    "answers": [
+      "Please turn it off.",
+      "Please turn off it.",
+      "Please it turn off.",
+      "Please off turn it."
+    ],
+    "explanation": "Bei einem trennbaren Phrasal Verb muss ein Personalpronomen als Objekt zwischen Verb und Partikel stehen: „turn it off“. Bei einem Nomen sind dagegen „turn the light off“ und „turn off the light“ möglich.",
+    "source": {
+      "title": "British Council · Phrasal verbs",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/phrasal-verbs"
+    }
+  },
+  {
+    "id": "schoolmore-en-third-conditional",
+    "basis": "school",
+    "category": "Englisch",
+    "difficulty": 3,
+    "prompt": "Was passt zur irrealen Vergangenheit: „If she had set an alarm, she ___ the train“?",
+    "answers": [
+      "would have caught",
+      "will catch",
+      "would catch",
+      "has caught"
+    ],
+    "explanation": "Das Third Conditional verbindet „if“ plus Past Perfect mit „would have“ plus Past Participle. Es stellt hier eine nicht eingetretene frühere Bedingung und deren ebenfalls vergangene mögliche Folge dar.",
+    "source": {
+      "title": "British Council · Conditionals: third and mixed",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/conditionals-third-mixed"
+    }
+  },
+  {
+    "id": "schoolmore-en-mixed-conditional",
+    "basis": "school",
+    "category": "Englisch",
+    "difficulty": 3,
+    "prompt": "Welche Form verbindet die vergangene Ursache mit der Gegenwart: „If I had slept enough, I ___ tired now“?",
+    "answers": [
+      "would not be",
+      "will not be",
+      "had not been",
+      "would not have been"
+    ],
+    "explanation": "Dieses Mixed Conditional kombiniert eine irreale Bedingung in der Vergangenheit mit einer Folge in der Gegenwart. „Now“ verlangt hier „would not be“; „would not have been“ würde eine vergangene Folge ausdrücken.",
+    "source": {
+      "title": "British Council · Conditionals: third and mixed",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/conditionals-third-mixed"
+    }
+  },
+  {
+    "id": "schoolmore-en-future-perfect",
+    "basis": "school",
+    "category": "Englisch",
+    "difficulty": 3,
+    "prompt": "Welche Form betont den Abschluss bis zu einem künftigen Zeitpunkt: „By Friday, we ___ the project“?",
+    "answers": [
+      "will have finished",
+      "have been finishing",
+      "had finished",
+      "were finishing"
+    ],
+    "explanation": "Das Future Perfect besteht aus „will have“ und dem Past Participle. Es blickt von einem künftigen Zeitpunkt zurück auf etwas, das bis dahin abgeschlossen sein wird.",
+    "source": {
+      "title": "British Council · Future continuous and future perfect",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/future-continuous-future-perfect"
+    }
+  },
+  {
+    "id": "schoolmore-en-wish-present",
+    "basis": "school",
+    "category": "Englisch",
+    "difficulty": 3,
+    "prompt": "Welche Form drückt einen unerfüllten Wunsch zur Gegenwart aus: „I wish I ___ the answer, but I do not“?",
+    "answers": [
+      "knew",
+      "know",
+      "will know",
+      "have known"
+    ],
+    "explanation": "Nach „wish“ kann eine Vergangenheitsform eine der gegenwärtigen Wirklichkeit widersprechende Situation ausdrücken. „Knew“ meint hier keinen früheren Zeitpunkt, sondern den aktuellen unerfüllten Wunsch, die Antwort zu kennen.",
+    "source": {
+      "title": "British Council · Wishes and hypotheses",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/wishes-hypotheses"
+    }
+  },
+  {
+    "id": "schoolmore-en-causative-have-done",
+    "basis": "school",
+    "category": "Englisch",
+    "difficulty": 3,
+    "prompt": "Was bedeutet „I had my phone repaired“ in der üblichen kausativen Lesart?",
+    "answers": [
+      "Ich ließ mein Handy von jemandem reparieren.",
+      "Ich reparierte mein Handy zwingend selbst.",
+      "Ich hatte mein Handy vor dem Defekt verkauft.",
+      "Ich werde erst noch ein neues Handy kaufen."
+    ],
+    "explanation": "Die Konstruktion „have“ plus Objekt plus Past Participle beschreibt häufig, dass man eine Tätigkeit veranlasst. „Had my phone repaired“ bezeichnet also das Reparierenlassen und legt nicht nahe, dass man selbst repariert hat.",
+    "source": {
+      "title": "Cambridge Dictionary · Have something done",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/have-something-done"
+    }
+  },
+  {
+    "id": "schoolmore-en-reduced-relative-clause",
+    "basis": "school",
+    "category": "Englisch",
+    "difficulty": 3,
+    "prompt": "Welche Ergänzung entspricht „The report that was published yesterday is online“?",
+    "answers": [
+      "The report published yesterday is online.",
+      "The report publishing yesterday is online.",
+      "The report publishes yesterday is online.",
+      "The report publish yesterday is online."
+    ],
+    "explanation": "Die passive Relativkonstruktion „that was published“ lässt sich hier zu „published“ verkürzen. Das Past Participle beschreibt weiterhin den Bericht als das Veröffentlichte; der Bericht veröffentlicht nicht selbst etwas.",
+    "source": {
+      "title": "Cambridge Dictionary · Clauses: finite and non-finite",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/clauses-finite-and-non-finite"
+    }
+  },
+  {
+    "id": "schoolmore-en-reporting-passive",
+    "basis": "school",
+    "category": "Englisch",
+    "difficulty": 3,
+    "prompt": "Welche Aussage gibt „The artist is said to live in Rome“ am genauesten wieder?",
+    "answers": [
+      "Es wird berichtet, dass die Person in Rom lebt.",
+      "Die Person sagt selbst, dass sie nach Rom zieht.",
+      "Es ist bewiesen, dass die Person Rom verlassen hat.",
+      "Die Person wird aufgefordert, in Rom zu wohnen."
+    ],
+    "explanation": "„Is said to“ ist ein berichtendes Passiv: Andere sagen oder berichten dies über die Person. Die Formulierung nennt die Quelle nicht und bestätigt die berichtete Information nicht automatisch als bewiesen.",
+    "source": {
+      "title": "British Council · Advanced passives review",
+      "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/c1/advanced-passives-review"
+    }
+  },
+  {
+    "id": "schoolmore-en-only-if-necessary-condition",
+    "basis": "school",
+    "category": "Englisch",
+    "difficulty": 3,
+    "prompt": "„You may enter only if you have a ticket.“ Welche Folgerung ist sicher?",
+    "answers": [
+      "Ohne Ticket ist der Eintritt nicht erlaubt.",
+      "Mit Ticket ist der Eintritt stets garantiert.",
+      "Ein Ticket ist für den Eintritt unerheblich.",
+      "Ein Eintritt ohne Ticket wird ausdrücklich erlaubt."
+    ],
+    "explanation": "„Only if“ nennt eine notwendige Bedingung: Wer eintreten darf, muss ein Ticket haben. Der Satz allein sagt nicht, dass ein Ticket schon ausreicht; weitere Bedingungen können hinzukommen.",
+    "source": {
+      "title": "Cambridge Dictionary · If",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/conditions"
+    }
+  },
+  {
+    "id": "schoolmore-history-polis",
+    "basis": "school",
+    "category": "Geschichte",
+    "difficulty": 1,
+    "prompt": "Was bezeichnete eine Polis im antiken Griechenland?",
+    "answers": [
+      "Eine Stadt mit ihrem politisch organisierten Umland",
+      "Einen einzigen Tempel ohne Bewohner",
+      "Eine gemeinsame Währung aller Griechen",
+      "Ein Schiff für den Fernhandel"
+    ],
+    "explanation": "Eine Polis war eine eigenständige politische Gemeinschaft. Zu ihr gehörten in der Regel ein städtisches Zentrum und ein landwirtschaftlich genutztes Umland.",
+    "source": {
+      "title": "Wikipedia · Polis",
+      "url": "https://de.wikipedia.org/wiki/Polis"
+    }
+  },
+  {
+    "id": "schoolmore-history-zunft",
+    "basis": "school",
+    "category": "Geschichte",
+    "difficulty": 1,
+    "prompt": "Was war eine Zunft in vielen mittelalterlichen Städten?",
+    "answers": [
+      "Ein Zusammenschluss von Handwerkern eines Gewerbes",
+      "Eine gewählte Vertretung aller europäischen Könige",
+      "Eine Vereinigung ausschließlich von Fernkaufleuten",
+      "Ein Heer ohne Bindung an eine Stadt"
+    ],
+    "explanation": "Zünfte organisierten einzelne Handwerke. Sie regelten unter anderem Ausbildung, Arbeitsbedingungen und den Zugang zu einem Gewerbe.",
+    "source": {
+      "title": "Wikipedia · Zunft",
+      "url": "https://de.wikipedia.org/wiki/Zunft"
+    }
+  },
+  {
+    "id": "schoolmore-history-lehen",
+    "basis": "school",
+    "category": "Geschichte",
+    "difficulty": 1,
+    "prompt": "Ein Herr überlässt einem Vasallen Land oder Rechte gegen Dienste. Welches Verhältnis ist gemeint?",
+    "answers": [
+      "Ein Lehnsverhältnis",
+      "Ein moderner Arbeitsvertrag mit Stundenlohn",
+      "Eine Aktiengesellschaft",
+      "Eine Mitgliedschaft im Stadtrat"
+    ],
+    "explanation": "Im Lehnswesen wurden Nutzungsrechte mit gegenseitigen Pflichten verbunden. Das ist von der Grundherrschaft über abhängige Bauern zu unterscheiden.",
+    "source": {
+      "title": "Wikipedia · Lehnswesen",
+      "url": "https://de.wikipedia.org/wiki/Lehnswesen"
+    }
+  },
+  {
+    "id": "schoolmore-history-kloster-skriptorium",
+    "basis": "school",
+    "category": "Geschichte",
+    "difficulty": 1,
+    "prompt": "Wie halfen mittelalterliche Klöster vor dem Buchdruck, Texte zu erhalten?",
+    "answers": [
+      "Sie ließen Handschriften abschreiben",
+      "Sie versandten digitale Sicherungskopien",
+      "Sie druckten alle Bücher mit Laserdruckern",
+      "Sie ersetzten sämtliche Texte durch Münzen"
+    ],
+    "explanation": "In klösterlichen Schreibstätten wurden Texte von Hand kopiert. Abschreiben trug dazu bei, religiöse und auch andere überlieferte Werke zu bewahren.",
+    "source": {
+      "title": "Wikipedia · Skriptorium",
+      "url": "https://de.wikipedia.org/wiki/Skriptorium"
+    }
+  },
+  {
+    "id": "schoolmore-history-hieroglyphen",
+    "basis": "school",
+    "category": "Geschichte",
+    "difficulty": 1,
+    "prompt": "Was sind die Hieroglyphen des alten Ägypten?",
+    "answers": [
+      "Zeichen eines Schriftsystems",
+      "Bezeichnungen für bestimmte Pyramidenformen",
+      "Werkzeuge zum Bewässern von Feldern",
+      "Namen verschiedener Pharaonendynastien"
+    ],
+    "explanation": "Ägyptische Hieroglyphen waren Schriftzeichen. Sie konnten unter anderem Laute, Wörter und Bedeutungsmerkmale darstellen.",
+    "source": {
+      "title": "Wikipedia · Ägyptische Hieroglyphen",
+      "url": "https://de.wikipedia.org/wiki/Ägyptische_Hieroglyphen"
+    }
+  },
+  {
+    "id": "schoolmore-history-stadtmauer",
+    "basis": "school",
+    "category": "Geschichte",
+    "difficulty": 1,
+    "prompt": "Welchem Zweck diente eine mittelalterliche Stadtmauer besonders?",
+    "answers": [
+      "Der Befestigung und Kontrolle von Zugängen",
+      "Der Versorgung aller Häuser mit Elektrizität",
+      "Der Messung der täglichen Sonnenscheindauer",
+      "Dem Transport von Gütern auf Schienen"
+    ],
+    "explanation": "Stadtmauern sollten Angriffe erschweren. Tore ermöglichten zugleich, den Zugang zur Stadt und teils den Warenverkehr zu kontrollieren.",
+    "source": {
+      "title": "Wikipedia · Stadtmauer",
+      "url": "https://de.wikipedia.org/wiki/Stadtmauer"
+    }
+  },
+  {
+    "id": "schoolmore-history-replik",
+    "basis": "school",
+    "category": "Geschichte",
+    "difficulty": 1,
+    "prompt": "Ein Museum zeigt die Replik eines antiken Helms. Was bedeutet „Replik“ hier?",
+    "answers": [
+      "Eine nachgebildete Kopie des Helms",
+      "Den unverändert erhaltenen Originalhelm",
+      "Den Fundbericht ohne einen Gegenstand",
+      "Ein sicher gefälschtes Datum des Fundes"
+    ],
+    "explanation": "Eine Replik ist eine Nachbildung. Sie kann ein historisches Objekt anschaulich machen, muss aber vom Original unterschieden werden.",
+    "source": {
+      "title": "Wikipedia · Replik",
+      "url": "https://de.wikipedia.org/wiki/Replik"
+    }
+  },
+  {
+    "id": "schoolmore-history-denkmalschutz",
+    "basis": "school",
+    "category": "Geschichte",
+    "difficulty": 1,
+    "prompt": "Welches Ziel verfolgt Denkmalschutz bei einem historischen Gebäude?",
+    "answers": [
+      "Seinen bedeutenden historischen Bestand bewahren",
+      "Es grundsätzlich in ein neues Hochhaus verwandeln",
+      "Alle Spuren früherer Nutzung absichtlich entfernen",
+      "Seine Geschichte durch eine frei erfundene ersetzen"
+    ],
+    "explanation": "Denkmalschutz bewahrt kulturell oder historisch wichtige Zeugnisse. Er bedeutet nicht, dass ein Gebäude nie genutzt oder fachgerecht instand gesetzt werden darf.",
+    "source": {
+      "title": "Wikipedia · Denkmalschutz",
+      "url": "https://de.wikipedia.org/wiki/Denkmalschutz"
+    }
+  },
+  {
+    "id": "schoolmore-history-merkantilismus",
+    "basis": "school",
+    "category": "Geschichte",
+    "difficulty": 2,
+    "prompt": "Was wollten viele merkantilistische Staaten durch Förderung von Ausfuhren erreichen?",
+    "answers": [
+      "Mehr Einnahmen und wirtschaftliche Stärke des Staates",
+      "Den völligen Verzicht auf jeden Außenhandel",
+      "Die Abschaffung aller staatlichen Wirtschaftspolitik",
+      "Die kostenlose Abgabe sämtlicher Exportwaren"
+    ],
+    "explanation": "Merkantilistische Politik versuchte, Handel und Produktion zugunsten staatlicher Macht und Einnahmen zu lenken. Ausfuhren wurden häufig gefördert.",
+    "source": {
+      "title": "Wikipedia · Merkantilismus",
+      "url": "https://de.wikipedia.org/wiki/Merkantilismus"
+    }
+  },
+  {
+    "id": "schoolmore-history-zollverein",
+    "basis": "school",
+    "category": "Geschichte",
+    "difficulty": 2,
+    "prompt": "Was erleichterte der Deutsche Zollverein zwischen seinen Mitgliedern besonders?",
+    "answers": [
+      "Den Warenverkehr durch den Abbau innerer Zollgrenzen",
+      "Die sofortige Einführung eines gemeinsamen Wahlrechts",
+      "Die Auflösung aller Mitgliedstaaten in eine Republik",
+      "Den Ersatz sämtlicher Eisenbahnen durch Schiffe"
+    ],
+    "explanation": "Der Zollverein verband Wirtschaftsräume durch gemeinsame Zollregelungen. Wirtschaftliche Zusammenarbeit war dabei nicht dasselbe wie eine sofortige politische Staatsgründung.",
+    "source": {
+      "title": "Wikipedia · Deutscher Zollverein",
+      "url": "https://de.wikipedia.org/wiki/Deutscher_Zollverein"
+    }
+  },
+  {
+    "id": "schoolmore-history-transatlantische-versklavung",
+    "basis": "school",
+    "category": "Geschichte",
+    "difficulty": 2,
+    "prompt": "Was war ein Kern des transatlantischen Sklavenhandels?",
+    "answers": [
+      "Die gewaltsame Verschleppung versklavter Menschen",
+      "Ein freiwilliger Austausch gleichberechtigter Reisender",
+      "Eine ausschließlich europäische Postverbindung",
+      "Eine staatlich finanzierte Urlaubsreise nach Amerika"
+    ],
+    "explanation": "Menschen wurden vor allem aus Afrika verschleppt, verkauft und zur Arbeit gezwungen. Der Begriff Handel darf die Gewalt und Entrechtung nicht verdecken.",
+    "source": {
+      "title": "Wikipedia · Atlantischer Sklavenhandel",
+      "url": "https://de.wikipedia.org/wiki/Atlantischer_Sklavenhandel"
+    }
+  },
+  {
+    "id": "schoolmore-history-voelkerbund",
+    "basis": "school",
+    "category": "Geschichte",
+    "difficulty": 2,
+    "prompt": "Welchem Ziel sollte der Völkerbund nach dem Ersten Weltkrieg besonders dienen?",
+    "answers": [
+      "Der Sicherung des Friedens durch Zusammenarbeit",
+      "Der Organisation eines weltweiten Einheitslehrplans",
+      "Der Abschaffung aller nationalen Regierungen",
+      "Dem gemeinsamen Bau eines einzigen Königspalasts"
+    ],
+    "explanation": "Der Völkerbund sollte internationale Konflikte durch Zusammenarbeit und kollektive Sicherheit eindämmen. Seine tatsächlichen Möglichkeiten waren begrenzt.",
+    "source": {
+      "title": "Wikipedia · Völkerbund",
+      "url": "https://de.wikipedia.org/wiki/Völkerbund"
+    }
+  },
+  {
+    "id": "schoolmore-history-montanunion",
+    "basis": "school",
+    "category": "Geschichte",
+    "difficulty": 2,
+    "prompt": "Warum wurden Kohle und Stahl in der Montanunion gemeinsam organisiert?",
+    "answers": [
+      "Zusammenarbeit bei wichtigen Rohstoffen fördern",
+      "Die Erzeugung beider Rohstoffe europaweit verbieten",
+      "Um den Handel zwischen den Mitgliedern zu beenden",
+      "Um alle Grenzen zwischen Staaten sofort abzuschaffen"
+    ],
+    "explanation": "Kohle und Stahl waren für Industrie und Rüstung wichtig. Gemeinsame Institutionen sollten wirtschaftliche Verflechtung und friedliche Zusammenarbeit stärken.",
+    "source": {
+      "title": "Wikipedia · Europäische Gemeinschaft für Kohle und Stahl",
+      "url": "https://de.wikipedia.org/wiki/Europäische_Gemeinschaft_für_Kohle_und_Stahl"
+    }
+  },
+  {
+    "id": "schoolmore-history-luftbruecke",
+    "basis": "school",
+    "category": "Geschichte",
+    "difficulty": 2,
+    "prompt": "Wie wurde West-Berlin während der Blockade 1948/49 in großem Umfang versorgt?",
+    "answers": [
+      "Mit einer Luftbrücke aus Versorgungsflügen",
+      "Mit einer direkten Pipeline aus Nordamerika",
+      "Durch einen neu gebauten Tunnel unter dem Atlantik",
+      "Durch die vollständige Räumung aller Wohngebiete"
+    ],
+    "explanation": "Versorgungsflugzeuge brachten unter anderem Lebensmittel und Brennstoffe nach West-Berlin. Die Luftbrücke reagierte auf die blockierten Land- und Wasserwege.",
+    "source": {
+      "title": "Wikipedia · Berliner Luftbrücke",
+      "url": "https://de.wikipedia.org/wiki/Berliner_Luftbrücke"
+    }
+  },
+  {
+    "id": "schoolmore-history-nuernberger-gesetze",
+    "basis": "school",
+    "category": "Geschichte",
+    "difficulty": 2,
+    "prompt": "Was kennzeichnete die Nürnberger Gesetze von 1935?",
+    "answers": [
+      "Rassistische Entrechtung jüdischer Menschen",
+      "Die Einführung gleicher Rechte für alle Einwohner",
+      "Die Garantie freier und unabhängiger Wahlen",
+      "Die Aufhebung antisemitischer Diskriminierung"
+    ],
+    "explanation": "Die nationalsozialistischen Gesetze verankerten rassistische Ausgrenzung und Entrechtung. Sie waren Teil der zunehmenden Verfolgung jüdischer Menschen.",
+    "source": {
+      "title": "Wikipedia · Nürnberger Gesetze",
+      "url": "https://de.wikipedia.org/wiki/Nürnberger_Gesetze"
+    }
+  },
+  {
+    "id": "schoolmore-history-nato-buendnis",
+    "basis": "school",
+    "category": "Geschichte",
+    "difficulty": 2,
+    "prompt": "Welche Grundidee steht hinter der NATO als Verteidigungsbündnis?",
+    "answers": [
+      "Gemeinsamer Schutz und Beistand bei einem Angriff",
+      "Eine gemeinsame Währung für alle Mitgliedstaaten",
+      "Eine einzige Regierung für ganz Europa",
+      "Die vollständige Abschaffung nationaler Parlamente"
+    ],
+    "explanation": "Die NATO ist ein Bündnis kollektiver Verteidigung. Ihr Kern betrifft Sicherheit und Beistand, nicht etwa die Einführung einer gemeinsamen Währung.",
+    "source": {
+      "title": "Wikipedia · NATO",
+      "url": "https://de.wikipedia.org/wiki/NATO"
+    }
+  },
+  {
+    "id": "schoolmore-history-ermaechtigungsgesetz",
+    "basis": "school",
+    "category": "Geschichte",
+    "difficulty": 3,
+    "prompt": "Was ermöglichte das Ermächtigungsgesetz von 1933 der Reichsregierung?",
+    "answers": [
+      "Gesetze ohne die übliche parlamentarische Mitwirkung",
+      "Die Einführung freier Wahlen in allen Betrieben",
+      "Die dauerhafte Unabhängigkeit der Opposition",
+      "Die Unterordnung der Regierung unter Volksabstimmungen"
+    ],
+    "explanation": "Das Gesetz gab der Regierung weitreichende Gesetzgebungsbefugnisse. Es war ein entscheidender Schritt bei der Ausschaltung parlamentarischer Kontrolle.",
+    "source": {
+      "title": "Wikipedia · Ermächtigungsgesetz vom 24. März 1933",
+      "url": "https://de.wikipedia.org/wiki/Ermächtigungsgesetz_vom_24._März_1933"
+    }
+  },
+  {
+    "id": "schoolmore-history-abhaengige-chroniken",
+    "basis": "school",
+    "category": "Geschichte",
+    "difficulty": 3,
+    "prompt": "Zwei Chroniken haben fast denselben Wortlaut. Warum können sie nur einen unabhängigen Beleg darstellen?",
+    "answers": [
+      "Eine Chronik kann von der anderen abgeschrieben sein",
+      "Gleiche Wörter beweisen zwei getrennte Beobachtungen",
+      "Zwei Handschriften können nie zusammenhängen",
+      "Die jüngere Chronik muss stets richtiger sein"
+    ],
+    "explanation": "Die Anzahl erhaltener Texte ist nicht automatisch die Anzahl unabhängiger Zeugnisse. Die Überlieferungsbeziehungen müssen geprüft werden.",
+    "source": {
+      "title": "Wikipedia · Quellenkritik",
+      "url": "https://de.wikipedia.org/wiki/Quellenkritik"
+    }
+  },
+  {
+    "id": "schoolmore-history-kalendervergleich",
+    "basis": "school",
+    "category": "Geschichte",
+    "difficulty": 3,
+    "prompt": "Zwei Quellen datieren denselben Vorfall unterschiedlich. Was ist vor einem Vorwurf der Fälschung zu prüfen?",
+    "answers": [
+      "Ob verschiedene Kalendersysteme verwendet wurden",
+      "Ob die längere Datumsangabe automatisch wahr ist",
+      "Ob sämtliche Quellen aus Papier bestehen",
+      "Ob ein abweichendes Datum immer Absicht beweist"
+    ],
+    "explanation": "Verschiedene Kalender können denselben Tag unterschiedlich benennen. Datumsangaben müssen deshalb gegebenenfalls umgerechnet und kontextualisiert werden.",
+    "source": {
+      "title": "Wikipedia · Kalender",
+      "url": "https://de.wikipedia.org/wiki/Kalender"
+    }
+  },
+  {
+    "id": "schoolmore-history-uebersetzung-auslassungen",
+    "basis": "school",
+    "category": "Geschichte",
+    "difficulty": 3,
+    "prompt": "Eine gekürzte Übersetzung einer historischen Rede soll ausgewertet werden. Welcher Schritt ist besonders sinnvoll?",
+    "answers": [
+      "Auslassungen und Übersetzung am Original prüfen",
+      "Die schönere Sprache als Wahrheitsbeweis verwenden",
+      "Kürzungen grundsätzlich für bedeutungslos halten",
+      "Nur die Überschrift als vollständige Rede behandeln"
+    ],
+    "explanation": "Übersetzung und Kürzung können Nuancen oder Aussagen verändern. Die Bearbeitung gehört daher zur Prüfung der überlieferten Quelle.",
+    "source": {
+      "title": "Wikipedia · Quellenkritik",
+      "url": "https://de.wikipedia.org/wiki/Quellenkritik"
+    }
+  },
+  {
+    "id": "schoolmore-history-sozialpolitik-staatsbindung",
+    "basis": "school",
+    "category": "Geschichte",
+    "difficulty": 3,
+    "prompt": "Warum konnte Sozialgesetzgebung im Kaiserreich auch dem politischen Machterhalt dienen?",
+    "answers": [
+      "Sie konnte Arbeiter stärker an den Staat binden",
+      "Sie schaffte jede soziale Ungleichheit sofort ab",
+      "Sie beseitigte jede staatliche Verwaltung",
+      "Sie gab allen Arbeitern automatisch Regierungsmacht"
+    ],
+    "explanation": "Sozialpolitische Maßnahmen konnten materielle Absicherung und politische Integrationsziele verbinden. Ihre Einführung hatte nicht nur eine einzige mögliche Motivation.",
+    "source": {
+      "title": "Wikipedia · Bismarcks Sozialgesetzgebung",
+      "url": "https://de.wikipedia.org/wiki/Bismarcks_Sozialgesetzgebung"
+    }
+  },
+  {
+    "id": "schoolmore-history-kolonialgrenzen-folgen",
+    "basis": "school",
+    "category": "Geschichte",
+    "difficulty": 3,
+    "prompt": "Warum konnten willkürlich gezogene Kolonialgrenzen nach der Unabhängigkeit Konflikte begünstigen?",
+    "answers": [
+      "Sie konnten Siedlungsräume und Bindungen trennen",
+      "Sie beseitigten alle politischen Interessengegensätze",
+      "Jede gerade Grenze garantiert ethnische Einheit",
+      "Grenzen haben grundsätzlich keine sozialen Folgen"
+    ],
+    "explanation": "Koloniale Grenzziehungen berücksichtigten örtliche Gesellschaften und politische Strukturen oft unzureichend. Ihre Folgen unterschieden sich aber nach Region.",
+    "source": {
+      "title": "Wikipedia · Kolonialismus",
+      "url": "https://de.wikipedia.org/wiki/Kolonialismus"
+    }
+  },
+  {
+    "id": "schoolmore-history-planwirtschaft-information",
+    "basis": "school",
+    "category": "Geschichte",
+    "difficulty": 3,
+    "prompt": "Eine zentrale Stelle plant sehr viele Produktionsmengen. Welche Informationsschwierigkeit entsteht?",
+    "answers": [
+      "Wechselnde örtliche Bedürfnisse müssen erfasst werden",
+      "Ein Plan macht alle Bedürfnisse unveränderlich",
+      "Zahlen über Produktion werden dadurch bedeutungslos",
+      "Ein Plan erzeugt automatisch vollständiges Wissen"
+    ],
+    "explanation": "Planung benötigt Informationen über Bedarf, Ressourcen und Veränderungen. Die dezentrale Verteilung dieses Wissens ist ein Koordinationsproblem zentraler Planwirtschaft.",
+    "source": {
+      "title": "Wikipedia · Zentralverwaltungswirtschaft",
+      "url": "https://de.wikipedia.org/wiki/Zentralverwaltungswirtschaft"
+    }
+  },
+  {
+    "id": "schoolmore-history-bretton-woods-risiken",
+    "basis": "school",
+    "category": "Geschichte",
+    "difficulty": 3,
+    "prompt": "Was sollte das Bretton-Woods-System fester Wechselkurse im internationalen Handel verringern?",
+    "answers": [
+      "Risiken durch starke Wechselkursschwankungen",
+      "Alle Unterschiede zwischen Preisen und Kosten",
+      "Den Bedarf an Waren und Dienstleistungen",
+      "Sämtliche politischen Konflikte zwischen Staaten"
+    ],
+    "explanation": "Das nach dem Zweiten Weltkrieg wirksame System band Währungen in festen, anpassbaren Kursen aneinander. Das sollte internationale Zahlungen berechenbarer machen.",
+    "source": {
+      "title": "Wikipedia · Bretton-Woods-System",
+      "url": "https://de.wikipedia.org/wiki/Bretton-Woods-System"
+    }
+  },
+  {
+    "id": "schoolmore-geo-kompass-norden",
+    "basis": "school",
+    "category": "Erdkunde",
+    "difficulty": 1,
+    "prompt": "Wozu dient ein Kompass bei der Orientierung hauptsächlich?",
+    "answers": [
+      "Zum Bestimmen von Himmelsrichtungen",
+      "Zum direkten Messen der Lufttemperatur",
+      "Zum Bestimmen des Alters von Gestein",
+      "Zum Zählen der Einwohner einer Stadt"
+    ],
+    "explanation": "Die Kompassnadel richtet sich am Erdmagnetfeld aus. Zusammen mit Karte und Kenntnis möglicher Abweichungen hilft sie bei der Orientierung.",
+    "source": {
+      "title": "Wikipedia · Kompass",
+      "url": "https://de.wikipedia.org/wiki/Kompass"
+    }
+  },
+  {
+    "id": "schoolmore-geo-laengengrad",
+    "basis": "school",
+    "category": "Erdkunde",
+    "difficulty": 1,
+    "prompt": "Welche Lage beschreibt der Längengrad eines Ortes?",
+    "answers": [
+      "Seine Lage östlich oder westlich des Nullmeridians",
+      "Seine Höhe über dem Meeresspiegel",
+      "Seine Entfernung zum nächsten Fluss",
+      "Seinen Abstand vom Erdmittelpunkt"
+    ],
+    "explanation": "Längengrade beziehen sich auf den Nullmeridian. Die nördliche oder südliche Lage wird dagegen mit dem Breitengrad beschrieben.",
+    "source": {
+      "title": "Wikipedia · Geographische Länge",
+      "url": "https://de.wikipedia.org/wiki/Geographische_Länge"
+    }
+  },
+  {
+    "id": "schoolmore-geo-binnenstaat",
+    "basis": "school",
+    "category": "Erdkunde",
+    "difficulty": 1,
+    "prompt": "Was kennzeichnet einen Binnenstaat?",
+    "answers": [
+      "Er hat keinen eigenen Zugang zur Meeresküste",
+      "Er besteht ausschließlich aus Inseln",
+      "Er liegt grundsätzlich am Äquator",
+      "Er besitzt keine internationalen Grenzen"
+    ],
+    "explanation": "Ein Binnenstaat hat keine eigene Meeresküste. Er kann trotzdem über Flüsse, Verkehrskorridore und Abkommen am internationalen Handel teilnehmen.",
+    "source": {
+      "title": "Wikipedia · Binnenstaat",
+      "url": "https://de.wikipedia.org/wiki/Binnenstaat"
+    }
+  },
+  {
+    "id": "schoolmore-geo-flussmuendung",
+    "basis": "school",
+    "category": "Erdkunde",
+    "difficulty": 1,
+    "prompt": "Was bezeichnet die Mündung eines Flusses?",
+    "answers": [
+      "Die Stelle, an der er in ein anderes Gewässer fließt",
+      "Den höchstgelegenen Berg seines Einzugsgebiets",
+      "Jede Brücke über seinen Mittellauf",
+      "Den Ort seines allerersten Regentropfens"
+    ],
+    "explanation": "Ein Fluss kann in einen anderen Fluss, einen See oder ein Meer münden. Seine Quelle liegt dagegen am Beginn des Flusslaufs.",
+    "source": {
+      "title": "Wikipedia · Mündung (Gewässer)",
+      "url": "https://de.wikipedia.org/wiki/Mündung_(Gewässer)"
+    }
+  },
+  {
+    "id": "schoolmore-geo-einzugsgebiet",
+    "basis": "school",
+    "category": "Erdkunde",
+    "difficulty": 1,
+    "prompt": "Was ist das Einzugsgebiet eines Flusses?",
+    "answers": [
+      "Das Gebiet, dessen Wasser ihm zufließt",
+      "Nur die vom Fluss bedeckte Wasseroberfläche",
+      "Ein staatlich festgelegter Fischereihafen",
+      "Immer genau das Gebiet eines einzigen Landes"
+    ],
+    "explanation": "Wasserscheiden begrenzen, welchem Flusssystem Wasser zufließt. Ein Einzugsgebiet kann dabei politische Grenzen überschreiten.",
+    "source": {
+      "title": "Wikipedia · Einzugsgebiet",
+      "url": "https://de.wikipedia.org/wiki/Einzugsgebiet"
+    }
+  },
+  {
+    "id": "schoolmore-geo-deich",
+    "basis": "school",
+    "category": "Erdkunde",
+    "difficulty": 1,
+    "prompt": "Wozu wird ein Deich typischerweise gebaut?",
+    "answers": [
+      "Zum Schutz niedrig gelegener Flächen vor Hochwasser",
+      "Zur Erzeugung von Wind in einem Tal",
+      "Zum Verhindern jeder Form von Regen",
+      "Zur dauerhaften Kühlung des Meerwassers"
+    ],
+    "explanation": "Deiche halten Wasser unter bestimmten Belastungen von geschützten Flächen fern. Ihr Schutz ist begrenzt und muss mit weiteren Maßnahmen verbunden werden.",
+    "source": {
+      "title": "Wikipedia · Deich",
+      "url": "https://de.wikipedia.org/wiki/Deich"
+    }
+  },
+  {
+    "id": "schoolmore-geo-gletscher-bewegung",
+    "basis": "school",
+    "category": "Erdkunde",
+    "difficulty": 1,
+    "prompt": "Was unterscheidet einen Gletscher von einer dünnen Schneedecke?",
+    "answers": [
+      "Seine mächtige Eismasse fließt unter ihrem Gewicht",
+      "Er besteht aus dauerhaft kochendem Wasser",
+      "Er kommt ausschließlich in Wüsten vor",
+      "Er kann grundsätzlich kein Gestein bewegen"
+    ],
+    "explanation": "Ein Gletscher entsteht aus über lange Zeit angesammeltem Schnee und Eis. Die Eismasse verformt sich und kann langsam fließen.",
+    "source": {
+      "title": "Wikipedia · Gletscher",
+      "url": "https://de.wikipedia.org/wiki/Gletscher"
+    }
+  },
+  {
+    "id": "schoolmore-geo-gezeiten",
+    "basis": "school",
+    "category": "Erdkunde",
+    "difficulty": 1,
+    "prompt": "Was meint der Gezeitenwechsel an einer Küste?",
+    "answers": [
+      "Das regelmäßige Steigen und Fallen des Meeresspiegels",
+      "Den täglichen Wechsel der Erdumlaufrichtung",
+      "Das vollständige Verschwinden aller Meeresströmungen",
+      "Den jährlichen Wechsel sämtlicher Kontinente"
+    ],
+    "explanation": "Gezeiten sind periodische Wasserstandsänderungen. Vor allem die Anziehung von Mond und Sonne wirkt zusammen mit der Erdbewegung auf ihre Entstehung.",
+    "source": {
+      "title": "Wikipedia · Gezeiten",
+      "url": "https://de.wikipedia.org/wiki/Gezeiten"
+    }
+  },
+  {
+    "id": "schoolmore-geo-maritim-waermespeicher",
+    "basis": "school",
+    "category": "Erdkunde",
+    "difficulty": 2,
+    "prompt": "Warum sind Küstenwinter bei vergleichbarer Breite oft milder als Winter im Landesinneren?",
+    "answers": [
+      "Das Meer gibt gespeicherte Wärme nur langsam ab",
+      "Meerwasser verhindert jede Wolkenbildung",
+      "Küsten liegen immer näher an der Sonne",
+      "Die Erde dreht sich an Küsten im Winter schneller"
+    ],
+    "explanation": "Wasser speichert viel Wärme und erwärmt oder kühlt sich vergleichsweise langsam. Das kann jahreszeitliche Temperaturschwankungen an Küsten abschwächen.",
+    "source": {
+      "title": "Wikipedia · Seeklima",
+      "url": "https://de.wikipedia.org/wiki/Seeklima"
+    }
+  },
+  {
+    "id": "schoolmore-geo-kaltfront-aufgleiten",
+    "basis": "school",
+    "category": "Erdkunde",
+    "difficulty": 2,
+    "prompt": "Kalte Luft schiebt sich unter warme Luft. Warum kann an dieser Front Niederschlag entstehen?",
+    "answers": [
+      "Die warme Luft steigt auf und kühlt dabei ab",
+      "Die aufsteigende Luft wird trockener und heißer",
+      "Kalte Luft kann grundsätzlich kein Wasser enthalten",
+      "Das Gewicht der Sonne presst Wasser aus den Wolken"
+    ],
+    "explanation": "Beim Aufsteigen kühlt feuchte Luft ab. Wasserdampf kann kondensieren, wodurch Wolken und unter geeigneten Bedingungen Niederschlag entstehen.",
+    "source": {
+      "title": "Wikipedia · Kaltfront",
+      "url": "https://de.wikipedia.org/wiki/Kaltfront"
+    }
+  },
+  {
+    "id": "schoolmore-geo-maeander-prallhang",
+    "basis": "school",
+    "category": "Erdkunde",
+    "difficulty": 2,
+    "prompt": "An welchem Ufer eines typischen Flussmäanders ist die Abtragung besonders stark?",
+    "answers": [
+      "Am äußeren Prallhang der Kurve",
+      "Am inneren Gleithang jeder Kurve",
+      "An beiden Ufern grundsätzlich genau gleich",
+      "Ausschließlich an der Quelle des Flusses"
+    ],
+    "explanation": "An der Außenseite einer Flussbiegung ist die Strömung häufig stärker. Dort wird Material abgetragen, während sich innen eher Material ablagert.",
+    "source": {
+      "title": "Wikipedia · Mäander",
+      "url": "https://de.wikipedia.org/wiki/Mäander"
+    }
+  },
+  {
+    "id": "schoolmore-geo-vegetation-erosion",
+    "basis": "school",
+    "category": "Erdkunde",
+    "difficulty": 2,
+    "prompt": "Warum kann eine dichte Pflanzendecke Bodenerosion verringern?",
+    "answers": [
+      "Sie bremst Abfluss und hält Boden mit Wurzeln fest",
+      "Sie verwandelt sämtlichen Boden sofort in festen Fels",
+      "Sie verhindert die Schwerkraft auf einem Hang",
+      "Sie lässt Niederschlag grundsätzlich nicht mehr zu"
+    ],
+    "explanation": "Pflanzen schützen die Bodenoberfläche und ihre Wurzeln stabilisieren sie. Dadurch wird Boden bei vielen Regenereignissen weniger leicht abgetragen.",
+    "source": {
+      "title": "Wikipedia · Bodenerosion",
+      "url": "https://de.wikipedia.org/wiki/Bodenerosion"
+    }
+  },
+  {
+    "id": "schoolmore-geo-technische-infrastruktur",
+    "basis": "school",
+    "category": "Erdkunde",
+    "difficulty": 2,
+    "prompt": "Welcher Standortfaktor gehört zur technischen Infrastruktur eines Unternehmens?",
+    "answers": [
+      "Ein leistungsfähiger Glasfaseranschluss",
+      "Das persönliche Wohlgefühl einer Führungskraft",
+      "Das modische Image einer Nachbarschaft",
+      "Die subjektive Vorliebe für einen Baustil"
+    ],
+    "explanation": "Technische Infrastruktur umfasst materielle Versorgungs- und Kommunikationssysteme. Ein zuverlässiger Datenanschluss kann deshalb für Unternehmen wichtig sein.",
+    "source": {
+      "title": "Wikipedia · Standortfaktor",
+      "url": "https://de.wikipedia.org/wiki/Standortfaktor"
+    }
+  },
+  {
+    "id": "schoolmore-geo-push-faktor",
+    "basis": "school",
+    "category": "Erdkunde",
+    "difficulty": 2,
+    "prompt": "Welche Bedingung wirkt typischerweise als Push-Faktor für Abwanderung?",
+    "answers": [
+      "Fehlende Erwerbsmöglichkeiten am Herkunftsort",
+      "Ein attraktives Stellenangebot am Zielort",
+      "Ein Studienplatz am gewünschten Zielort",
+      "Eine Einladung von Freunden im Zielgebiet"
+    ],
+    "explanation": "Push-Faktoren drängen eher zum Verlassen eines Herkunftsgebiets. Pull-Faktoren machen dagegen einen möglichen Zielort attraktiv.",
+    "source": {
+      "title": "Wikipedia · Push-Pull-Modell der Migration",
+      "url": "https://de.wikipedia.org/wiki/Push-Pull-Modell_der_Migration"
+    }
+  },
+  {
+    "id": "schoolmore-geo-divergente-platten",
+    "basis": "school",
+    "category": "Erdkunde",
+    "difficulty": 2,
+    "prompt": "Zwei ozeanische Platten bewegen sich auseinander. Was geschieht an der Grenze häufig?",
+    "answers": [
+      "Aufsteigendes Magma bildet neue ozeanische Kruste",
+      "Eine Platte muss dort immer unter die andere tauchen",
+      "Sämtliche Meeresbecken trocknen unmittelbar aus",
+      "Vulkanische Aktivität ist dort ausgeschlossen"
+    ],
+    "explanation": "An divergenten ozeanischen Plattengrenzen kann Magma aufsteigen und erstarren. So entsteht am mittelozeanischen Rücken neue Kruste.",
+    "source": {
+      "title": "Wikipedia · Ozeanbodenspreizung",
+      "url": "https://de.wikipedia.org/wiki/Ozeanbodenspreizung"
+    }
+  },
+  {
+    "id": "schoolmore-geo-hunger-zugang",
+    "basis": "school",
+    "category": "Erdkunde",
+    "difficulty": 2,
+    "prompt": "Warum können Menschen auch in einem Land mit ausreichender Nahrungsmittelmenge hungern?",
+    "answers": [
+      "Ihnen können Einkommen oder Zugang zu Nahrung fehlen",
+      "Eine ausreichende Gesamtmenge garantiert jedem Zugang",
+      "Nahrungsmittel werden immer gleichmäßig verteilt",
+      "Hunger hängt ausschließlich von der Landesfläche ab"
+    ],
+    "explanation": "Ernährungssicherheit betrifft nicht nur produzierte Mengen. Auch Kaufkraft, Verteilung, Transport und verlässlicher Zugang sind entscheidend.",
+    "source": {
+      "title": "Wikipedia · Ernährungssicherung",
+      "url": "https://de.wikipedia.org/wiki/Ernährungssicherung"
+    }
+  },
+  {
+    "id": "schoolmore-geo-magnitude-amplitude",
+    "basis": "school",
+    "category": "Erdkunde",
+    "difficulty": 3,
+    "prompt": "Es gilt A = k·10^M mit konstantem k. Wie groß wird der Wellenausschlag A bei einer um 2 höheren Magnitude M?",
+    "answers": [
+      "Hundertmal so groß",
+      "Doppelt so groß",
+      "Zehnmal so groß",
+      "Ein Hundertstel so groß"
+    ],
+    "explanation": "Die gegebene logarithmische Beziehung liefert den Faktor 10² = 100. Der Wellenausschlag darf dabei nicht mit der freigesetzten Energie gleichgesetzt werden.",
+    "source": {
+      "title": "Wikipedia · Richterskala",
+      "url": "https://de.wikipedia.org/wiki/Richterskala"
+    }
+  },
+  {
+    "id": "schoolmore-geo-abhaengigkeitsquote",
+    "basis": "school",
+    "category": "Erdkunde",
+    "difficulty": 3,
+    "prompt": "50 Kinder und Ältere stehen 100 Menschen im Erwerbsalter gegenüber. Warum ist ihre Abhängigkeitsquote 50 %?",
+    "answers": [
+      "Die Bezugsgruppe sind die 100 im Erwerbsalter",
+      "Die Bezugsgruppe sind alle 150 Menschen",
+      "Die Quote wird allein durch die Landesfläche bestimmt",
+      "Kinder werden bei der Rechnung grundsätzlich verdoppelt"
+    ],
+    "explanation": "Die demografische Abhängigkeitsquote setzt jüngere und ältere Altersgruppen ins Verhältnis zur Bevölkerung im Erwerbsalter. Sie ist nicht deren Anteil an der Gesamtbevölkerung.",
+    "source": {
+      "title": "Weltbank · Age dependency ratio",
+      "url": "https://data.worldbank.org/indicator/SP.POP.DPND"
+    }
+  },
+  {
+    "id": "schoolmore-geo-virtuelles-wasser",
+    "basis": "school",
+    "category": "Erdkunde",
+    "difficulty": 3,
+    "prompt": "Ein wasserarmes Land exportiert stark bewässerte Agrarprodukte. Was meint dabei der Export von „virtuellem Wasser“?",
+    "answers": [
+      "Das bei ihrer Herstellung benötigte Wasser",
+      "Nur das im Frachtraum verschüttete Trinkwasser",
+      "Ausschließlich Wasser aus digitalen Computerspielen",
+      "Die gesamte jährliche Niederschlagsmenge der Erde"
+    ],
+    "explanation": "Virtuelles Wasser bezeichnet Wasser, das zur Herstellung von Gütern benötigt wurde. Der Güterhandel kann damit Wasserressourcen indirekt beanspruchen.",
+    "source": {
+      "title": "Wikipedia · Virtuelles Wasser",
+      "url": "https://de.wikipedia.org/wiki/Virtuelles_Wasser"
+    }
+  },
+  {
+    "id": "schoolmore-geo-kartenprojektion-verzerrung",
+    "basis": "school",
+    "category": "Erdkunde",
+    "difficulty": 3,
+    "prompt": "Warum kann eine ebene Weltkarte Flächen, Winkel und Entfernungen nicht zugleich überall unverzerrt zeigen?",
+    "answers": [
+      "Eine gekrümmte Fläche wird auf eine Ebene übertragen",
+      "Papier verändert die Form der wirklichen Kontinente",
+      "Karten müssen immer ohne Maßstab gezeichnet werden",
+      "Die Erdrotation verschiebt alle Druckfarben gleichmäßig"
+    ],
+    "explanation": "Eine Kartenprojektion überträgt eine gekrümmte Fläche in die Ebene. Je nach Zweck bewahrt sie bestimmte Eigenschaften und verzerrt andere.",
+    "source": {
+      "title": "Wikipedia · Kartenprojektion",
+      "url": "https://de.wikipedia.org/wiki/Kartenprojektion"
+    }
+  },
+  {
+    "id": "schoolmore-geo-emissionen-konsum",
+    "basis": "school",
+    "category": "Erdkunde",
+    "difficulty": 3,
+    "prompt": "Ein Land ersetzt heimische Produktion durch Importe. Warum können seine territorialen CO₂-Emissionen sinken?",
+    "answers": [
+      "Produktionsemissionen entstehen nun im Ausland",
+      "Importierte Güter verursachen nie Emissionen",
+      "Transportemissionen verschwinden automatisch",
+      "Weltweite Emissionen müssen genauso stark sinken"
+    ],
+    "explanation": "Territoriale Bilanzen zählen Emissionen am Produktionsort. Eine Verlagerung der Produktion kann sie senken, ohne den weltweiten Fußabdruck des Konsums entsprechend zu verringern.",
+    "source": {
+      "title": "Wikipedia · Carbon Leakage",
+      "url": "https://de.wikipedia.org/wiki/Carbon_Leakage"
+    }
+  },
+  {
+    "id": "schoolmore-geo-induzierter-verkehr",
+    "basis": "school",
+    "category": "Erdkunde",
+    "difficulty": 3,
+    "prompt": "Warum beseitigt eine zusätzliche Straßenspur einen Stau langfristig nicht zwangsläufig?",
+    "answers": [
+      "Neue Kapazität kann mehr Autoverkehr anziehen",
+      "Mehr Straßen bedeuten immer weniger Fahrkilometer",
+      "Alle Menschen wechseln dadurch sofort zum Fahrrad",
+      "Die Nachfrage nach Fahrten bleibt immer unverändert"
+    ],
+    "explanation": "Bessere Straßenbedingungen können zusätzliche oder längere Autofahrten begünstigen. Dieser induzierte Verkehr kann einen Teil des Kapazitätsgewinns wieder aufbrauchen.",
+    "source": {
+      "title": "Wikipedia · Induzierte Nachfrage",
+      "url": "https://de.wikipedia.org/wiki/Induzierte_Nachfrage"
+    }
+  },
+  {
+    "id": "schoolmore-geo-anpassung-klimafolgen",
+    "basis": "school",
+    "category": "Erdkunde",
+    "difficulty": 3,
+    "prompt": "Anpassung mindert Klimafolgen, Klimaschutz senkt Emissionen. Was ist vor allem Anpassung?",
+    "answers": [
+      "Kühle Schutzräume während Hitzewellen bereitstellen",
+      "Ein Kohlekraftwerk durch einen Windpark ersetzen",
+      "Einen Verbrennungsmotor durch Elektroantrieb ersetzen",
+      "Fossile Heizenergie durch erneuerbare Wärme ersetzen"
+    ],
+    "explanation": "Hitzeschutz kann gesundheitliche Folgen einer Erwärmung verringern. Er beseitigt deren Ursachen nicht automatisch und ist daher vor allem eine Anpassungsmaßnahme.",
+    "source": {
+      "title": "Wikipedia · Anpassung an die globale Erwärmung",
+      "url": "https://de.wikipedia.org/wiki/Anpassung_an_die_globale_Erwärmung"
+    }
+  },
+  {
+    "id": "schoolmore-geo-katastrophen-verletzlichkeit",
+    "basis": "school",
+    "category": "Erdkunde",
+    "difficulty": 3,
+    "prompt": "Dasselbe starke Erdbeben verursacht unterschiedlich große Schäden. Was erklärt das besonders?",
+    "answers": [
+      "Unterschiede in Bebauung, Vorsorge und Verletzlichkeit",
+      "Allein die Uhrzeit des ersten Zeitungsberichts",
+      "Ausschließlich die offizielle Landesbezeichnung",
+      "Die Magnitude ist für jedes Gebäude anders"
+    ],
+    "explanation": "Katastrophenrisiko hängt nicht nur vom Naturereignis ab. Auch die Zahl betroffener Menschen sowie ihre Exposition und Verletzlichkeit beeinflussen die Folgen.",
+    "source": {
+      "title": "UNDRR · Disaster risk",
+      "url": "https://www.undrr.org/terminology/disaster-risk"
+    }
+  },
+  {
+    "id": "schoolmore-politics-exekutive",
+    "basis": "school",
+    "category": "Politik & Wirtschaft",
+    "difficulty": 1,
+    "prompt": "Welche Staatsgewalt setzt beschlossene Gesetze vor allem um?",
+    "answers": [
+      "Die Exekutive",
+      "Die Legislative",
+      "Die Judikative",
+      "Die amtliche Rechtschreibkommission"
+    ],
+    "explanation": "Die Exekutive ist die ausführende Gewalt. Dazu gehören Regierung und Verwaltung; Gesetzgebung und Rechtsprechung haben andere Aufgaben.",
+    "source": {
+      "title": "Wikipedia · Exekutive",
+      "url": "https://de.wikipedia.org/wiki/Exekutive"
+    }
+  },
+  {
+    "id": "schoolmore-politics-bundestagswahl-mindestalter",
+    "basis": "school",
+    "category": "Politik & Wirtschaft",
+    "difficulty": 1,
+    "prompt": "Ab welchem Alter darf man bei einer Bundestagswahl grundsätzlich wählen?",
+    "answers": [
+      "Ab 18 Jahren",
+      "Ab 14 Jahren",
+      "Ab 16 Jahren",
+      "Erst ab 21 Jahren"
+    ],
+    "explanation": "Das Grundgesetz legt für die Wahl zum Bundestag das vollendete achtzehnte Lebensjahr fest. Andere Wahlen können andere Altersgrenzen haben.",
+    "source": {
+      "title": "Grundgesetz · Artikel 38",
+      "url": "https://www.gesetze-im-internet.de/gg/art_38.html"
+    }
+  },
+  {
+    "id": "schoolmore-politics-einwohner-staatsangehoerige",
+    "basis": "school",
+    "category": "Politik & Wirtschaft",
+    "difficulty": 1,
+    "prompt": "Wer zählt zur Einwohnerzahl eines Ortes grundsätzlich dazu?",
+    "answers": [
+      "Auch dort Wohnende mit anderer Staatsangehörigkeit",
+      "Nur Menschen mit der Staatsangehörigkeit des Landes",
+      "Nur Personen mit einem eigenen Haus",
+      "Ausschließlich Menschen mit einer Arbeitsstelle"
+    ],
+    "explanation": "Einwohnerzahlen beziehen sich auf die Wohnbevölkerung. Staatsangehörigkeit und Erwerbstätigkeit sind davon zu unterscheidende Merkmale.",
+    "source": {
+      "title": "Wikipedia · Einwohner",
+      "url": "https://de.wikipedia.org/wiki/Einwohner"
+    }
+  },
+  {
+    "id": "schoolmore-economics-konsum",
+    "basis": "school",
+    "category": "Politik & Wirtschaft",
+    "difficulty": 1,
+    "prompt": "Was bedeutet Konsum in der Wirtschaft?",
+    "answers": [
+      "Güter und Dienstleistungen für Bedürfnisse nutzen",
+      "Ausschließlich Maschinen für den Weiterverkauf bauen",
+      "Jede öffentliche Statistik ohne Ausnahme geheim halten",
+      "Nur das Drucken zusätzlicher Banknoten"
+    ],
+    "explanation": "Konsum meint den Gebrauch oder Verbrauch von Gütern und Dienstleistungen. Er ist von ihrer Herstellung und von Geldschöpfung zu unterscheiden.",
+    "source": {
+      "title": "Wikipedia · Konsum",
+      "url": "https://de.wikipedia.org/wiki/Konsum"
+    }
+  },
+  {
+    "id": "schoolmore-economics-kaufvertrag",
+    "basis": "school",
+    "category": "Politik & Wirtschaft",
+    "difficulty": 1,
+    "prompt": "Wie entsteht ein Kaufvertrag grundsätzlich?",
+    "answers": [
+      "Durch übereinstimmendes Angebot und Annahme",
+      "Erst durch das Wegwerfen des Kassenbons",
+      "Immer erst sechs Monate nach der Bezahlung",
+      "Nur durch einen handschriftlichen Vertrag auf Papier"
+    ],
+    "explanation": "Ein Kaufvertrag beruht grundsätzlich auf übereinstimmenden Willenserklärungen. Viele alltägliche Kaufverträge benötigen keine bestimmte Schriftform.",
+    "source": {
+      "title": "Wikipedia · Kaufvertrag (Deutschland)",
+      "url": "https://de.wikipedia.org/wiki/Kaufvertrag_(Deutschland)"
+    }
+  },
+  {
+    "id": "schoolmore-economics-budget-planung",
+    "basis": "school",
+    "category": "Politik & Wirtschaft",
+    "difficulty": 1,
+    "prompt": "Wozu dient ein privater Haushaltsplan besonders?",
+    "answers": [
+      "Geplante Einnahmen und Ausgaben gegenüberstellen",
+      "Nur die Quittungen vergangener Einkäufe sammeln",
+      "Nur die Einnahmen ohne Ausgaben auflisten",
+      "Fällige Rechnungen automatisch von der Bank bezahlen"
+    ],
+    "explanation": "Ein Haushaltsplan hilft, finanzielle Möglichkeiten und Ausgaben zu überblicken. Er ersetzt weder Einkommen noch eine Garantie gegen unerwartete Kosten.",
+    "source": {
+      "title": "Wikipedia · Budget",
+      "url": "https://de.wikipedia.org/wiki/Budget"
+    }
+  },
+  {
+    "id": "schoolmore-politics-gleichberechtigung",
+    "basis": "school",
+    "category": "Politik & Wirtschaft",
+    "difficulty": 1,
+    "prompt": "Welchen Grundsatz nennt Artikel 3 des Grundgesetzes ausdrücklich für Männer und Frauen?",
+    "answers": [
+      "Sie sind gleichberechtigt",
+      "Sie müssen denselben Beruf ausüben",
+      "Sie müssen stets gleich alt sein",
+      "Sie dürfen nur getrennt wählen"
+    ],
+    "explanation": "Artikel 3 schützt Gleichheit und benennt die Gleichberechtigung von Männern und Frauen. Das meint gleiche Rechte, nicht vorgeschriebene identische Lebenswege.",
+    "source": {
+      "title": "Grundgesetz · Artikel 3",
+      "url": "https://www.gesetze-im-internet.de/gg/art_3.html"
+    }
+  },
+  {
+    "id": "schoolmore-economics-ohne-arbeit-arbeitslos",
+    "basis": "school",
+    "category": "Politik & Wirtschaft",
+    "difficulty": 1,
+    "prompt": "Warum ist ein Schüler ohne Nebenjob nicht allein deshalb automatisch arbeitslos im gesetzlichen Sinn?",
+    "answers": [
+      "Arbeitssuche und Verfügbarkeit müssen hinzukommen",
+      "Alle Personen ohne Erwerbseinkommen zählen mit",
+      "Die Höhe des Taschengelds entscheidet über den Status",
+      "Es fehlt allein die frühere Vollzeitbeschäftigung"
+    ],
+    "explanation": "Gesetzliche Arbeitslosigkeit setzt unter anderem Beschäftigungslosigkeit, Arbeitssuche und Verfügbarkeit voraus. Keine Arbeit zu haben reicht allein nicht aus.",
+    "source": {
+      "title": "SGB III · § 138 Arbeitslosigkeit",
+      "url": "https://www.gesetze-im-internet.de/sgb_3/__138.html"
+    }
+  },
+  {
+    "id": "schoolmore-economics-liquiditaet-gewinn",
+    "basis": "school",
+    "category": "Politik & Wirtschaft",
+    "difficulty": 2,
+    "prompt": "Ein Unternehmen macht Gewinn, kann eine heute fällige Rechnung aber nicht zahlen. Was fehlt unmittelbar?",
+    "answers": [
+      "Liquidität",
+      "Zwingend jede Form von Vermögen",
+      "Automatisch ein positiver Jahresumsatz",
+      "Grundsätzlich ein angebotener Verkaufspreis"
+    ],
+    "explanation": "Gewinn ist nicht dasselbe wie gerade verfügbares Geld. Zahlungen können zeitlich anders liegen als die Erträge und Aufwendungen einer Periode.",
+    "source": {
+      "title": "Wikipedia · Liquidität",
+      "url": "https://de.wikipedia.org/wiki/Liquidität"
+    }
+  },
+  {
+    "id": "schoolmore-politics-europaparlament-direktwahl",
+    "basis": "school",
+    "category": "Politik & Wirtschaft",
+    "difficulty": 2,
+    "prompt": "Welche Institution der EU wird unmittelbar von den Bürgerinnen und Bürgern gewählt?",
+    "answers": [
+      "Das Europäische Parlament",
+      "Die Europäische Kommission",
+      "Der Rat der Europäischen Union",
+      "Die Europäische Zentralbank"
+    ],
+    "explanation": "Die Abgeordneten des Europäischen Parlaments werden direkt gewählt. Die anderen genannten Institutionen erhalten ihre Mitglieder auf anderen Wegen.",
+    "source": {
+      "title": "Wikipedia · Europäisches Parlament",
+      "url": "https://de.wikipedia.org/wiki/Europäisches_Parlament"
+    }
+  },
+  {
+    "id": "schoolmore-economics-euro-aufwertung",
+    "basis": "school",
+    "category": "Politik & Wirtschaft",
+    "difficulty": 2,
+    "prompt": "Der Euro wertet gegenüber dem Dollar auf. Was gilt bei unverändertem Dollarpreis für einen US-Import?",
+    "answers": [
+      "Er kostet in Euro weniger",
+      "Er kostet in Euro mehr",
+      "Sein Dollarpreis muss automatisch steigen",
+      "Sein Europreis ist von Wechselkursen unabhängig"
+    ],
+    "explanation": "Ein stärkerer Euro kauft mehr Dollar. Für denselben in Dollar ausgezeichneten Preis werden deshalb weniger Euro benötigt, sofern andere Bedingungen gleich bleiben.",
+    "source": {
+      "title": "Wikipedia · Aufwertung",
+      "url": "https://de.wikipedia.org/wiki/Aufwertung"
+    }
+  },
+  {
+    "id": "schoolmore-economics-kartell-preisabsprache",
+    "basis": "school",
+    "category": "Politik & Wirtschaft",
+    "difficulty": 2,
+    "prompt": "Konkurrierende Firmen vereinbaren gemeinsame Preise. Was ist das typische Wettbewerbsproblem?",
+    "answers": [
+      "Preiswettbewerb durch Absprachen einschränken",
+      "Preise müssen dadurch unter die Kosten sinken",
+      "Es entstehen automatisch zusätzliche Wettbewerber",
+      "Jede Firma entscheidet ihren Preis unabhängig"
+    ],
+    "explanation": "Preisabsprachen zwischen Wettbewerbern können den Wettbewerb beeinträchtigen und Abnehmer benachteiligen. Sie gehören zu den zentralen Problemen der Kartellkontrolle.",
+    "source": {
+      "title": "Wikipedia · Kartell",
+      "url": "https://de.wikipedia.org/wiki/Kartell"
+    }
+  },
+  {
+    "id": "schoolmore-politics-zweitstimme",
+    "basis": "school",
+    "category": "Politik & Wirtschaft",
+    "difficulty": 2,
+    "prompt": "Welche Stimme ist bei der Bundestagswahl grundsätzlich für die Stärke der Parteien im Parlament maßgeblich?",
+    "answers": [
+      "Die Zweitstimme",
+      "Ausschließlich die Erststimme",
+      "Eine gesonderte dritte Regierungsstimme",
+      "Die Zahl der Wahlplakate im Wahlkreis"
+    ],
+    "explanation": "Die Zweitstimme bestimmt wesentlich die Verteilung der Sitze auf Parteien. Die Erststimme betrifft die Wahl von Wahlkreisbewerbern.",
+    "source": {
+      "title": "Wikipedia · Bundestagswahlrecht",
+      "url": "https://de.wikipedia.org/wiki/Bundestagswahlrecht"
+    }
+  },
+  {
+    "id": "schoolmore-politics-referendum",
+    "basis": "school",
+    "category": "Politik & Wirtschaft",
+    "difficulty": 2,
+    "prompt": "Die Stimmberechtigten entscheiden unmittelbar über eine Sachfrage. Welches Verfahren ist gemeint?",
+    "answers": [
+      "Ein Referendum",
+      "Eine Ernennung durch ein Ministerium",
+      "Eine Entscheidung ausschließlich durch Richter",
+      "Eine geheime Sitzung des Kabinetts"
+    ],
+    "explanation": "Ein Referendum ist eine Form unmittelbarer Abstimmung über eine Sachfrage. Es unterscheidet sich von einer Entscheidung nur durch gewählte Vertreter.",
+    "source": {
+      "title": "Wikipedia · Referendum",
+      "url": "https://de.wikipedia.org/wiki/Referendum"
+    }
+  },
+  {
+    "id": "schoolmore-politics-verfassungsbeschwerde",
+    "basis": "school",
+    "category": "Politik & Wirtschaft",
+    "difficulty": 2,
+    "prompt": "Wozu dient eine Verfassungsbeschwerde in Deutschland grundsätzlich?",
+    "answers": [
+      "Verletzungen eigener Grundrechte prüfen lassen",
+      "Jedes Gesetz ohne eigene Betroffenheit ersetzen",
+      "Private Kaufpreise ohne Gerichtsverfahren festzulegen",
+      "Die Regierung unabhängig von einer Wahl zu ernennen"
+    ],
+    "explanation": "Die Verfassungsbeschwerde schützt grundsätzlich vor Verletzungen eigener Grundrechte durch öffentliche Gewalt. Für ihre Zulässigkeit gelten weitere Voraussetzungen.",
+    "source": {
+      "title": "Wikipedia · Verfassungsbeschwerde (Deutschland)",
+      "url": "https://de.wikipedia.org/wiki/Verfassungsbeschwerde_(Deutschland)"
+    }
+  },
+  {
+    "id": "schoolmore-economics-arbeitsproduktivitaet",
+    "basis": "school",
+    "category": "Politik & Wirtschaft",
+    "difficulty": 2,
+    "prompt": "Was misst Arbeitsproduktivität, wenn sie als Produktionsmenge je Arbeitsstunde angegeben wird?",
+    "answers": [
+      "Wie viel in einer Arbeitsstunde hergestellt wird",
+      "Wie hoch ausschließlich der Lohn je Person ist",
+      "Wie viele Personen überhaupt im Land leben",
+      "Wie teuer jedes eingesetzte Material gekauft wurde"
+    ],
+    "explanation": "Produktivität setzt ein Produktionsergebnis ins Verhältnis zu einem Einsatzfaktor. Die Arbeitsproduktivität ist deshalb nicht mit Lohnhöhe oder Gewinn gleichzusetzen.",
+    "source": {
+      "title": "Wikipedia · Arbeitsproduktivität",
+      "url": "https://de.wikipedia.org/wiki/Arbeitsproduktivität"
+    }
+  },
+  {
+    "id": "schoolmore-economics-buchgeld-kredit",
+    "basis": "school",
+    "category": "Politik & Wirtschaft",
+    "difficulty": 3,
+    "prompt": "Eine Bank vergibt einen Kredit und schreibt den Betrag auf einem Girokonto gut. Was kann dabei entstehen?",
+    "answers": [
+      "Neues Buchgeld",
+      "Eine neue staatliche Goldreserve",
+      "Zwingend neue gedruckte Banknoten",
+      "Ein zusätzlicher Gegenstand aus Metall"
+    ],
+    "explanation": "Bei der Kreditvergabe können Geschäftsbanken eine neue Kontogutschrift erzeugen. Diese Buchgeldschöpfung unterliegt wirtschaftlichen und rechtlichen Grenzen.",
+    "source": {
+      "title": "Wikipedia · Geldschöpfung",
+      "url": "https://de.wikipedia.org/wiki/Geldschöpfung"
+    }
+  },
+  {
+    "id": "schoolmore-economics-kalte-progression",
+    "basis": "school",
+    "category": "Politik & Wirtschaft",
+    "difficulty": 3,
+    "prompt": "Der Lohn steigt nur mit den Preisen, ein progressiver Steuertarif bleibt unverändert. Was kann kalte Progression bewirken?",
+    "answers": [
+      "Mehr Steuerlast trotz gleicher Kaufkraft vor Steuern",
+      "Die vollständige Abschaffung der Einkommensteuer",
+      "Automatisch doppelt so viele gekaufte Waren",
+      "Eine garantiert sinkende durchschnittliche Steuerquote"
+    ],
+    "explanation": "Bei einem progressiven nominalen Tarif können inflationsbedingte Lohnerhöhungen die Steuerbelastung erhöhen. Der Kaufkraftgewinn vor Steuern kann dabei ausbleiben.",
+    "source": {
+      "title": "Wikipedia · Kalte Progression",
+      "url": "https://de.wikipedia.org/wiki/Kalte_Progression"
+    }
+  },
+  {
+    "id": "schoolmore-economics-moral-hazard",
+    "basis": "school",
+    "category": "Politik & Wirtschaft",
+    "difficulty": 3,
+    "prompt": "Nach vollem Versicherungsschutz verhält sich jemand riskanter. Welches Anreizproblem wird damit beschrieben?",
+    "answers": [
+      "Absicherung verändert Verhaltensanreize",
+      "Riskantere Personen schließen häufiger Verträge ab",
+      "Alle zahlen unabhängig vom Risiko gleiche Beiträge",
+      "Versicherer gleichen große und kleine Schäden aus"
+    ],
+    "explanation": "Moral Hazard betrifft verändertes Verhalten infolge einer Absicherung. Der Begriff unterstellt nicht, dass jede versicherte Person tatsächlich unvorsichtiger handelt.",
+    "source": {
+      "title": "Wikipedia · Moral Hazard",
+      "url": "https://de.wikipedia.org/wiki/Moral_Hazard"
+    }
+  },
+  {
+    "id": "schoolmore-economics-nominales-bip-preise",
+    "basis": "school",
+    "category": "Politik & Wirtschaft",
+    "difficulty": 3,
+    "prompt": "Das nominale BIP und das Preisniveau steigen jeweils ungefähr um 5 %. Was folgt für die reale Produktion?",
+    "answers": [
+      "Sie kann ungefähr unverändert geblieben sein",
+      "Sie muss sich allein deshalb verdoppelt haben",
+      "Sie muss ebenfalls genau um 5 % gestiegen sein",
+      "Sie kann nur anhand der Landesfläche berechnet werden"
+    ],
+    "explanation": "Ein nominaler Wert kann allein durch höhere Preise steigen. Um reale Produktionsänderungen zu beurteilen, muss der Preiseffekt herausgerechnet werden.",
+    "source": {
+      "title": "Wikipedia · Bruttoinlandsprodukt",
+      "url": "https://de.wikipedia.org/wiki/Bruttoinlandsprodukt"
+    }
+  },
+  {
+    "id": "schoolmore-politics-zentralbank-unabhaengigkeit",
+    "basis": "school",
+    "category": "Politik & Wirtschaft",
+    "difficulty": 3,
+    "prompt": "Eine Regierung will vor einer Wahl billige Kredite trotz hoher Inflation. Was soll Zentralbankunabhängigkeit sichern?",
+    "answers": [
+      "Die Geldpolitik kann am Preisstabilitätsziel festhalten",
+      "Der Wahlsieger legt jeden Leitzins verbindlich fest",
+      "Nur kurzfristige Haushaltsziele bestimmen Geldpolitik",
+      "Die Bank darf das Preisniveau nicht berücksichtigen"
+    ],
+    "explanation": "Unabhängigkeit soll die Geldpolitik vor kurzfristigem politischem Druck schützen. Sie beseitigt weder wirtschaftliche Unsicherheit noch alle Zielkonflikte.",
+    "source": {
+      "title": "Wikipedia · Zentralbankunabhängigkeit",
+      "url": "https://de.wikipedia.org/wiki/Zentralbankunabhängigkeit"
+    }
+  },
+  {
+    "id": "schoolmore-economics-bilanz-seiten",
+    "basis": "school",
+    "category": "Politik & Wirtschaft",
+    "difficulty": 3,
+    "prompt": "Welche Grundidee unterscheidet Aktiv- und Passivseite einer Unternehmensbilanz?",
+    "answers": [
+      "Vermögensverwendung steht der Kapitalherkunft gegenüber",
+      "Beide Seiten listen ausschließlich Einnahmen des Tages",
+      "Die Aktivseite zeigt immer nur Bargeld",
+      "Die Passivseite enthält grundsätzlich keine Schulden"
+    ],
+    "explanation": "Die Aktivseite zeigt Vermögenspositionen; die Passivseite zeigt, wie sie durch Eigen- und Fremdkapital finanziert sind. Beide Seiten müssen denselben Gesamtwert ergeben.",
+    "source": {
+      "title": "Wikipedia · Bilanz",
+      "url": "https://de.wikipedia.org/wiki/Bilanz"
+    }
+  },
+  {
+    "id": "schoolmore-politics-eu-doppelte-mehrheit",
+    "basis": "school",
+    "category": "Politik & Wirtschaft",
+    "difficulty": 3,
+    "prompt": "Im EU-Rat zählen bei qualifizierter Mehrheit Staaten und Bevölkerungsanteile. Was soll diese Kombination ausgleichen?",
+    "answers": [
+      "Interessen größerer und kleinerer Mitgliedstaaten",
+      "Ausschließlich die wirtschaftliche Leistung",
+      "Allein die Anzahl der Abgeordneten",
+      "Nur die Dauer der bisherigen EU-Mitgliedschaft"
+    ],
+    "explanation": "Das doppelte Mehrheitsprinzip verbindet die Zahl zustimmender Staaten mit ihrem Bevölkerungsanteil. Damit wird nicht nur eine der beiden Größen berücksichtigt.",
+    "source": {
+      "title": "Rat der EU · Qualifizierte Mehrheit",
+      "url": "https://www.consilium.europa.eu/de/council-eu/voting-system/qualified-majority/"
+    }
+  },
+  {
+    "id": "schoolmore-economics-preisobergrenze",
+    "basis": "school",
+    "category": "Politik & Wirtschaft",
+    "difficulty": 3,
+    "prompt": "Im Wettbewerbsmodell liegt eine bindende Preisobergrenze unter dem Gleichgewichtspreis. Was ist typisch?",
+    "answers": [
+      "Die Nachfragemenge übersteigt die Angebotsmenge",
+      "Die Angebotsmenge übersteigt die Nachfragemenge",
+      "Beide Mengen müssen unverändert gleich bleiben",
+      "Der Staat kauft automatisch sämtliche Restbestände"
+    ],
+    "explanation": "Im üblichen Modell steigt bei niedrigerem Preis die nachgefragte und sinkt die angebotene Menge. Eine bindende Preisobergrenze kann daher einen Nachfrageüberschuss erzeugen.",
+    "source": {
+      "title": "Wikipedia · Höchstpreis",
+      "url": "https://de.wikipedia.org/wiki/Höchstpreis"
+    }
+  }
+]

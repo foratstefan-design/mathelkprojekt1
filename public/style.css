@@ -753,3 +753,15 @@ body[data-screen="feedback"] #hud-condition{position:absolute;width:1px;height:1
 
 /* The reading allowance is part of the frozen server timer, not a second clock. */
 .reading-time-note{color:var(--cyan);font-weight:500;white-space:normal}
+
+/* Two clear entry points, followed by the four comparison courses. */
+.updated-home .mode-picker{grid-template-columns:repeat(4,minmax(0,1fr))}
+.updated-home .mode-option[data-mode="mix"],.updated-home .mode-option[data-mode="explore"]{grid-column:span 2}
+.bank-total{display:block;color:var(--muted);font-size:13px;margin-top:8px;line-height:1.55}
+@media(max-width:640px){
+ .updated-home .mode-picker{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .updated-home .mode-option[data-mode="explore"]{min-height:48px;flex-direction:row;gap:11px}
+}
+/* Keep bank totals legible against both day and night skies. */
+.updated-home .catalog-note{padding:12px 14px;background:#0b2238ed;border:1px solid #476f83;box-shadow:2px 2px 0 #020d1966;color:#c2dbe3}
+.updated-home .bank-total{font-size:14px;color:#c6dce5}
