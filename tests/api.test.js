@@ -107,8 +107,9 @@ test('a correct rescue clears danger; errors reset consecutive streak but preser
     flight = await f.call('next', { runId: result.id }); result = await right(f, flight);
     assert.equal(result.result.rescued, true); assert.equal(result.danger, 0); assert.equal(result.correctTotal, 2); assert.equal(result.streak, 1);
     assert.equal(result.timeLimitMs, timeLimitMs(2, { recovering: false, daily: false }));
-    for (let index = 0; index < 4; index++) { flight = await f.call('next', { runId: result.id }); result = await wrong(f, flight); }
+    for (let index = 0; index < 2; index++) { flight = await f.call('next', { runId: result.id }); result = await wrong(f, flight); }
     assert.equal(result.status, 'crashed'); assert.equal(result.altitude, 0); assert.ok(result.peakAltitude > 0);
+    assert.equal(result.errorCount,3);assert.equal(result.crashReason,'failed-stabilization');
     const stats = await f.call('stats'); assert.equal(stats.totalCorrect, 2); assert.equal(stats.bestAltitude, result.peakAltitude); assert.equal(stats.bestStreak, 1);
     assert.equal((await f.call('history')).flights[0].peakAltitude, result.peakAltitude);
   } finally { f.sqlite.close(); }
@@ -121,6 +122,7 @@ test('daily competition has one fixed ten-question attempt, equal questions and 
     assert.equal(day.available, true); assert.equal(day.questionCount, 10); assert.equal(day.mode, 'mix'); assert.equal(day.profile.name.startsWith('Pilot-'), true);
     const [a, b] = await Promise.all([f.call('start', { mode: 'daily' }), f.call('start', { mode: 'daily' })]);
     assert.equal(a.id, b.id); assert.equal(a.mode, 'daily'); assert.equal(a.dailyMode, day.mode); assert.equal(a.competitionVersion, 3); assert.equal(a.questionCount, 10); assert.equal(a.altitude, 1500); assert.equal(a.timeLimitMs, 25000);
+    assert.equal(a.errorLimit,null);assert.equal(a.stabilizationRequired,false);
     const other = await f.call('start', { mode: 'daily' }, secondDevice);
     let result, otherResult;
     const ids = new Set(), families = new Set(), types = new Set(), categories = new Set();
@@ -135,6 +137,7 @@ test('daily competition has one fixed ten-question attempt, equal questions and 
       result = await wrong(f, flying);
       otherResult = await f.call('answer', post(otherFlying, q(f, otherFlying).correctId), secondDevice);
       assert.equal(result.altitude, Math.max(0, 1500 - (index + 1) * 350)); assert.equal(result.danger, 0); assert.equal(result.result.survived, true);
+      assert.equal(result.stabilizationRequired,false);assert.equal(result.result.stabilizationRequired,false);
       assert.equal(result.status, index < 9 ? 'ready' : 'finished'); assert.equal(result.index, index + 1); assert.equal(result.completed, index === 9);
       if (index < 9) assert.equal((await f.call('leaderboard')).totalFinished, 0);
     }
@@ -191,11 +194,12 @@ test('no question or family repeats; the first questions are entry level and the
     assert.equal(failed.errorCount,1);assert.equal(failed.errorsRemaining,4);
     assert.equal(f.sqlite.prepare('SELECT COUNT(*) AS n FROM answers WHERE run_id = ?').get(flight.id).n, 53);
     for(let mistakes=2;mistakes<=5;mistakes++){
+      flight=await f.call('next',{runId:flight.id});await right(f,flight);
       flight=await f.call('next',{runId:flight.id});failed=await wrong(f,flight);
       assert.equal(failed.errorCount,mistakes);assert.equal(failed.results.length,20);
-      assert.equal(failed.answeredCount,52+mistakes);assert.equal(failed.resultCount,52+mistakes);
+      assert.equal(failed.answeredCount,51+2*mistakes);assert.equal(failed.resultCount,51+2*mistakes);
     }
-    assert.equal(failed.status,'crashed');assert.equal(failed.crashReason,'free-errors');assert.equal(failed.correctTotal,52);
+    assert.equal(failed.status,'crashed');assert.equal(failed.crashReason,'free-errors');assert.equal(failed.correctTotal,56);
   } finally { f.sqlite.close(); }
 });
 
@@ -258,8 +262,8 @@ test('timely receipt beats a racing expiry read, while unattended timeout consum
     const racing = await f.call('run?id=' + flight.id); assert.equal(racing.latestResult.correct, true); assert.equal(racing.latestResult.timedOut, false); release(); assert.equal((await timely).correctTotal, 1);
     Date.now = realNow; block = false;
     const active = await f.call('next', { runId: flight.id }); f.sqlite.prepare('UPDATE runs SET deadline = ? WHERE id = ?').run(Date.now() - 1000, active.id);
-    const expired = await f.call('run?id=' + active.id); assert.equal(expired.status, 'ready'); assert.equal(expired.danger, 1); assert.equal(expired.latestResult.timedOut, true);
-    assert.equal((await f.call('run?id=' + active.id)).danger, 1);
+    const expired = await f.call('run?id=' + active.id); assert.equal(expired.status, 'ready'); assert.equal(expired.danger, 2); assert.equal(expired.stabilizationRequired,true); assert.equal(expired.latestResult.timedOut, true);
+    assert.equal((await f.call('run?id=' + active.id)).danger, 2);
   } finally { release(); Date.now = realNow; f.sqlite.close(); }
 });
 
@@ -461,11 +465,11 @@ test('Großer Mix is a supported free mode with reading time, frozen retries and
     const expert=await f.call('next',{runId:fresh.id});assert.equal(expert.question.difficulty,3);
     assert.notEqual(expert.question.familyId,armed.question.familyId);
     let falling=expert;
-    for(let i=0;i<5;i++){
+    for(let i=0;i<2;i++){
       falling=await wrong(f,falling);
-      if(i<4)falling=await f.call('next',{runId:fresh.id});
+      if(i<1)falling=await f.call('next',{runId:fresh.id});
     }
-    assert.equal(falling.status,'crashed');
+    assert.equal(falling.status,'crashed');assert.equal(falling.crashReason,'failed-stabilization');
     const history=await f.call('history');assert.equal(history.flights[0].mode,'explore');
   }finally{f.sqlite.close();}
 });
@@ -474,7 +478,7 @@ test('new free flights count five total errors across rescues and settle the fin
   const f=fixture();
   try{
     let run=await f.call('start',{mode:'mix'});
-    assert.equal(run.competitionVersion,3);assert.equal(run.errorLimit,5);assert.equal(run.errorCount,0);assert.equal(run.errorsRemaining,5);assert.equal(run.answeredCount,0);
+    assert.equal(run.competitionVersion,4);assert.equal(run.errorLimit,5);assert.equal(run.errorCount,0);assert.equal(run.errorsRemaining,5);assert.equal(run.answeredCount,0);assert.equal(run.stabilizationRequired,false);
     let mistakes=0,lastBody;
     for(let i=0;i<10;i++){
       const armed=await f.call('next',{runId:run.id}),full=q(f,armed);
@@ -489,11 +493,11 @@ test('new free flights count five total errors across rescues and settle the fin
       assert.equal(run.result.errorCount,mistakes);assert.equal(run.result.errorLimit,5);
       if(mistakes<5){
         assert.equal(run.status,'ready');assert.equal(run.recovering,i%2===1);
-        assert.equal(run.danger,i%2===1?(mistakes===4?2:1):0);
+        assert.equal(run.danger,i%2===1?2:0);assert.equal(run.stabilizationRequired,i%2===1);assert.equal(run.result.stabilizationRequired,i%2===1);
         if(i%2===0&&i>0)assert.equal(run.result.rescued,true,'a correct rescue clears instability but does not restore an error');
       }
     }
-    assert.equal(run.status,'crashed');assert.equal(run.crashReason,'free-errors');assert.equal(run.altitude,0);assert.ok(run.peakAltitude>0);
+    assert.equal(run.status,'crashed');assert.equal(run.crashReason,'free-errors');assert.equal(run.altitude,0);assert.ok(run.peakAltitude>0);assert.equal(run.stabilizationRequired,false);assert.equal(run.result.stabilizationRequired,false);
     assert.equal(run.correctTotal,5);assert.equal(run.result.survived,false);assert.equal(run.completed,false);assert.equal(run.question,null);assert.equal(run.deadline,null);
     assert.equal(f.sqlite.prepare('SELECT COUNT(*) AS n FROM answers WHERE run_id=?').get(run.id).n,10);
     const replay=await f.call('answer',lastBody);assert.deepEqual(replay.result,run.result);assert.equal(replay.errorCount,5);assert.equal(replay.resultCount,10);
@@ -501,20 +505,31 @@ test('new free flights count five total errors across rescues and settle the fin
     assert.equal((await f.call('answer',{...lastBody,questionIndex:10})).httpStatus,409);
     const history=await f.call('history');assert.equal(history.flights[0].errorCount,5);assert.equal(history.flights[0].errorLimit,5);assert.equal(history.flights[0].answeredCount,10);
     const fresh=await f.call('start',{mode:'mix'});assert.notEqual(fresh.id,run.id);assert.equal(fresh.errorCount,0);
+    let reserve=fresh;
+    for(let mistakes=1;mistakes<=4;mistakes++){
+      reserve=await wrong(f,await f.call('next',{runId:reserve.id}));
+      if(mistakes<4)reserve=await right(f,await f.call('next',{runId:reserve.id}));
+    }
+    assert.equal(reserve.errorCount,4);assert.equal(reserve.stabilizationRequired,true);
+    const lastRescue=await f.call('next',{runId:reserve.id});
+    reserve=await f.call('answer',post(lastRescue,null,{expired:true}));
+    assert.equal(reserve.errorCount,5);assert.equal(reserve.status,'crashed');assert.equal(reserve.crashReason,'free-errors','fifth-error quota takes priority over failed stabilization');
+    assert.equal(reserve.answeredCount,8);assert.equal(reserve.latestResult.timedOut,true);
   }finally{f.sqlite.close();}
 });
 
-test('all six free courses survive four errors, apply their reserve losses and crash on the fifth',async()=>{
+test('already started v3 free courses keep their five-error reserve without a mandatory rescue',async()=>{
   const f=fixture();
   try{
     for(const mode of ['mix','explore','common','rare','earlier','later']){
       let run=await f.call('start',{mode});
-      f.sqlite.prepare('UPDATE runs SET altitude=5000,peak_altitude=5000 WHERE id=?').run(run.id);
+      f.sqlite.prepare('UPDATE runs SET competition_version=3,altitude=5000,peak_altitude=5000 WHERE id=?').run(run.id);
       for(let mistakes=1;mistakes<=5;mistakes++){
         const armed=await f.call('next',{runId:run.id});
         run=await wrong(f,armed);
         assert.equal(run.errorCount,mistakes,mode);assert.equal(run.errorsRemaining,5-mistakes,mode);
         assert.equal(run.status,mistakes<5?'ready':'crashed',mode);
+        assert.equal(run.competitionVersion,3);assert.equal(run.stabilizationRequired,false);assert.equal(run.result.stabilizationRequired,false);
         assert.equal(run.result.altitudeLoss,mistakes<4?250:mistakes===4?400:3850,mode);
       }
       assert.equal(run.altitude,0,mode);assert.equal(run.peakAltitude,5000,mode);assert.equal(run.crashReason,'free-errors',mode);
@@ -523,18 +538,41 @@ test('all six free courses survive four errors, apply their reserve losses and c
   }finally{f.sqlite.close();}
 });
 
-test('free timeouts consume one error each and ground level does not end a flight before its fifth error',async()=>{
+test('a timeout during mandatory free stabilization crashes once and includes the final answer',async()=>{
   const f=fixture();
   try{
-    let run=await f.call('start',{mode:'mix'}),armed=await f.call('next',{runId:run.id});
+    let run=await start(f);run=await wrong(f,run);
+    assert.equal(run.status,'ready');assert.equal(run.altitude,0);assert.equal(run.errorCount,1);assert.equal(run.stabilizationRequired,true);
+    const armed=await f.call('next',{runId:run.id});assert.equal(armed.stabilizationRequired,true);
     f.sqlite.prepare('UPDATE runs SET deadline=? WHERE id=?').run(Date.now()-501,run.id);
-    run=await f.call('run?id='+run.id);assert.equal(run.errorCount,1);assert.equal(run.status,'ready');assert.equal(run.altitude,0);assert.equal(run.latestResult.timedOut,true);
-    const again=await f.call('run?id='+run.id);assert.equal(again.errorCount,1);assert.equal(again.answeredCount,1);
-    for(let mistakes=2;mistakes<=5;mistakes++){
-      armed=await f.call('next',{runId:run.id});
-      run=await f.call('answer',post(armed,null,{expired:true}));
-      assert.equal(run.errorCount,mistakes);assert.equal(run.status,mistakes<5?'ready':'crashed');assert.equal(run.altitude,0);
+    run=await f.call('run?id='+run.id);assert.equal(run.errorCount,2);assert.equal(run.status,'crashed');assert.equal(run.altitude,0);assert.equal(run.latestResult.timedOut,true);
+    assert.equal(run.crashReason,'failed-stabilization');assert.equal(run.resultCount,2);assert.equal(run.index,2);assert.equal(run.answeredCount,2);assert.equal(run.errorsRemaining,3);assert.equal(run.stabilizationRequired,false);
+    const again=await f.call('run?id='+run.id);assert.equal(again.errorCount,2);assert.equal(again.answeredCount,2);
+    assert.deepEqual((await f.call('answer',post(armed,run.latestResult.correctId))).latestResult,run.latestResult);
+  }finally{f.sqlite.close();}
+});
+
+test('all new free courses require one correct rescue after an error; a second error crashes once',async()=>{
+  const f=fixture();
+  try{
+    for(const mode of ['mix','explore','common','rare','earlier','later']){
+      let run=await f.call('start',{mode});
+      f.sqlite.prepare('UPDATE runs SET altitude=5000,peak_altitude=5000 WHERE id=?').run(run.id);
+      const first=await f.call('next',{runId:run.id});run=await wrong(f,first);
+      assert.equal(run.competitionVersion,4);assert.equal(run.status,'ready');assert.equal(run.errorCount,1);assert.equal(run.errorsRemaining,4);
+      assert.equal(run.altitude,4750);assert.equal(run.danger,2);assert.equal(run.stabilizationRequired,true);assert.equal(run.result.stabilizationRequired,true);
+      const rescue=await f.call('next',{runId:run.id}),full=q(f,rescue);
+      assert.equal(rescue.stabilizationRequired,true);
+      const bad=full.options.find(o=>o.id!==full.correctId).id;
+      const [failed,lateCorrection]=await Promise.all([f.call('answer',post(rescue,bad)),f.call('answer',post(rescue,full.correctId))]);
+      assert.deepEqual(failed.result,lateCorrection.result);assert.equal(failed.result.correct,false);
+      assert.equal(failed.status,'crashed');assert.equal(failed.crashReason,'failed-stabilization');assert.equal(failed.result.crashReason,'failed-stabilization');
+      assert.equal(failed.altitude,0);assert.equal(failed.peakAltitude,5000);assert.equal(failed.errorCount,2);assert.equal(failed.errorsRemaining,3);
+      assert.equal(failed.index,2);assert.equal(failed.answeredCount,2);assert.equal(failed.resultCount,2);assert.equal(failed.danger,3);assert.equal(failed.stabilizationRequired,false);
+      assert.equal((await f.call('next',{runId:run.id})).status,'crashed');
+      assert.equal(f.sqlite.prepare('SELECT COUNT(*) AS n FROM answers WHERE run_id=?').get(run.id).n,2);
+      const archive=(await f.call('history')).flights.find(item=>item.id===run.id);
+      assert.equal(archive.stabilizationRequired,false);assert.equal(archive.crashReason,'failed-stabilization');assert.equal(archive.answeredCount,2);
     }
-    assert.equal(run.crashReason,'free-errors');assert.equal(run.resultCount,5);assert.equal(run.index,5);
   }finally{f.sqlite.close();}
 });
