@@ -394,3 +394,34 @@ execute('instructions()');
 assert.match(query('#main').innerHTML,/Großen Mix/);
 assert.match(query('#main').innerHTML,/Quellfakten sind ebenfalls keine fertigen Quizfragen/);
 assert.match(query('#main').innerHTML,/auch beim Wechsel zwischen Mix und Großem Mix ausgelassen/);
+
+// Five total errors apply only to new FREE flights; correct answers stabilise,
+// but keep the cumulative count. The day competition keeps its full ten slots.
+setRun({competitionVersion:3,errorLimit:5,errorCount:2,errorsRemaining:3,danger:1,recovering:true,index:4,answeredCount:4});
+assert.match(query('#main').innerHTML,/FEHLER 2 \/ 5/);
+assert.match(query('#main').innerHTML,/Noch 3 Fehler bis zum Absturz/);
+assert.ok(!query('#main').innerHTML.includes('Die nächste Antwort muss stimmen'));
+scenes[0].calls.length=0;
+handler=()=>response({index:5,answeredCount:5,errorLimit:5,errorCount:2,errorsRemaining:3,danger:0,recovering:false,result:{...result,rescued:true},latestResult:{...result,rescued:true}});
+await execute("submitChoice('a')");
+assert.equal(execute('screen'),'feedback');
+assert.equal(execute('run.errorCount'),2);
+assert.match(query('#main').innerHTML,/FEHLER 2 \/ 5/);
+assert.ok(scenes[0].calls.some(call=>call[0]==='recover'));
+setRun({competitionVersion:3,errorLimit:5,errorCount:4,errorsRemaining:1,danger:2,recovering:true,index:7,answeredCount:7,altitude:400,peakAltitude:1400});
+assert.match(query('#main').innerHTML,/Noch ein Fehler bis zum Absturz/);
+handler=()=>response({status:'crashed',index:8,answeredCount:8,resultCount:8,errorLimit:5,errorCount:5,errorsRemaining:0,danger:3,altitude:0,peakAltitude:1400,crashReason:'free-errors',result:{...result,correct:false},latestResult:{...result,correct:false}});
+scenes[0].calls.length=0;
+await execute("submitChoice('b')");
+assert.equal(execute('screen'),'results');
+assert.match(query('#main').innerHTML,/Fünf Fehler insgesamt nach 8 Fragen/);
+assert.match(query('#main').innerHTML,/5 FEHLER · FLUG BEENDET/);
+assert.equal(scenes[0].calls.filter(call=>call[0]==='crash').length,1);
+setRun({kind:'daily',mode:'daily',competitionVersion:3,index:7,errorLimit:null,errorCount:6,errorsRemaining:null});
+assert.ok(!query('#main').innerHTML.includes('error-reserve-badge'),'daily has no new five-error quota');
+assert.match(query('#hud-condition').textContent,/7 \/ 10 ERLEDIGT/);
+execute('instructions()');
+const dailyHelp=query('#main').innerHTML.split('<h2>Der Tagesflug.</h2>')[1].split('</article>')[0];
+assert.match(dailyHelp,/Alle zehn Fragen werden gespielt/);
+assert.ok(!dailyHelp.includes('fünf'));
+assert.match(query('#main').innerHTML,/beim fünften Fehler stürzt die Maschine ab/);

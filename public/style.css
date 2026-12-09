@@ -765,3 +765,10 @@ body[data-screen="feedback"] #hud-condition{position:absolute;width:1px;height:1
 /* Keep bank totals legible against both day and night skies. */
 .updated-home .catalog-note{padding:12px 14px;background:#0b2238ed;border:1px solid #476f83;box-shadow:2px 2px 0 #020d1966;color:#c2dbe3}
 .updated-home .bank-total{font-size:14px;color:#c6dce5}
+
+/* The error reserve remains readable while the aircraft moves in the sky. */
+.error-reserve-badge{display:inline-flex;align-items:center;vertical-align:middle;white-space:nowrap;margin:0 0 8px 8px;padding:3px 7px;border:1px solid #9c9168;border-left:3px solid var(--gold);background:#263440;color:#f5e5ad;font-family:'IBM Plex Mono',monospace;font-size:14px;line-height:1.35;letter-spacing:0}
+.error-reserve-badge[data-remaining="1"],.error-reserve-badge[data-remaining="0"]{color:#ffd2dd;background:#3a253c;border-color:#c5869b;border-left-color:var(--coral)}
+.learning-kicker .error-reserve-badge{margin-bottom:0}
+.maneuver-reserve{color:var(--gold);font-size:14px;line-height:1.6}
+.flight-game.recovering .recovery-banner{border-left-width:4px;box-shadow:0 0 18px #f5db8318}

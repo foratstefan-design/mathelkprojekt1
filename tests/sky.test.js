@@ -308,3 +308,59 @@ test('Mix crash background descends through its zones and reduced motion settles
     assert.equal(h.frames.size,0);
   }finally{scene.destroy();h.restore();}
 });
+
+test('warning effects persist in the compact sky band and a recovery replaces them with a calm mint trail',options,async()=>{
+  const h=skyHarness({width:390,height:650}),scene=new FlightScene(h.canvas);
+  try{
+    scene.setQuestionLayout({centerY:96,size:80});ready(scene,2000);scene.setDanger(2);
+    scene.g.commands.length=0;scene._render(.3,0);
+    const warning=scene.g.commands.filter(command=>['#e7b65f','#8a91a0','#bac2c1'].includes(command.color));
+    assert.ok(warning.length>=10,'warning has visible smoke and warm local cues');
+    assert.ok(warning.every(command=>command.points.every(point=>cssY(scene,point[1])<146)),'warning effects remain above question controls');
+    const firstWarning=JSON.stringify(scene.g.commands.filter(command=>command.color==='#8a91a0'));scene.g.commands.length=0;scene._render(.7,0);
+    assert.notEqual(JSON.stringify(scene.g.commands.filter(command=>command.color==='#8a91a0')),firstWarning,'smoke continues moving while stabilisation is needed');
+    const recovery=scene.recover();h.advance(350);
+    assert.equal(scene.danger,0);assert.ok(scene.recoveryFxUntil>scene.time);
+    assert.ok(scene.g.commands.some(command=>command.color==='#9fe9d2'),'recovering has a mint aura');
+    assert.ok(scene.g.commands.some(command=>command.color==='#a1ecd7'),'recovering has a calm mint trail');
+    assert.ok(!scene.g.commands.some(command=>command.color==='#e7b65f'),'amber warning clears when rescued');
+    h.advance(1050);await recovery;
+    for(let i=0;i<140;i++)h.advance(16);assert.ok(scene.recoveryFxUntil<=scene.time);
+    scene.g.commands.length=0;scene._render(scene.time,0);
+    assert.ok(!scene.g.commands.some(command=>command.color==='#9fe9d2'),'recovery aura fades after the maneuver');
+  }finally{scene.destroy();h.restore();}
+});
+
+test('crash has smoke, sparks and air streaks before one impact and duplicate calls share the original fall',options,async()=>{
+  const h=skyHarness(),scene=new FlightScene(h.canvas);
+  try{
+    ready(scene,6000);const fall=scene.crash(),action=scene.action;
+    h.advance(700);const progress=scene.crashP;
+    assert.equal(scene.crash(),fall);assert.equal(scene.action,action);assert.equal(scene.crashP,progress);
+    assert.ok(scene.g.commands.some(command=>command.color==='#758392'),'thick pixel smoke appears');
+    assert.ok(scene.g.commands.some(command=>command.color==='#f3c27b'),'small warm sparks appear');
+    assert.ok(scene.g.commands.some(command=>command.color==='#b4d2dc'),'air streaks show the falling speed');
+    h.advance(1500);assert.ok(scene.crashP>.83);
+    assert.ok(scene.g.commands.some(command=>command.color==='#d7c6a9'),'ground-contact dust ring appears');
+    assert.ok(scene.g.commands.some(command=>command.color==='#e5c9aa'),'impact puffs remain visible');
+    h.advance(400);await fall;const end=scene.crashP;await scene.crash();assert.equal(scene.crashP,end,'completed crash cannot restart');
+  }finally{scene.destroy();h.restore();}
+});
+
+test('flight particles stay bounded and new effect state clears on reset, motion reduction and destroy',options,async()=>{
+  const h=skyHarness(),scene=new FlightScene(h.canvas);
+  try{
+    ready(scene);const list=scene.particles;
+    for(let i=0;i<30;i++)scene.boost();
+    assert.equal(scene.particles.length,96);assert.equal(scene.particles,list);
+    const recovery=scene.recover();h.advance(200);assert.ok(scene.recoveryFxUntil>0);
+    h.changeMotion(true);await recovery;
+    assert.equal(scene.recoveryFxUntil,0);assert.equal(scene.particles.length,0);assert.equal(h.frames.size,0);
+    scene.setDanger(2);scene.g.commands.length=0;scene._effects(0,0,scene._planePose(0));const fixed=JSON.stringify(scene.g.commands);
+    scene.g.commands.length=0;scene._effects(0,100,scene._planePose(100));assert.equal(JSON.stringify(scene.g.commands),fixed,'reduced warning effects stay fixed');
+    assert.ok(!scene.g.commands.some(command=>command.color==='#e7b65f'),'reduced warning has no moving engine flecks');
+    scene.reset();assert.equal(scene.recoveryFxUntil,0);assert.equal(scene.particles.length,0);
+    h.changeMotion(false);ready(scene);const next=scene.recover();h.advance(200);scene.destroy();await next;
+    assert.equal(scene.recoveryFxUntil,0);assert.equal(scene.particles.length,0);assert.equal(h.frames.size,0);
+  }finally{if(!scene.dead)scene.destroy();h.restore();}
+});
