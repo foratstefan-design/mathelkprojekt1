@@ -130,12 +130,10 @@ assert.match(query('#daily-mode-note').textContent,/BEREITS FESTGELEGT: MEHR/);
 assert.match(query('#daily-mode-note').textContent,/Diese Runde bleibt für alle gleich/);
 assert.match(query('#daily-mode-note').textContent,/Neue Tagesrunden werden gemischt/);
 execute('instructions()');
-assert.match(query('#main').innerHTML,/verständliche Schulfragen mit Kultur- und Alltagswissen/);
+assert.match(query('#main').innerHTML,/Fragen aus Schule, Kultur und Alltag/);
 assert.ok(!query('#main').innerHTML.includes('Der Modus wechselt täglich'));
 assert.equal(execute("modeInfo('mix').label"),'Mix','free course labels are unchanged');
-assert.match(query('#main').innerHTML,/genau 3 leichte, 4 mittelschwere und 3 schwere Fragen in dieser Reihenfolge/);
-assert.match(query('#main').innerHTML,/eigenständig formulierten Schul- und Wissensfragen/);
-for(const topic of ['Literatur','Musik','Religionen und Weltanschauungen','Kunst','Sport','Alltagswissenschaft'])assert.ok(query('#main').innerHTML.includes(topic));
+assert.match(query('#main').innerHTML,/zuerst 3 leichte, dann 4 mittelschwere und zum Schluss 3 schwere Fragen/);
 assert.ok(!query('#main').innerHTML.includes('acht Einstiegsfragen'));
 
 // Stored days report their own plan; new daily badges show each actual tier.
@@ -262,13 +260,15 @@ assert.match(query('#history-content').innerHTML,/FRÜHERE TAGESRUNDE/);
 assert.match(query('#history-content').innerHTML,/25\.11\.2026/);
 assert.ok(!query('#history-content').innerHTML.includes('1.1.1970'),'archived partial flights use their actual start date');
 
-// Catalog counts are supplied by the API, including the individual remaining free stock.
-execute("screen='home';version++;");
-handler=()=>({questions:3210,families:2345,remainingFreeFamilies:1234});
-await execute('loadCatalog(version)');
-assert.match(query('#catalog-note').innerHTML,/2\.345 verschiedene Fragen/);
-assert.match(query('#catalog-note').innerHTML,/3\.210 Aufgabenvarianten/);
-assert.match(query('#catalog-note').innerHTML,/1\.234 ungesehene Fragenfamilien/);
+// The public station omits internal catalog counts and the extra catalog request.
+calls.length=0;
+handler=()=>({date:'2026-12-12',mode:'mix',questionCount:10,available:true,attempt:null});
+for(const mode of ['mix','explore','common']){
+  execute('selectedMode='+JSON.stringify(mode)+';home();');
+  assert.ok(!query('#main').innerHTML.includes('catalog-note'));
+  assert.ok(!query('#main').innerHTML.includes('Gesamtbestand'));
+}
+assert.equal(calls.filter(call=>call.path.includes('/api/catalog')).length,0);
 
 // Real action promises, rather than a guessed timeout, gate the learning card
 // and crash results. No future question is armed during a visible maneuver.
@@ -366,23 +366,11 @@ assert.match(query('#main').innerHTML,/\+24 s Lesezeit/);
 assert.equal(execute('run.timeLimitMs'),46000);
 setRun({readingBonusMs:0});
 assert.ok(!query('#main').innerHTML.includes('reading-time-note'));
-execute("screen='home';version++;selectedMode='mix';");
-handler=()=>({questions:12000,families:10000,remainingFreeFamilies:9000,mixQuestions:300,mixFamilies:300,remainingMixFamilies:280,fullBankQuestions:9500,fullBankFamilies:9000,remainingFullBankFamilies:8500});
-await execute('loadCatalog(version)');
-assert.match(query('#catalog-note').innerHTML,/300 Schul- und Wissensfragen im Mix/);
-assert.match(query('#catalog-note').innerHTML,/280 ungesehene Mix-Fragen/);
-assert.match(query('#catalog-note').innerHTML,/Gesamtbestand: 10\.000 unterschiedliche Fragen/);
-execute("selectedMode='common';renderCatalog(catalogData)");
-assert.match(query('#catalog-note').innerHTML,/10\.000 verschiedene Fragen/);
 execute('instructions()');
 assert.match(query('#main').innerHTML,/bis zu 35 Sekunden zusätzliche Lesezeit/);
 assert.match(query('#main').innerHTML,/höchstens 60 Sekunden/);
 
-// The large original bank has an explicit, optional entry point and clear counts.
-execute("selectedMode='explore';renderCatalog(catalogData)");
-assert.match(query('#catalog-note').innerHTML,/9\.000 verschiedene Fragen im Großen Mix/);
-assert.match(query('#catalog-note').innerHTML,/8\.500 ungesehene Fragen im Großen Mix/);
-assert.match(query('#catalog-note').innerHTML,/10\.000 unterschiedliche Fragen/);
+// The optional large Mix remains available without publishing its inventory.
 assert.equal(execute("modeInfo('explore').label"),'Großer Mix');
 for(const [altitude,difficulty,label] of [[2999,1,'LEICHT'],[3000,2,'MITTEL'],[6000,3,'SCHWER']]){
   setRun({mode:'explore',altitude,question:{...q,difficulty}});
@@ -392,7 +380,9 @@ for(const [altitude,difficulty,label] of [[2999,1,'LEICHT'],[3000,2,'MITTEL'],[6
 }
 execute('instructions()');
 assert.match(query('#main').innerHTML,/Großen Mix/);
-assert.match(query('#main').innerHTML,/Quellfakten sind ebenfalls keine fertigen Quizfragen/);
+assert.ok(!query('#main').innerHTML.includes('Quellfakten'));
+assert.ok(!query('#main').innerHTML.includes('Fragefamilie'));
+assert.ok(!query('#main').innerHTML.includes('Gesamtbestand'));
 assert.match(query('#main').innerHTML,/auch beim Wechsel zwischen Mix und Großem Mix ausgelassen/);
 
 // Five total errors apply only to new FREE flights; correct answers stabilise,
