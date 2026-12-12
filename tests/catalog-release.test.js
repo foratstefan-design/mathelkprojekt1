@@ -159,7 +159,7 @@ test('background installation returns immediately and resumes in bounded steps',
   let unblock,entered;const gate=new Promise(resolve=>{unblock=resolve;}),started=new Promise(resolve=>{entered=resolve;});
   let block=true;
   const slow={...db,batch:async statements=>{if(block){entered();await gate;block=false;}return db.batch(statements);}};
-  const maintain=createCatalogReleaseMaintainer(small,{maxBatches:1});
+  const maintain=createCatalogReleaseMaintainer(small,{maxBatches:1,minIntervalMs:0});
   const context={waitUntil:promise=>tasks.push(promise)};
   try{
     await maintain(binding,slow,context);
@@ -185,4 +185,31 @@ test('a changed installation plan cannot reuse a cursor from another chunk layou
     assert.equal((await installCatalogRelease(db,other)).completed,true);
     assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM question_fact_families WHERE fact_key LIKE 'school:layout-%'").get().n,2);
   }finally{sqlite.close();}
+});
+
+
+test('a persistent import lease throttles separate workers without losing the resume position',async()=>{
+  const {sqlite,db}=fixture(),realNow=Date.now;
+  const small={id:'shared-lease-release',batches:[1,2].map(n=>({table:'question_fact_families',rows:[{fact_key:'school:lease-'+n,family_id:'school:lease-'+n}]}))};
+  let clock=10000;Date.now=()=>clock;
+  try{
+    const first=await installCatalogRelease(db,small,{maxBatches:1,minIntervalMs:1000});
+    assert.equal(first.nextBatch,1);assert.equal(first.retryAt,11000);
+    const waiting=await installCatalogRelease(db,small,{maxBatches:1,minIntervalMs:1000});
+    assert.equal(waiting.throttled,true);assert.equal(waiting.batches,0);
+    assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM question_fact_families WHERE fact_key LIKE 'school:lease-%'").get().n,1);
+    clock=11001;
+    const resumed=await installCatalogRelease(db,small,{maxBatches:1,minIntervalMs:1000});
+    assert.equal(resumed.completed,true);assert.equal(resumed.nextBatch,2);
+  }finally{Date.now=realNow;sqlite.close();}
+});
+
+test('two workers at the same timestamp cannot both acquire the installation lease',async()=>{
+  const {sqlite,db}=fixture(),realNow=Date.now;Date.now=()=>20000;
+  const small={id:'racing-lease-release',batches:[1,2].map(n=>({table:'question_fact_families',rows:[{fact_key:'school:race-lease-'+n,family_id:'school:race-lease-'+n}]}))};
+  try{
+    const results=await Promise.all([installCatalogRelease(db,small,{maxBatches:1,minIntervalMs:1000}),installCatalogRelease(db,small,{maxBatches:1,minIntervalMs:1000})]);
+    assert.deepEqual(results.map(r=>r.batches).sort(),[0,1]);
+    assert.equal(results.filter(r=>r.throttled).length,1);
+  }finally{Date.now=realNow;sqlite.close();}
 });
