@@ -692,3 +692,24 @@ test('a free claim atomically rejects an alias exposed after selection and befor
     assert.equal(f.sqlite.prepare('SELECT COUNT(*) AS n FROM seen_questions WHERE run_id=?').get(run.id).n,0);
   }finally{f.sqlite.close();}
 });
+
+
+test('school Mix rotates exercise models before reusing a model, without inventing exhaustion',async()=>{
+  const f=fixture({freeFamilies:5,dailyFamilies:0});
+  try{
+    f.sqlite.prepare("UPDATE question_catalog SET enabled=0 WHERE type<>'general'").run();
+    f.sqlite.prepare("UPDATE question_catalog SET category='Mathematik',difficulty=1,content_json=json_set(content_json,'$.category','Mathematik','$.difficulty',1,'$.basis','school','$.provenance.templateKey','model-a') WHERE pool='free' AND type='general'").run();
+    const run=f.run('exercise-model-rotation','mix');
+    const first=await f.catalog.claimFree(run,1);
+    const alternative=f.sqlite.prepare("SELECT family_id FROM question_catalog WHERE pool='free' AND type='general' AND family_id<>? ORDER BY family_id LIMIT 1").get(first.familyId).family_id;
+    f.sqlite.prepare("UPDATE question_catalog SET content_json=json_set(content_json,'$.provenance.templateKey','model-b') WHERE family_id=?").run(alternative);
+    f.sqlite.prepare('UPDATE runs SET question_index=1 WHERE id=?').run(run.id);
+    const second=await f.catalog.claimFree(f.sqlite.prepare('SELECT * FROM runs WHERE id=?').get(run.id),1);
+    assert.equal(second.familyId,alternative,'a fresh model wins even when the subject cooldown must relax');
+    f.sqlite.prepare('UPDATE runs SET question_index=2 WHERE id=?').run(run.id);
+    const third=await f.catalog.claimFree(f.sqlite.prepare('SELECT * FROM runs WHERE id=?').get(run.id),1);
+    assert.ok(third,'seen models are allowed again when all unexposed exercises use those models');
+    assert.equal(third.difficulty,1);
+    assert.ok(![first.familyId,second.familyId].includes(third.familyId));
+  }finally{f.sqlite.close();}
+});

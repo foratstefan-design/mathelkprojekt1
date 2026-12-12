@@ -1,5 +1,8 @@
 import { readFile, writeFile, mkdir, readdir, rm, cp } from 'node:fs/promises';
 import { resolve, dirname, relative, extname } from 'node:path';
+import { gzipSync } from 'node:zlib';
+import { createHash } from 'node:crypto';
+import {readCatalogBatches} from '../lib/catalog-data.js';
 
 // Scope each small ESM module before concatenating: no bundler dependency needed.
 const root = resolve(import.meta.dirname, '..');
@@ -27,12 +30,21 @@ async function bundle(path) {
 const apiSource = await bundle(resolve(root, 'lib/api.js'));
 const catalogImportSource = await bundle(resolve(root, 'lib/catalog-import.js'));
 const releaseSource = await bundle(resolve(root, 'lib/catalog-release.js'));
-// A small trusted content release is embedded server-side and installed once
-// in the existing D1 database. No client can supply rows to this path.
-const catalogLines=(await readFile(resolve(root,'content/catalog-import.jsonl'),'utf8')).trim().split('\n').map(JSON.parse);
+// Trusted editorial data stays server-side. Coalesce only validated-size import
+// chunks, then gzip each separately: startup never parses the entire large bank.
+const catalogLines=await readCatalogBatches();
 const schoolBatches=catalogLines.map(batch=>({...batch,rows:batch.rows.filter(row=>batch.table==='question_fact_families'?(row.fact_key?.startsWith('school:')||row.fact_key?.startsWith('curated:')):batch.table==='question_catalog'?(row.id?.startsWith('school-')||row.id?.startsWith('curated-')):batch.table==='question_family_aliases'?(row.family_id?.startsWith('school:')||row.family_id?.startsWith('curated:')):batch.table==='question_catalog_meta')})).filter(batch=>batch.rows.length);
 const schoolVersion=schoolBatches.find(batch=>batch.table==='question_catalog_meta')?.rows.find(row=>row.key==='version')?.value;
-const catalogRelease={id:schoolVersion,batches:schoolBatches};
+const installBatches=[];let current=null,currentBytes=0;
+for(const batch of schoolBatches)for(const row of batch.rows){
+  const rowBytes=Buffer.byteLength(JSON.stringify(row))+1;
+  if(!current||current.table!==batch.table||current.rows.length>=100||currentBytes+rowBytes>400000){
+    current={table:batch.table,rows:[]};installBatches.push(current);currentBytes=64;
+  }
+  current.rows.push(row);currentBytes+=rowBytes;
+}
+const planHash=createHash('sha256');for(const batch of installBatches)planHash.update(JSON.stringify(batch));
+const catalogRelease={id:schoolVersion,planId:planHash.digest('hex'),compressedBatches:installBatches.map(batch=>gzipSync(JSON.stringify(batch),{level:9}).toString('base64'))};
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.ico': 'image/x-icon', '.json': 'application/json' };
 const assets = {};
 async function collect(directory) {
@@ -47,9 +59,9 @@ if (!assets['/index.html']) throw new Error('public/index.html is missing');
 const worker = apiSource + catalogImportSource + releaseSource + `
 const embeddedAssets = ${JSON.stringify(assets)};
 const embeddedCatalogRelease = ${JSON.stringify(catalogRelease)};
-const installingCatalog = new WeakMap();
+const maintainCatalog=createCatalogReleaseMaintainer(embeddedCatalogRelease);
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, context) {
     const url = new URL(request.url);
     if (url.pathname === '/api/admin/catalog/import') {
       const importer = createCatalogImport({ batch: entries => env.DB.batch(entries.map(({sql,params}) => env.DB.prepare(sql).bind(...params))) }, { token: env.CATALOG_IMPORT_TOKEN });
@@ -63,10 +75,8 @@ export default {
         run: async (sql, params) => env.DB.prepare(sql).bind(...params).run(),
         batch: entries => env.DB.batch(entries.map(({sql,params})=>env.DB.prepare(sql).bind(...params)))
       };
-      if (request.method !== 'OPTIONS' && embeddedCatalogRelease.id && embeddedCatalogRelease.batches.some(batch=>batch.table==='question_catalog')) {
-        let pending=installingCatalog.get(env.DB);
-        if(!pending){pending=installCatalogRelease(db,embeddedCatalogRelease);installingCatalog.set(env.DB,pending);pending.catch(()=>installingCatalog.delete(env.DB));}
-        await pending;
+      if (request.method !== 'OPTIONS' && embeddedCatalogRelease.id && embeddedCatalogRelease.compressedBatches.length) {
+        await maintainCatalog(env.DB,db,context);
       }
       const api = createAPI(db);
       return api(request);
@@ -80,6 +90,8 @@ export default {
   }
 };
 `;
+const compressedWorkerBytes=gzipSync(worker).byteLength;
+if(compressedWorkerBytes>=10*1024*1024)throw new Error('The compressed Worker exceeds the 10 MiB deployment budget.');
 await writeFile(resolve(output, 'server/index.js'), worker);
 // Portable builds do not need a hosting account. Include Sites identity only
 // when the owner explicitly configures their own project in this checkout.
@@ -92,4 +104,4 @@ if (hosting) {
 }
 await cp(resolve(root, 'drizzle'), resolve(output, 'drizzle'), { recursive: true });
 await cp(resolve(root, 'drizzle'), resolve(output, 'server/drizzle'), { recursive: true });
-console.log(`Built Höhenflug Worker with ${Object.keys(assets).length} assets (${Math.round(Buffer.byteLength(worker) / 1024)} KB). Include drizzle/ at the archive root.`);
+console.log(`Built Höhenflug Worker with ${Object.keys(assets).length} assets (${Math.round(Buffer.byteLength(worker)/1024)} KB, gzip ${Math.round(compressedWorkerBytes/1024)} KB) and ${installBatches.length} resumable catalog chunks. Include drizzle/ at the archive root.`);

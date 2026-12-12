@@ -1,4 +1,5 @@
 import test,{after} from 'node:test';
+import {readCatalogBatches} from '../lib/catalog-data.js';
 import {loadLocalCatalog} from '../lib/local-catalog-seed.js';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
@@ -41,7 +42,7 @@ test('every imported solution and comparison value traces to its canonical sourc
     const result=gradeChoice(q,q.correctId);assert.equal(result.correct,true);assert.equal(result.options.filter(o=>o.id===q.correctId).length,1);
     if(['school','curated'].includes(q.basis)){
       const authored=school.get(q.id);assert.deepEqual(q,authored);
-      assert.equal(q.provenance.kind,q.basis==='school'?'original-school-question':'original-curated-question');assert.ok(q.source.url.startsWith('https://'));assert.ok(q.explanation.length>=40);
+      assert.equal(q.provenance.kind,q.provenance.templateKey?'original-school-exercise':q.basis==='school'?'original-school-question':'original-curated-question');assert.ok(q.source.url.startsWith('https://'));assert.ok(q.explanation.length>=40);
     }else if(q.type==='general'){
       const f=facts.get(q.factKeys[0]);assert.equal(q.correctId,'choice-'+f.objectId);assert.equal(result.correctLabel,f.objectLabel);
     }else{
@@ -124,8 +125,9 @@ test('real daily selections stay new across days and remain disjoint from every 
   assert.equal(seen.size,80);
 });
 test('catalog data batches are bounded and schema blocks regrouped facts and split pools',async()=>{
-  const data=await readFile(new URL('../content/catalog-import.jsonl',import.meta.url),'utf8');
-  const chunks=data.trim().split('\n');assert.ok(chunks.every(s=>Buffer.byteLength(s)<400000&&JSON.parse(s).rows.length<=50));
+  const chunks=await readCatalogBatches();assert.ok(chunks.every(batch=>Buffer.byteLength(JSON.stringify(batch))<400000&&batch.rows.length<=50));
+  const manifest=JSON.parse(await readFile(new URL('../content/catalog-manifest.json',import.meta.url),'utf8'));
+  assert.ok(manifest.parts.every(part=>part.bytes<=4*1024*1024));
   const row=db.prepare('SELECT * FROM question_catalog LIMIT 1').get();
   assert.throws(()=>db.prepare('UPDATE question_fact_families SET family_id=? WHERE family_id=?').run('regrouped',row.family_id));
   assert.throws(()=>db.prepare('UPDATE question_catalog SET pool=? WHERE id=?').run(row.pool==='free'?'daily':'free',row.id));

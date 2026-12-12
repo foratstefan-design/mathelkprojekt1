@@ -90,7 +90,7 @@ test('a reused API observes new profiles and imported catalog versions on each r
 test('a parallel reservation of the last available family is recovered instead of ending the flight', async () => {
   let claimed = false, runId;
   const f = fixture({ afterRead(sql) {
-    if (!claimed && sql.startsWith('SELECT c.category FROM seen_questions')) {
+    if (!claimed && sql.startsWith('SELECT c.category,') && sql.includes('FROM seen_questions')) {
       claimed = true;
       const last = f.sqlite.prepare('SELECT id,family_id FROM question_catalog WHERE enabled=1').get();
       f.sqlite.prepare('INSERT INTO seen_questions(device,family_id,question_id,first_seen_at,run_id,position) VALUES(?,?,?,?,?,0)').run(f.device,last.family_id,last.id,Date.now(),runId);

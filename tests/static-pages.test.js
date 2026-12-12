@@ -21,7 +21,7 @@ test('Pages build loads assets below the repository path and keeps game answers 
     assert.equal(await readFile(join(directory,'runtime-config.js'),'utf8'),'// Public API origin; contains no credentials.\nexport const API_ORIGIN = "https://hoehenflug.courteousclay.chatgpt.site";\n');
     assert.equal(await readFile(join(directory,'.nojekyll'),'utf8'),'');
     const files=await readdir(directory);
-    for(const privateFile of ['content','lib','server','catalog-import.jsonl','hoehenflug.sqlite','.env','.openai'])assert.ok(!files.includes(privateFile));
+    for(const privateFile of ['content','lib','server','catalog-import.jsonl','catalog-manifest.json','catalog-parts','hoehenflug.sqlite','.env','.openai'])assert.ok(!files.includes(privateFile));
     await buildStatic({apiOrigin:'',output:directory});
     assert.match(await readFile(join(directory,'runtime-config.js'),'utf8'),/API_ORIGIN = ""/);
   }finally{await rm(directory,{recursive:true,force:true});}

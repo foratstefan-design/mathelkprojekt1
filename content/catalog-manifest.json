@@ -1,0 +1,95 @@
+{
+  "format": "hoehenflug-catalog-shards-v1",
+  "parts": [
+    {
+      "path": "catalog-parts/000.jsonl",
+      "bytes": 4188965,
+      "sha256": "490f87a597b1912539af6969098e8cc547a33fe340b1f6d55f13dbea50a88ef3"
+    },
+    {
+      "path": "catalog-parts/001.jsonl",
+      "bytes": 4146257,
+      "sha256": "d60014ba7cf5b1c337f7e6676357f39e93ddce7be1cf97746e350eb7f3bbd052"
+    },
+    {
+      "path": "catalog-parts/002.jsonl",
+      "bytes": 4134681,
+      "sha256": "353d735d00d7aa2e8a0209cd77456902c3b6e4244952a3fa9df8600dff011339"
+    },
+    {
+      "path": "catalog-parts/003.jsonl",
+      "bytes": 4040140,
+      "sha256": "19ca26c36dfabe600ce4b0b4f2a0d40c4a430b27e16a676a756ad231f3f1b967"
+    },
+    {
+      "path": "catalog-parts/004.jsonl",
+      "bytes": 4032894,
+      "sha256": "648198691b01b833bf7ab84affdffb0ca7ba9c09c14c3031ce5978b79e29df7b"
+    },
+    {
+      "path": "catalog-parts/005.jsonl",
+      "bytes": 4136705,
+      "sha256": "a28963e098ee1f42e1f54a4386a1677c8a788b83ba6740d0f9a80e17e4a18c57"
+    },
+    {
+      "path": "catalog-parts/006.jsonl",
+      "bytes": 4128569,
+      "sha256": "a521f77a3a660d42c775c74703f5a301cc96d900b2a5cb2fb3cf773f23c9f40c"
+    },
+    {
+      "path": "catalog-parts/007.jsonl",
+      "bytes": 4154867,
+      "sha256": "a284efec0c0473ac280c2ce416a21acf400a2a5434bdab3f2a93fca517d69600"
+    },
+    {
+      "path": "catalog-parts/008.jsonl",
+      "bytes": 4100493,
+      "sha256": "207630659b68febe913dfff7a5a4304f829579204a33b0f2f1b861d5837f5721"
+    },
+    {
+      "path": "catalog-parts/009.jsonl",
+      "bytes": 4151391,
+      "sha256": "847aa18148278c98c40d84a96ca2059090c6163919c098e53dc0f2dbf0573743"
+    },
+    {
+      "path": "catalog-parts/010.jsonl",
+      "bytes": 4128292,
+      "sha256": "4a6eb229dc2ca1785eb1469173f65075b19ac216842b20dda89814262e501628"
+    },
+    {
+      "path": "catalog-parts/011.jsonl",
+      "bytes": 4177414,
+      "sha256": "458f9604a0d8eb27f1a2a8c8c8abd31ef51efcb08e105b7db7cc82ae75aabe53"
+    },
+    {
+      "path": "catalog-parts/012.jsonl",
+      "bytes": 4135670,
+      "sha256": "e49a1581dc2c1b39f8793b1d706fe570a53b9759e543adfde283a3369229385c"
+    },
+    {
+      "path": "catalog-parts/013.jsonl",
+      "bytes": 4139704,
+      "sha256": "391ab87386e237b6c38b6ae1bebb3b8baac90c20b90ed68e35b435db0a834ef1"
+    },
+    {
+      "path": "catalog-parts/014.jsonl",
+      "bytes": 4120380,
+      "sha256": "b5795bd9a8e753e806011840c1ed8b43dad073c5073736753da98a93e2228497"
+    },
+    {
+      "path": "catalog-parts/015.jsonl",
+      "bytes": 4123553,
+      "sha256": "f2b8b7940ee386dddfb6b324e8dab5397f71fc19957e63e4290bcf9c7b4cdd86"
+    },
+    {
+      "path": "catalog-parts/016.jsonl",
+      "bytes": 4160772,
+      "sha256": "a5434050ff67a89b547c7cd6e762af1d406c5ce7fc533d5d9c3003db2c514588"
+    },
+    {
+      "path": "catalog-parts/017.jsonl",
+      "bytes": 154162,
+      "sha256": "d3f1bb53860cd859bd3aeb78537597599144c68072e638cece6ff5e65a9025fc"
+    }
+  ]
+}

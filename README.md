@@ -4,9 +4,9 @@ Ein eigenständiges Wissensspiel mit Schulwissen und wachsender Schwierigkeit mi
 
 Der mitgelieferte Wikidata-Stand enthält **8.834 unabhängige Fragefamilien** mit **10.775 Varianten** aus **14.657 verwendeten Quellfakten**. Der Import enthält 7.854 ursprüngliche freie Familien und 980 Vergleichsfamilien für Tagesflüge. Der Tagesmix reserviert zusätzliche, weltweit noch ungesehene Wissensfamilien aus dem freien Bestand und sperrt sie ab dann für alle freien Flüge. Gegenteilige Vergleichsrichtungen gehören derselben Familie und werden pro Browser nicht als neue Frage wiederholt. Der Katalog ist endlich; ausgeschöpfte Kurse stoppen, statt alte Fakten erneut auszuspielen.
 
-Die erste Ergänzung umfasst **270 eigenständig formulierte Schulfragen**: je 30 in **Mathematik, Physik, Informatik, Biologie, Chemie, Erdkunde, Deutsch, Geschichte sowie Politik & Wirtschaft**, jeweils zehn pro Schwierigkeitsstufe. Eine weitere Erweiterung ergänzt Schulfragen einschließlich **Englisch** sowie **Literatur, Musik, Religionen und Weltanschauungen, Kunst, Sport und Alltagswissenschaft**. Die leichten Fragen prüfen vertraute Grundlagen, die schweren stärker das Verstehen und Anwenden. Alle besitzen vier Antwortmöglichkeiten, eine nachvollziehbare Lösung, eine kurze Erklärung und einen fachlichen Quellenlink. Schulfragen sind als `basis: school`, weitere redaktionelle Wissensfragen als `basis: curated` gekennzeichnet; beide werden nicht als importierte Wikidata-Fakten ausgegeben. Religionen werden neutral und vergleichend behandelt. Die zweite Erweiterung umfasst **315 neue Fragen**. Insgesamt sind **585 eigene Fragen** (360 Schulfragen und 225 weitere Wissensfragen) sowie die Wikidata-Inhalte enthalten: **9.419 unabhängige Fragefamilien und 11.360 Aufgabenvarianten**. Den überprüfbaren Umfang dokumentiert `content/catalog-report.json`.
+Der Schulbestand umfasst **20.672 Fragen und Übungen**: Die bisherigen **672 Schulfragen** bleiben erhalten; hinzu kommen **20.000 vorab gespeicherte Übungsaufgaben aus 220 Aufgabentypen**. Die fünf Pakete enthalten je 4.000 Aufgaben für Mathematik, Physik/Chemie, Deutsch/Englisch, Geschichte/Erdkunde/Politik sowie Biologie/Informatik. Die Zählung bezieht sich auf konkrete Aufgaben mit unterschiedlichen Vorgaben; die Zahl der Aufgabentypen wird getrennt ausgewiesen. Es gibt vier Antworten, eine erklärte Lösung und fachliche Quellen. Schwierige Aufgaben nennen nötige Daten und Annahmen. Alle erzeugten IDs und Angaben sind reproduzierbar. Im Mix werden kürzlich gespielte Aufgabentypen zunächst zugunsten anderer Modelle zurückgestellt.
 
-Der Mix und neu angelegte Tagesrunden verwenden redaktionelle Schul- und Wissensfragen. Eine Erweiterung ergänzt **72 kürzere Schulaufgaben** aus acht Fächern: je 24 Grundlagen-, Zusammenhangs- und Transferfragen. Die weitere Ergänzung umfasst **240 neue Schulfragen** in zehn Fächern, gleichmäßig auf die drei Schwierigkeitsstufen verteilt. Der Bestand umfasst damit **897 redaktionelle Fragen**, davon **672 Schulfragen** und **225 Kultur- und Alltagsfragen**. Anspruchsvolle Aufgaben nennen nötige Annahmen oder Formeln, damit sich Antworten herleiten lassen.
+Zusätzlich bleiben **225 Kultur- und Alltagsfragen** sowie der Wikidata-Bestand erhalten. Damit enthält der Katalog **29.731 Fragefamilien und 31.672 Aufgabenvarianten**. Die tatsächlichen Werte stehen in `content/catalog-report.json`. Schulaufgaben sind als `basis: school`, Kulturfragen als `basis: curated` gekennzeichnet. Die neuen Übungen verwenden `provenance.kind: original-school-exercise` und dokumentieren ihren Aufgabentyp; Wissensfakten und Übungsmodelle werden getrennt geführt. Religionen und Weltanschauungen werden sachlich und vergleichend behandelt.
 
 Der große frühere Bestand bleibt erhalten und ist über den optionalen **Großen Mix** (`explore`) wieder direkt spielbar. Er nutzt alle passenden freien Katalogtypen und kann spezielleres Wissen enthalten. Der Schul-Mix (`mix`) setzt weiterhin auf redaktionelle Schul- und Wissensfragen. Beide folgen denselben Höhenstufen (3.000/6.000 m), teilen die dauerhafte Wiederholungshistorie und lassen reservierte Tagesfragen aus. Die Spieloberfläche zeigt keine technischen Bestandszahlen. Die Anleitung konzentriert sich auf Spielregeln, Modi und Steuerung.
 
@@ -55,6 +55,8 @@ Neue freie Flüge verwenden Regelversion 5: **Nach einem Fehler muss die nächst
 
 Die Flugszene verstärkt instabilen Flug mit begrenztem Wackeln, Motorrauch und Warnpartikeln. Beim Abfangen beruhigt sich das Flugzeug mit einer weichen Lichtspur. Abstürze zeigen Rauch, Geschwindigkeitsspuren und eine gezeichnete Staubwolke am Boden. Reduzierte Bewegung verwendet feste Endzustände ohne bewegte Effektpartikel.
 
+Der Quellkatalog ist in JSONL-Teile mit höchstens 4 MiB aufgeteilt; das Manifest hält Reihenfolge, Größe und SHA-256-Prüfsummen fest. Die große Schul-Erweiterung wird als komprimierte, validierte Datenpakete ausschließlich im Worker ausgeliefert. Im Hosting laufen höchstens sechs Pakete pro Hintergrundschritt; ein persistenter Fortschrittsmarker erlaubt Wiederaufnahme nach Unterbrechungen. Der vorhandene Bestand bleibt währenddessen spielbar. Ein geänderter Paketplan hat einen eigenen Fortschrittsmarker. Der Abschluss wird erst nach dem letzten Paket eingetragen. Lokale Starts und der Worker-Smoke-Test installieren den vollständigen Bestand unmittelbar. Tagesfragen, aktive Antworten und Wiederholungsverläufe werden nicht überschrieben; die Browserdateien enthalten keine Lösungen.
+
 ## Struktur
 
 ```text
@@ -97,12 +99,14 @@ scripts/
   extract-wikidata-dump.py Fakten aus vollständigen Dump-Einträgen lesen
   import-wikidata.mjs     Alternativer SPARQL-Import
   build-catalog.mjs       Katalog, Bericht und Importpakete aus Quellen erzeugen
+  school-expansion/      220 geprüfte Aufgabentypen für 20.000 feste Schulübungen
   upload-catalog.mjs      Serverbestand über den geschützten Import aktualisieren
 content/
   wikidata/               Importdaten und Herkunftsnachweise
   question-groups.json    Erzeugte Fragen und Faktenfamilien
   catalog-report.json     Tatsächlicher Umfang und Qualitätsprüfungen
-  catalog-import.jsonl    Reproduzierbare Datenpakete, getrennt vom Schema
+  catalog-manifest.json   Prüfsummen und Reihenfolge der Datenpakete
+  catalog-parts/          Reproduzierbare JSONL-Teile mit höchstens 4 MiB
   school-stem.json        90 Schulfragen: Mathematik, Physik und Informatik
   school-nature.json      90 Schulfragen: Biologie, Chemie und Erdkunde
   school-humanities.json  90 Schulfragen: Deutsch, Geschichte, Politik & Wirtschaft
@@ -171,7 +175,7 @@ Ein Veröffentlichungsarchiv aus dem Projektverzeichnis enthält `.openai/`, `di
 
 Schemaänderungen als neue Migration mit neuem Journaleintrag ergänzen und angewendete Dateien unverändert lassen. Lokale Migrationen werden beim Node-Start einmalig in Dateireihenfolge angewendet und in `__local_migrations` vermerkt. Die ursprüngliche Migration bleibt unverändert; die additive v2-Migration erhält alte Flüge, Antworten und Rekorde. Keine Tabellen während Spielrequests erstellen oder ändern.
 
-Katalogdaten gehören **nicht in Schema-Migrationen**. Lokal lädt der Server `content/catalog-import.jsonl` nach den Migrationen und überspringt unveränderte Versionen. Für Sites in den Laufzeiteinstellungen ein langes zufälliges `CATALOG_IMPORT_TOKEN` als Secret setzen und mit dem Worker veröffentlichen. Anschließend `node --use-env-proxy scripts/upload-catalog.mjs https://DEINE-SPIELDOMAIN` starten und das Token verdeckt über die Standardeingabe übergeben. Es gehört weder ins Repository noch in eine URL. Ohne konfiguriertes Secret bleibt die Import-Route abgeschaltet. Der Import verwendet feste Tabellennamen, validierte gebundene Werte und atomare Pakete; ein abgebrochener Upload kann wiederholt werden. Erst nach allen Paketen wird die neue Katalogversion gesetzt. Die öffentliche API liefert keine Lösungen vor der Abgabe.
+Katalogdaten gehören **nicht in Schema-Migrationen**. Lokal lädt der Server `content/catalog-manifest.json` samt zugehörigen Teilen nach den Migrationen und überspringt unveränderte Versionen. Für Sites in den Laufzeiteinstellungen ein langes zufälliges `CATALOG_IMPORT_TOKEN` als Secret setzen und mit dem Worker veröffentlichen. Anschließend `node --use-env-proxy scripts/upload-catalog.mjs https://DEINE-SPIELDOMAIN` starten und das Token verdeckt über die Standardeingabe übergeben. Es gehört weder ins Repository noch in eine URL. Ohne konfiguriertes Secret bleibt die Import-Route abgeschaltet. Der Import verwendet feste Tabellennamen, validierte gebundene Werte und atomare Pakete; ein abgebrochener Upload kann wiederholt werden. Erst nach allen Paketen wird die neue Katalogversion gesetzt. Die öffentliche API liefert keine Lösungen vor der Abgabe.
 
 ### Eigenständiger Node-Server
 

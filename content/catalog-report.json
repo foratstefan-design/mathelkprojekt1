@@ -1,14 +1,16 @@
 {
-  "version": "9b7cfdb2b01c550afec36a4b4273df795a605b5dd76b504a77d3439e2d5ff3db",
+  "version": "3cae1dc2ae5682412f10f4d746196b04b00f00c6171391859177c5412551c214",
   "source": "Wikidata (CC0) + eigene Wissensfragen",
-  "updatedAt": "2026-12-03T00:00:00.000Z",
+  "updatedAt": "2026-12-12T00:00:00.000Z",
   "downloadedFacts": 19136,
   "acceptedFacts": 14778,
-  "sourceFactsUsed": 15554,
+  "sourceFactsUsed": 35554,
   "wikidataFactsUsed": 14657,
-  "schoolQuestions": 672,
+  "schoolQuestions": 20672,
+  "schoolExercises": 20000,
+  "schoolExerciseModels": 220,
   "curatedQuestions": 225,
-  "authoredQuestions": 897,
+  "authoredQuestions": 20897,
   "schoolSubjects": [
     "Biologie",
     "Chemie",
@@ -29,52 +31,52 @@
     "Religionen & Weltanschauungen",
     "Sport"
   ],
-  "questions": 11672,
-  "families": 9731,
+  "questions": 31672,
+  "families": 29731,
   "retiredQuestions": 54,
-  "freeFamilies": 8321,
-  "dailyFamilies": 1410,
+  "freeFamilies": 18242,
+  "dailyFamilies": 11489,
   "types": {
     "common": 1716,
     "earlier": 225,
-    "general": 7790,
+    "general": 27790,
     "later": 225,
     "rare": 1716
   },
   "difficulties": {
-    "1": 785,
-    "2": 7021,
-    "3": 3866
+    "1": 7639,
+    "2": 13819,
+    "3": 10214
   },
   "categories": {
     "Alltagswissenschaft": 30,
     "Bauwerkshöhen": 16,
-    "Biologie": 69,
-    "Chemie": 69,
-    "Deutsch": 69,
-    "Englisch": 63,
-    "Erdkunde": 60,
+    "Biologie": 2069,
+    "Chemie": 2069,
+    "Deutsch": 2069,
+    "Englisch": 2063,
+    "Erdkunde": 1460,
     "Film": 673,
     "Flächen": 1970,
     "Geografie": 5983,
-    "Geschichte": 66,
+    "Geschichte": 1266,
     "Gründungen": 206,
-    "Informatik": 63,
+    "Informatik": 2063,
     "Kultur": 385,
     "Kunst": 30,
     "Literatur": 141,
     "Längen": 98,
-    "Mathematik": 72,
+    "Mathematik": 4072,
     "Meereshöhen": 1348,
     "Musik": 45,
-    "Physik": 72,
-    "Politik & Wirtschaft": 69,
+    "Physik": 2072,
+    "Politik & Wirtschaft": 1469,
     "Religionen & Weltanschauungen": 45,
     "Sport": 30
   },
   "pools": {
-    "daily": 2390,
-    "free": 9282
+    "daily": 12469,
+    "free": 19203
   },
   "legacyAliases": 49,
   "rejected": {
@@ -84,7 +86,7 @@
     "notEnoughDistractors": 0,
     "leftoverComparisonFacts": 54
   },
-  "importBatches": 550,
+  "importBatches": 1350,
   "largestBatchBytes": 185024,
   "sourceSnapshotSha256": "f59c29229702b0d3fcc08f7b50364c55f2bfae4f2e9628d6c25940cbd7fccae9"
 }

@@ -1,4 +1,5 @@
-import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {readFile,writeFile,mkdir,readdir,rm} from 'node:fs/promises';
+import {readCatalogBatches} from '../lib/catalog-data.js';
 import {resolve} from 'node:path';
 import {createHash} from 'node:crypto';
 import {questions as legacyQuestions} from '../lib/questions.js';
@@ -248,7 +249,7 @@ const activeFamilies=new Set(catalog.map(row=>row.question.familyId));
 // A refresh must also retire previously published rows rejected by new quality
 // filters. Keep them disabled for old snapshots/history and cold-start imports.
 let previousRows=[];
-try{previousRows=(await readFile(resolve(root,'content/catalog-import.jsonl'),'utf8')).trim().split('\n').filter(Boolean).map(line=>JSON.parse(line)).filter(b=>b.table==='question_catalog').flatMap(b=>b.rows);}catch(error){if(error.code!=='ENOENT')throw error;}
+try{previousRows=(await readCatalogBatches()).filter(b=>b.table==='question_catalog').flatMap(b=>b.rows);}catch(error){if(error.code!=='ENOENT')throw error;}
 const activeRows=catalog.map(({question:q,pool,promptFingerprint,selectionKey})=>({id:q.id,family_id:q.familyId,type:q.type,difficulty:q.difficulty,category:q.category,prompt_fingerprint:promptFingerprint,content_json:JSON.stringify(q),selection_key:selectionKey,pool,enabled:1}));
 const activeIds=new Set(activeRows.map(row=>row.id));
 const retiredRows=previousRows.filter(row=>!activeIds.has(row.id)).map(row=>({...row,enabled:0}));
@@ -276,10 +277,28 @@ const updatedAt=new Date(Math.max(Date.parse(day),...schoolCatalog.map(({questio
 const sourceName='Wikidata (CC0) + eigene Wissensfragen';
 batchesFor('question_catalog_meta',['key','value'],[['updatedAt',updatedAt],['sourceFactCount',String(facts.length+schoolCatalog.length)],['source',sourceName],['version',version]]);
 await mkdir(resolve(root,'content'),{recursive:true});
-await writeFile(resolve(root,'content/catalog-import.jsonl'),batches.map(b=>JSON.stringify(b)).join('\n')+'\n');
+const parts=[];let partLines=[],partBytes=0;
+await mkdir(resolve(root,'content/catalog-parts'),{recursive:true});
+async function flushPart(){
+  if(!partLines.length)return;
+  const path='catalog-parts/'+String(parts.length).padStart(3,'0')+'.jsonl',body=partLines.join('');
+  await writeFile(resolve(root,'content',path),body);
+  parts.push({path,bytes:Buffer.byteLength(body),sha256:digest(body)});partLines=[];partBytes=0;
+}
+for(const batch of batches){
+  const line=JSON.stringify(batch)+'\n',bytes=Buffer.byteLength(line);
+  if(bytes>4*1024*1024)throw Error('A catalog batch exceeds the source shard budget.');
+  if(partBytes+bytes>4*1024*1024)await flushPart();
+  partLines.push(line);partBytes+=bytes;
+}
+await flushPart();
+await writeFile(resolve(root,'content/catalog-manifest.json'),JSON.stringify({format:'hoehenflug-catalog-shards-v1',parts},null,2)+'\n');
+await rm(resolve(root,'content/catalog-import.jsonl'),{force:true});
+const activeParts=new Set(parts.map(part=>part.path.split('/').at(-1)));
+for(const name of await readdir(resolve(root,'content/catalog-parts')))if(/^[0-9]{3}\.jsonl$/.test(name)&&!activeParts.has(name))await rm(resolve(root,'content/catalog-parts',name));
 const countBy=fn=>Object.fromEntries([...new Set(catalog.map(fn))].sort().map(key=>[key,catalog.filter(row=>fn(row)===key).length]));
 const authoredSchool=schoolCatalog.filter(r=>r.question.basis==='school'),authoredCulture=schoolCatalog.filter(r=>r.question.basis==='curated');
-const report={version,source:sourceName,updatedAt,downloadedFacts:source.facts.length,acceptedFacts:facts.length,sourceFactsUsed:new Set(activeMappings.map(row=>row[0])).size,wikidataFactsUsed:new Set(wikidataMappings.map(row=>row[0])).size,schoolQuestions:authoredSchool.length,curatedQuestions:authoredCulture.length,authoredQuestions:schoolCatalog.length,schoolSubjects:[...new Set(authoredSchool.map(r=>r.question.category))].sort(),curatedSubjects:[...new Set(authoredCulture.map(r=>r.question.category))].sort(),questions:catalog.length,families:activeFamilies.size,retiredQuestions:retiredRows.length,freeFamilies:new Set(catalog.filter(r=>r.pool==='free').map(r=>r.question.familyId)).size,dailyFamilies:new Set(catalog.filter(r=>r.pool==='daily').map(r=>r.question.familyId)).size,types:countBy(r=>r.question.type),difficulties:countBy(r=>r.question.difficulty),categories:countBy(r=>r.question.category),pools:countBy(r=>r.pool),legacyAliases:aliases.length,rejected,importBatches:batches.length,largestBatchBytes:Math.max(...batches.map(b=>Buffer.byteLength(JSON.stringify(b)))),sourceSnapshotSha256:digest(await readFile(snapshotPath,'utf8'))};
+const report={version,source:sourceName,updatedAt,downloadedFacts:source.facts.length,acceptedFacts:facts.length,sourceFactsUsed:new Set(activeMappings.map(row=>row[0])).size,wikidataFactsUsed:new Set(wikidataMappings.map(row=>row[0])).size,schoolQuestions:authoredSchool.length,schoolExercises:authoredSchool.filter(r=>r.question.provenance.templateKey).length,schoolExerciseModels:new Set(authoredSchool.map(r=>r.question.provenance.templateKey).filter(Boolean)).size,curatedQuestions:authoredCulture.length,authoredQuestions:schoolCatalog.length,schoolSubjects:[...new Set(authoredSchool.map(r=>r.question.category))].sort(),curatedSubjects:[...new Set(authoredCulture.map(r=>r.question.category))].sort(),questions:catalog.length,families:activeFamilies.size,retiredQuestions:retiredRows.length,freeFamilies:new Set(catalog.filter(r=>r.pool==='free').map(r=>r.question.familyId)).size,dailyFamilies:new Set(catalog.filter(r=>r.pool==='daily').map(r=>r.question.familyId)).size,types:countBy(r=>r.question.type),difficulties:countBy(r=>r.question.difficulty),categories:countBy(r=>r.question.category),pools:countBy(r=>r.pool),legacyAliases:aliases.length,rejected,importBatches:batches.length,largestBatchBytes:Math.max(...batches.map(b=>Buffer.byteLength(JSON.stringify(b)))),sourceSnapshotSha256:digest(await readFile(snapshotPath,'utf8'))};
 await writeFile(resolve(root,'content/question-groups.json'),JSON.stringify(registry,null,2)+'\n');
 await writeFile(resolve(root,'content/catalog-report.json'),JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify(report,null,2));
