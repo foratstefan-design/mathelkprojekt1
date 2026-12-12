@@ -56,20 +56,40 @@ test('every imported solution and comparison value traces to its canonical sourc
   const activeKeys=new Set(db.prepare('SELECT content_json FROM question_catalog WHERE enabled=1').all().flatMap(r=>JSON.parse(r.content_json).factKeys));assert.equal(activeKeys.size,report.sourceFactsUsed);
   const retired=db.prepare('SELECT COUNT(*) AS n FROM question_catalog WHERE enabled=0').get().n;assert.equal(retired,report.retiredQuestions||0);
 });
-test('one thousand real specialist and school-Mix questions never repeat an exposed fact family',async()=>{
-  const device='real-catalog-repeat-test',seen=new Set();
-  for(let flight=0;flight<10;flight++){
-    const id='real-flight-'+flight,mode=flight<8?'common':flight===8?'earlier':'mix';
+test('one thousand real specialist, Big Mix and school-Mix questions never repeat an exposed fact family',async()=>{
+  const device='real-catalog-repeat-test',seen=new Set(),seenComponents=new Set();
+  // Independently collapse import aliases to ensure changing a raw family id
+  // never disguises a second exposure of its connected statements.
+  const parents=new Map();
+  const component=family=>{
+    const parent=parents.get(family);
+    if(parent===undefined||parent===family)return family;
+    const root=component(parent);parents.set(family,root);return root;
+  };
+  for(const {alias_family_id:alias,family_id:family} of db.prepare('SELECT alias_family_id,family_id FROM question_family_aliases').all()){
+    const a=component(alias),b=component(family);if(a!==b)parents.set(a,b);
+  }
+  // The earlier course has only 100 families before cross-course alias
+  // exclusions. Stress a broad bank rather than demanding its entire stock
+  // again after specialist questions already exposed connected statements.
+  const flights=[...Array.from({length:6},()=>['common',100]),['explore',100],['explore',100],['earlier',50],['mix',150]];
+  for(const [flight,[mode,count]] of flights.entries()){
+    const id='real-flight-'+flight;
     db.prepare('INSERT INTO runs(id,device,mode,seed,status,started_at,content_version) VALUES(?,?,?,?,?,?,2)').run(id,device,mode,id,'ready',Date.now());
-    for(let position=0;position<100;position++){
-      const level=(flight*100+position)%3+1,altitude=[0,3000,6000][level-1];
+    for(let position=0;position<count;position++){
+      const level=seen.size%3+1,altitude=[0,3000,6000][level-1];
       db.prepare('UPDATE runs SET question_index=?,altitude=? WHERE id=?').run(position,altitude,id);
       const row=db.prepare('SELECT * FROM runs WHERE id=?').get(id),q=await catalog.claimFree(row,3);
-      assert.ok(q);if(mode==='mix'){assert.equal(q.difficulty,level,'real Mix remains within the current height band');assert.ok(['school','curated'].includes(q.basis),'default Mix contains authored lessons only');}assert.equal(seen.has(q.familyId),false);seen.add(q.familyId);
+      assert.ok(q,`unexpected exhaustion in ${mode}, flight ${flight}, position ${position}, level ${level}, after ${seen.size} unique families`);
+      if(['mix','explore'].includes(mode))assert.equal(q.difficulty,level,'real mixed courses remain within the current height band');
+      if(mode==='mix')assert.ok(['school','curated'].includes(q.basis),'default Mix contains authored lessons only');
+      assert.equal(seen.has(q.familyId),false);seen.add(q.familyId);
+      const group=component(q.familyId);
+      assert.equal(seenComponents.has(group),false,'connected imported aliases cannot repeat across courses');seenComponents.add(group);
       assert.equal((await catalog.claimFree(row,3)).id,q.id,'retry resumes the same reserved question');
     }
   }
-  assert.equal(seen.size,1000);assert.equal(db.prepare('SELECT COUNT(*) AS n FROM seen_questions WHERE device=?').get(device).n,1000);
+  assert.equal(seen.size,1000);assert.equal(seenComponents.size,1000);assert.equal(db.prepare('SELECT COUNT(*) AS n FROM seen_questions WHERE device=?').get(device).n,1000);
 });
 test('a fresh real Mix spans broad areas instead of disguising twenty geography questions as different properties',async()=>{
   const geography=new Set(['Geografie','Erdkunde','Flächen','Meereshöhen','Längen','Bauwerkshöhen']);

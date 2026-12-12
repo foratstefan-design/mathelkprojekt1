@@ -424,7 +424,7 @@ execute('instructions()');
 const dailyHelp=query('#main').innerHTML.split('<h2>Der Tagesflug.</h2>')[1].split('</article>')[0];
 assert.match(dailyHelp,/Alle zehn Fragen werden gespielt/);
 assert.ok(!dailyHelp.includes('fünf'));
-assert.match(query('#main').innerHTML,/Beim fünften Gesamtfehler stürzt du sofort ab/);
+assert.match(query('#main').innerHTML,/Beim dritten Gesamtfehler stürzt du sofort ab/);
 
 // Free v4 combines an immediate rescue requirement with the separate total cap.
 setRun({competitionVersion:4,errorLimit:5,errorCount:1,errorsRemaining:4,danger:2,recovering:true,stabilizationRequired:true,index:1,answeredCount:1});
@@ -455,3 +455,18 @@ assert.ok(!query('#history-content').innerHTML.includes('5 FEHLER · ABGESTÜRZT
 execute('instructions()');
 assert.match(query('#main').innerHTML,/Nach einem Fehler musst du die nächste Frage richtig beantworten/);
 assert.match(query('#main').innerHTML,/Misslingt diese Rettung, stürzt du ab/);
+
+// Free v5 keeps the rescue mechanic and lowers only its total quota to three.
+setRun({competitionVersion:5,errorLimit:3,errorCount:1,errorsRemaining:2,danger:2,recovering:true,stabilizationRequired:true,index:1,answeredCount:1});
+assert.match(query('#main').innerHTML,/FEHLER 1 \/ 3/);
+assert.match(query('#main').innerHTML,/Jetzt richtig antworten und stabilisieren, sonst stürzt du ab/);
+handler=()=>response({competitionVersion:5,status:'crashed',index:5,answeredCount:5,resultCount:5,errorLimit:3,errorCount:3,errorsRemaining:0,stabilizationRequired:false,danger:3,altitude:0,peakAltitude:900,crashReason:'free-errors',result:{...result,correct:false},latestResult:{...result,correct:false}});
+await execute("submitChoice('b')");
+assert.match(query('#main').innerHTML,/3 FEHLER · FLUG BEENDET/);
+assert.match(query('#main').innerHTML,/Drei Fehler insgesamt nach 5 Fragen/);
+assert.ok(!query('#main').innerHTML.includes('Fünf Fehler'));
+handler=()=>({flights:[{...execute('run'),finishedAt:Date.now()}]});
+await execute('flightbook()');
+assert.match(query('#history-content').innerHTML,/3 FEHLER · ABGESTÜRZT/);
+execute('instructions()');
+assert.match(query('#main').innerHTML,/Beim dritten Gesamtfehler stürzt du sofort ab/);

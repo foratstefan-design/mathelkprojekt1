@@ -623,3 +623,72 @@ test('full-bank statistics exclude protected and personally seen aliases instead
     }
   }finally{f.sqlite.close();}
 });
+
+// Import aliases are an overlap graph: a renamed/split historical family may
+// connect current families through several edges, including cycles.
+test('Big Mix excludes connected aliases in either direction across modes and later alias imports',async()=>{
+  const f=fixture({freeFamilies:4,dailyFamilies:0});
+  try{
+    const families=[0,1,2].map(i=>'fixture:free:general:'+i),[a,b,c]=families;
+    f.sqlite.prepare('UPDATE question_catalog SET enabled=CASE WHEN family_id=? THEN 1 ELSE 0 END').run(a);
+    const run=f.run('alias-abandoned-explore','explore'),first=await f.catalog.claimFree(run,1);
+    assert.equal(first.familyId,a);
+    const alias=f.sqlite.prepare('INSERT INTO question_family_aliases(alias_family_id,family_id) VALUES(?,?)');
+    // Neither legacy id is a catalog row. A one-way or one-hop join misses B/C.
+    for(const edge of [[a,'legacy-one'],['legacy-two','legacy-one'],['legacy-two',b],[b,c],[c,b]])alias.run(...edge);
+    f.sqlite.prepare('UPDATE question_catalog SET enabled=CASE WHEN family_id IN (?,?,?) THEN 1 ELSE 0 END').run(...families);
+    assert.deepEqual(await f.catalog.claimFree(run,1),first,'the same abandoned slot remains resumable');
+    assert.equal(await f.catalog.claimFree(f.run('alias-new-explore','explore'),1),null);
+    assert.equal(await f.catalog.claimFree(f.run('alias-switched-mix','mix'),1),null,'changing modes cannot bypass an alias');
+    const state=await f.catalog.stats(f.device);
+    assert.equal(state.fullBankFamilies,3);assert.equal(state.remainingFullBankFamilies,0);assert.equal(state.remainingMixFamilies,0);
+    const dailyRun=f.run('alias-daily-seen-check');
+    const question=JSON.parse(f.sqlite.prepare('SELECT content_json FROM question_catalog WHERE family_id=? LIMIT 1').get(c).content_json);
+    assert.equal(await f.catalog.markDailySeen(dailyRun,question),false,'daily exposure uses the same complete personal alias graph');
+    const peer=await f.catalog.claimFree(f.run('alias-peer-explore','explore','alias-other-device-123'),1);
+    assert.ok(peer,'one device never consumes another device\'s free history');
+  }finally{f.sqlite.close();}
+});
+
+test('a frozen day quarantines every connected alias from Big Mix and its available counts',async()=>{
+  const f=fixture({freeFamilies:4,dailyFamilies:0});
+  try{
+    const families=[0,1,2].map(i=>'fixture:free:general:'+i),[a,b,c]=families;
+    f.sqlite.prepare('UPDATE question_catalog SET enabled=CASE WHEN family_id IN (?,?,?) THEN 1 ELSE 0 END').run(...families);
+    const alias=f.sqlite.prepare('INSERT INTO question_family_aliases(alias_family_id,family_id) VALUES(?,?)');
+    for(const edge of [[a,'retired-day-one'],['retired-day-two','retired-day-one'],['retired-day-two',b],[c,b]])alias.run(...edge);
+    const saved=f.sqlite.prepare('SELECT id,content_json FROM question_catalog WHERE family_id=? LIMIT 1').get(a);
+    f.sqlite.prepare('INSERT INTO daily_question_slots(day,position,family_id,question_id,content_json) VALUES(?,?,?,?,?)').run('alias-frozen-day',0,a,saved.id,saved.content_json);
+    assert.equal(await f.catalog.claimFree(f.run('alias-day-explore','explore'),1),null);
+    const state=await f.catalog.stats(f.device);
+    assert.equal(state.fullBankFamilies,0);assert.equal(state.freeFamilies,0);assert.equal(state.dailyFamilies,3);
+    assert.equal(state.remainingFullBankFamilies,0);assert.equal(state.remainingMixFamilies,0);
+    assert.equal(f.sqlite.prepare('SELECT content_json FROM daily_question_slots WHERE day=?').get('alias-frozen-day').content_json,saved.content_json,'the saved daily question is untouched');
+  }finally{f.sqlite.close();}
+});
+
+test('a free claim atomically rejects an alias exposed after selection and before the insert',async()=>{
+  const f=fixture({freeFamilies:4,dailyFamilies:0});
+  try{
+    const a='fixture:free:general:0',b='fixture:free:general:1';
+    f.sqlite.prepare('UPDATE question_catalog SET enabled=CASE WHEN family_id=? THEN 1 ELSE 0 END').run(b);
+    f.sqlite.prepare('INSERT INTO question_family_aliases(alias_family_id,family_id) VALUES(?,?)').run(a,'race-retired');
+    f.sqlite.prepare('INSERT INTO question_family_aliases(alias_family_id,family_id) VALUES(?,?)').run('race-retired',b);
+    const other=f.run('alias-raced-exposure','explore'),run=f.run('alias-raced-claim','explore');
+    let raced=false;
+    const racing=createCatalog({
+      all:async(sql,params)=>f.sqlite.prepare(sql).all(...params),
+      run:async(sql,params)=>{
+        if(!raced&&sql.includes('INSERT OR IGNORE INTO seen_questions')&&sql.includes("WHERE EXISTS(SELECT 1 FROM runs WHERE id=? AND device=? AND question_index=? AND status='ready')")){
+          raced=true;
+          f.sqlite.prepare('INSERT INTO seen_questions(device,family_id,question_id,first_seen_at,run_id,position) VALUES(?,?,?,?,?,?)').run(f.device,a,a+':general',Date.now(),other.id,0);
+        }
+        return f.sqlite.prepare(sql).run(...params);
+      }
+    });
+    assert.equal(await racing.claimFree(run,1),null,'the stale candidate must not become a second semantic exposure');
+    assert.equal(raced,true);
+    assert.equal(f.sqlite.prepare('SELECT COUNT(*) AS n FROM seen_questions WHERE device=?').get(f.device).n,1);
+    assert.equal(f.sqlite.prepare('SELECT COUNT(*) AS n FROM seen_questions WHERE run_id=?').get(run.id).n,0);
+  }finally{f.sqlite.close();}
+});

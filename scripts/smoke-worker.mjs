@@ -36,8 +36,8 @@ let flight = await (await call('/api/start', { mode: 'mix' })).json();
 assert.equal(flight.status, 'ready');
 assert.equal(flight.question, null);
 assert.equal(flight.timeLimitMs, 22000);
-assert.equal(flight.errorLimit,5);
-assert.equal(flight.competitionVersion,4);
+assert.equal(flight.errorLimit,3);
+assert.equal(flight.competitionVersion,5);
 for (let index = 0; index < 4; index++) {
   flight = await (await call('/api/next', { runId: flight.id })).json();
   assert.equal(flight.status, 'flying');
@@ -64,10 +64,10 @@ flight = await (await call('/api/answer', { runId: flight.id, questionId: flight
 assert.equal(flight.result.rescued, true);
 assert.equal(flight.stabilizationRequired,false);
 assert.equal(flight.errorCount,1,'a rescue keeps the total error count');
-for (let error = 0; error < 4; error++) {
+for (let error = 0; error < 2; error++) {
   flight = await (await call('/api/next', { runId: flight.id })).json();
   flight = await (await call('/api/answer', { runId: flight.id, questionId: flight.question.id, questionIndex: flight.index, choiceId: null, expired: true })).json();
-  if(error<3){
+  if(error<1){
     assert.equal(flight.stabilizationRequired,true);
     flight=await (await call('/api/next',{runId:flight.id})).json();
     const answer=JSON.parse(sqlite.prepare('SELECT question_json FROM runs WHERE id=?').get(flight.id).question_json);
@@ -77,8 +77,8 @@ for (let error = 0; error < 4; error++) {
   }
 }
 assert.equal(flight.status, 'crashed');
-assert.equal(flight.errorCount,5);
-assert.equal(flight.answeredCount,13);
+assert.equal(flight.errorCount,3);
+assert.equal(flight.answeredCount,9);
 assert.equal(flight.crashReason,'free-errors');
 assert.equal(flight.altitude, 0);
 assert.ok(flight.peakAltitude > 0);
