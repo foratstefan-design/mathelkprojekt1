@@ -10,6 +10,8 @@ Zusätzlich bleiben **225 Kultur- und Alltagsfragen** sowie der Wikidata-Bestand
 
 Der große frühere Bestand bleibt erhalten und ist über den optionalen **Großen Mix** (`explore`) wieder direkt spielbar. Er nutzt alle passenden freien Katalogtypen und kann spezielleres Wissen enthalten. Der Schul-Mix (`mix`) setzt weiterhin auf redaktionelle Schul- und Wissensfragen. Beide folgen denselben Höhenstufen (3.000/6.000 m), teilen die dauerhafte Wiederholungshistorie und lassen reservierte Tagesfragen aus. Die Spieloberfläche zeigt keine technischen Bestandszahlen. Die Anleitung konzentriert sich auf Spielregeln, Modi und Steuerung.
 
+[Absturz auf GitHub Pages ansehen](https://foratstefan-design.github.io/mathelkprojekt1/#absturz) · Die Vorschau spielt das Flugmanöver ohne Serveranfrage und ohne Tagesversuch ab. Bei reduzierter Bewegung wird das Schlussbild gezeigt.
+
 ## Lokal starten
 
 Node.js **22.13 oder neuer**, empfohlen Node 24. Keine npm-Pakete erforderlich.
@@ -68,6 +70,7 @@ public/
   style.css               Pixel-Flugoberfläche und Antwortmöglichkeiten
   sky.js                  Eigene Pixel-Flugwelt und Animationen
   scenery.js              Bergtal, Tower, Wolken und Himmelskörper
+  crash.js                Sturzflug, Rauchspur, Aufprall und Wrack
   art.js                  Eigene Flugzeug- und Figurenillustrationen
 lib/
   questions.js            Gemeinsamer Fragenkatalog

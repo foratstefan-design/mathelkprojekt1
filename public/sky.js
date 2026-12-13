@@ -1,10 +1,11 @@
 import { PLANE_SPRITE, PLANE_PALETTE } from './art.js?v=alpen-1';
 import {paintValley,paintSkies} from './scenery.js?v=alpen-1';
 
+import {CRASH_MS,CONTACT,NOSE_ANGLE,divePose,fallTime,heightLeft,impactTime,drawImpact,drawWake} from './crash.js?v=dive-1';
+
 const ease=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
 const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
-const ACTION_MS={takeoff:1400,ascend:1400,recover:1400,stall:1100,crash:2600};
-const CRASH_IMPACT=.83;
+const ACTION_MS={takeoff:1400,ascend:1400,recover:1400,stall:1100,crash:CRASH_MS};
 const MAX_FLIGHT_PARTICLES=96;
 const MIX_SKIES=[
   {top:[92,177,212],horizon:[255,232,186]},
@@ -122,7 +123,7 @@ export class FlightScene {
   _syncSkyZone(now,snap=false){
     if(!this._mixSkyEnabled())return;
     // The 350m camera lift is decorative and must not advance difficulty skies.
-    const height=this.mode==='crashed'?this.altitude*(1-ease(Math.min(1,this.crashP/.74))):this.altitude;
+    const height=this.mode==='crashed'?this.altitude*heightLeft(this.crashP):this.altitude;
     const zone=mixZone(height);
     if(snap||this.reduced){
       if(zone===this.skyZone&&!this.skyZoneTween&&this.skyWeights[zone]===1)return;
@@ -198,15 +199,17 @@ export class FlightScene {
     }
     return this._beginAction(type,origin);
   }
-  crash(){
+  crash({onHeight,onImpact}={}){
     if(this.dead)return Promise.resolve();
     // Duplicate server/result notifications must not restart a fall or impact.
     if(this.mode==='crashed')return this.action?.type==='crash'?this.action.promise:Promise.resolve();
     this.recoveryFxUntil=0;
-    this.crashOrigin=this.lastPlanePose||this._planePose(this.time);this._settleAction();this._settleView();
+    const origin=this.lastPlanePose||this._planePose(this.time);
+    this.crashOrigin={u:origin.x/this.w,v:origin.y/this.h,scale:origin.scale,tilt:origin.tilt};
+    this._settleAction();this._settleView();
     // Aim the foremost rotated pixel at the ground, rather than letting half
     // the aircraft pass through the runway before the impact effect begins.
-    const tilt=1.42,cs=Math.cos(tilt),sn=Math.sin(tilt);let nose={x:0,y:0};
+    const tilt=NOSE_ANGLE,cs=Math.cos(tilt),sn=Math.sin(tilt);let nose={x:0,y:0};
     for(let y=0;y<PLANE_SPRITE.length;y++)for(let x=0;x<48;x++)if(PLANE_PALETTE[PLANE_SPRITE[y][x]])for(const [dx,dy] of [[0,0],[1,0],[0,1],[1,1]]){
       const px=x-24+dx,py=y-11+dy,point={x:(px*cs-py*sn)*this.crashOrigin.scale,y:(px*sn+py*cs)*this.crashOrigin.scale};
       if(point.y>nose.y)nose=point;
@@ -215,7 +218,10 @@ export class FlightScene {
     this.altitudeTween=null;this.targetAltitude=this.altitude;this.mode='crashed';this.danger=this.staticStall=0;this.crashP=0;
     this.crashFrom=Math.max(this.altitude,this.visualAltitude||0);this.maneuverLift=0;this.particles.length=0;
     if(this.reduced){this.crashP=1;this._render(0,0);return Promise.resolve();}
-    return this._beginAction('crash');
+    const finished=this._beginAction('crash');
+    this.action.onHeight=onHeight;
+    this.action.onImpact=onImpact;
+    return finished;
   }
   reset(){
     if(this.dead)return;this._settleAction();this._settleView();this.mode='home';this.flightView='home';this.maneuverLift=0;
@@ -246,8 +252,18 @@ export class FlightScene {
   _animate(now){
     if(this.altitudeTween){const a=this.altitudeTween,p=clamp((now-a.started)/a.duration,0,1);this.altitude=a.from+(a.to-a.from)*ease(p);if(p===1)this.altitudeTween=null;}
     if(this.viewTween){const a=this.viewTween;a.progress=clamp((now-a.started)/a.duration,0,1);if(a.progress===1)this._settleView();}
-    if(this.action){const a=this.action,p=clamp((now-a.started)/a.duration,0,1);
-      if(a.type==='takeoff')this.takeoffP=ease(p);else if(a.type==='crash')this.crashP=p;else if(a.type==='stall')this.stallP=p;else if(a.type==='recover')this.recoverP=p;else if(a.type==='ascend')this.ascendP=p;
+    if(this.action){const a=this.action;let p=clamp((now-a.started)/a.duration,0,1);
+      if(a.type==='takeoff')this.takeoffP=ease(p);else if(a.type==='crash'){
+        // Keep contact visible after a long, dropped frame. The impact
+        // signal belongs to the first ground frame, never a wall timer.
+        const hit=this.crashP<CONTACT&&p>=CONTACT;
+        if(hit&&p>CONTACT+.02){
+          p=CONTACT+.02;a.started=now-p*a.duration;
+        }
+        this.crashP=p;
+        a.onHeight?.(this.altitude*heightLeft(p));
+        if(hit)a.onImpact?.();
+      }else if(a.type==='stall')this.stallP=p;else if(a.type==='recover')this.recoverP=p;else if(a.type==='ascend')this.ascendP=p;
       if(p===1)this._completeAction();
     }
   }
@@ -276,7 +292,7 @@ export class FlightScene {
     if(this.dead||!this.w)return;const g=this.g,w=this.w,h=this.h;g.globalAlpha=1;
     const crash=this.mode==='crashed';
     const takingOff=this.action?.type==='takeoff',flightHeight=this.altitude+(this.mode==='flying'?350*this.takeoffP:0);
-    this.visualAltitude=crash?Math.max(0,(this.crashFrom||this.altitude)*(1-ease(Math.min(1,this.crashP/.74)))):takingOff?this.takeoffWorldFrom+(this.altitude+350-this.takeoffWorldFrom)*this.takeoffP:flightHeight;
+    this.visualAltitude=crash?Math.max(0,(this.crashFrom||this.altitude)*heightLeft(this.crashP)):takingOff?this.takeoffWorldFrom+(this.altitude+350-this.takeoffWorldFrom)*this.takeoffP:flightHeight;
     this.camera=this.visualAltitude*h/2200;
     const home=this._viewAnchor('home'),parked=home.y+11*home.scale;
     const lift=this.mode==='home'?0:crash?1:this.takeoffP;
@@ -291,9 +307,16 @@ export class FlightScene {
     const light=this._lighting(skyAltitude);
     this._stars(light);this._sun(light);this._clouds(time,light);
     const pose=this._planePose(time);
+    // A small recoil affects the terrain only. All controls stay still.
+    const impact=crash&&this.crashP>=CONTACT;
+    const age=impactTime(this.crashP);
+    const kick=impact&&!this.reduced&&age<.2?Math.round(Math.sin(age*62)*(1-age*5)*3):0;
+    if(kick){g.save();g.translate(0,kick);}
     this._landscape(time,parked,pose);
+    if(crash)drawWake(this);
     this._trails(time,pose);this._flightAura(time,pose);this._plane(time,pose);this._effects(dt,time,pose);
-    if(crash&&this.crashP>=CRASH_IMPACT)this._impact(time);
+    if(impact)drawImpact(this,time);
+    if(kick)g.restore();
     this.ctx.imageSmoothingEnabled=false;this.ctx.drawImage(this.buffer,0,0,w,h,0,0,this.canvas.width,this.canvas.height);
   }
   _stars(light){
@@ -412,7 +435,7 @@ export class FlightScene {
   _cssX(pixels){return pixels*this.w/this.cssWidth;}
   _viewAnchor(view){
     if(view==='home')return{x:this.w*.5,y:this.h*.48,scale:this.cssWidth<550||this.cssHeight<720?1:1.5};
-    if(view==='showcase')return{x:this.w*.5,y:this.h*.38,scale:this.cssWidth<550?1.3:1.65};
+    if(view==='showcase')return{x:this.w*.5,y:this.h*.38,scale:Math.min(this.h/126,this.cssWidth<550?1.3:1.65)};
     if(this.questionLayout)return{x:this.w*.5,y:this._cssY(clamp(this.questionLayout.centerY,24,Math.max(24,this.cssHeight-24))),scale:this._cssX(this.questionLayout.size)/48};
     return{x:this.w*.5,y:this._cssY(Math.min(180,this.cssHeight*.3)),scale:this.cssWidth<550?.78:.9};
   }
@@ -442,10 +465,8 @@ export class FlightScene {
   _planePose(time){
     if(this.mode==='home')return{...this._viewAnchor('home'),tilt:0};
     if(this.mode==='crashed'){
-      const origin=this.crashOrigin||{...this._viewAnchor('question'),tilt:0},p=this.crashP,fall=clamp((p-.1)/(CRASH_IMPACT-.1),0,1);
-      if(p>=CRASH_IMPACT)return{...this._impactPosition(),tilt:1.42,scale:origin.scale};
-      const spiral=Math.sin(fall*Math.PI*2)*Math.sin(fall*Math.PI),destination={x:this.w*.62-(this.crashNose?.x||0),y:this.h*.77-(this.crashNose?.y||0)};
-      return{x:origin.x+(destination.x-origin.x)*fall+this._cssX(32*spiral),y:origin.y+(destination.y-origin.y)*Math.pow(fall,1.65),tilt:origin.tilt+(1.42-origin.tilt)*ease(fall)+Math.sin(fall*Math.PI*4)*.3*Math.sin(fall*Math.PI),scale:origin.scale};
+      if(this.crashP>=CONTACT)return{...this._impactPosition(),tilt:NOSE_ANGLE,scale:this.crashOrigin?.scale??1};
+      return divePose(this,fallTime(this.crashP));
     }
     const anchor=this._flightAnchor(),home=this._viewAnchor('home'),rescue=this._rescuePose(time),bob=this.reduced?0:this._cssY(Math.sin(time*1.9)*3);
     if(this.action?.type==='takeoff'){const source=this.takeoffOrigin||{...home,tilt:0},targetY=anchor.y-this._cssY(40),p=this.takeoffP;return{x:source.x+(anchor.x-source.x)*p,y:source.y+(targetY-source.y)*p+bob*p,tilt:source.tilt+(this._baseTilt(time)-source.tilt)*p,scale:source.scale+(anchor.scale-source.scale)*p};}
@@ -454,7 +475,7 @@ export class FlightScene {
   _planePosition(time){const{x,y}=this._planePose(time);return{x,y};}
   _plane(time,p=this._planePose(time)){
     this.lastPlanePose=p;
-    if(this.mode==='crashed'&&this.crashP>=CRASH_IMPACT)return;
+    if(this.mode==='crashed'&&this.crashP>=CONTACT)return;
     const g=this.g,shake=this.mode==='crashed'&&this.crashP<.13&&!this.reduced?this._cssX(Math.sin(time*24)*5):0;
     g.save();g.translate(Math.round(p.x+shake),Math.round(p.y));g.rotate(p.tilt);g.scale(p.scale,p.scale);
     g.drawImage(this.aircraft,-24,-11);
@@ -464,8 +485,8 @@ export class FlightScene {
   _trails(time,p=this._planePose(time)){
     if(this.reduced)return;
     if(this.mode==='crashed'){
-      if(this.crashP>=CRASH_IMPACT)return;
-      const strength=Math.sin(Math.PI*this.crashP/CRASH_IMPACT);
+      if(this.crashP>=CONTACT)return;
+      const strength=Math.sin(Math.PI*this.crashP/CONTACT);
       this.g.globalAlpha=.16+strength*.2;
       // Small diagonal air streaks make the fall legible without shaking text.
       for(let i=0;i<10;i++){
@@ -515,32 +536,5 @@ export class FlightScene {
       }
       this.g.globalAlpha=1;
     }
-    if(this.mode==='crashed'&&this.crashP<CRASH_IMPACT){
-      const count=8+Math.floor(this.crashP*10);
-      for(let i=0;i<count;i++){
-        const age=this.reduced?(i+.5)/count:((this.crashP*3+i/count)%1);
-        const x=plane.x-8-age*29,y=plane.y-4-age*18;
-        this.g.globalAlpha=(1-age)*(.6+this.crashP*.25);
-        this._rect(x,y,3+age*7,3+age*5,i%2?'#758392':'#b2a5a5');
-      }
-      if(!this.reduced)for(let i=0;i<6;i++){
-        const age=(this.crashP*4+i/6)%1;
-        this.g.globalAlpha=(1-age)*.8;
-        this._rect(plane.x-5-age*25,plane.y+3+age*(i%2?7:-9),1+i%2,1,i%2?'#f3c27b':'#dfaa70');
-      }
-      this.g.globalAlpha=1;
-    }
-  }
-
-  _impact(time){
-    const{x,y}=this._impactPosition(),p=clamp((this.crashP-CRASH_IMPACT)/(1-CRASH_IMPACT),0,1),radius=this._cssX(8+ease(p)*54);
-    this.g.globalAlpha=this.reduced?.75:1-p*.4;
-    // A flat dust ring and rising puffs share the physical ground contact.
-    for(let i=0;i<12;i++){const angle=i/12*Math.PI*2;this.g.globalAlpha=(1-p)*.55;this._rect(x+Math.cos(angle)*(radius+this._cssX(12)),y+Math.sin(angle)*radius*.16,4,1,'#d7c6a9');}
-    this.g.globalAlpha=this.reduced?.75:1-p*.65;
-    for(let i=0;i<20;i++){const angle=i/20*Math.PI*2;this._rect(x+Math.cos(angle)*radius,y+Math.sin(angle)*radius*.42-2,4+i%3,3+i%2,i%3?'#b7b0a0':'#e5c9aa');}
-    // The wreck and dust share the exact ground contact used by the dive.
-    this.g.globalAlpha=1;this._rect(x-7,y-2,11,3,'#c57b90');this._rect(x+2,y-3,6,2,'#ffe1bc');this._rect(x-2,y+1,3,2,'#294b60');
-    for(let i=0;i<8;i++){const age=this.reduced?(i+.5)/8:((time*.3+i/8)%1);this.g.globalAlpha=(1-age)*.55;this._rect(x-3-age*8,y-5-age*18,3+age*5,3+age*4,i%2?'#64717f':'#a6a4a2');}this.g.globalAlpha=1;
   }
 }

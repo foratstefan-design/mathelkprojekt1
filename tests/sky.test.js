@@ -200,16 +200,17 @@ test('crash spirals from the visible source into the actual ground, then resolve
     assert.equal(scene.altitude,8000,'animation does not rewrite score or record height');
     assert.ok(scene.g.commands.some(c=>c.color==='#f38fa8'),'plane remains visibly drawn during the dive');
     await Promise.resolve();assert.equal(complete,false);
-    h.advance(854);assert.ok(scene.crashP<.83);
+    h.advance(854);assert.ok(scene.crashP<.6);
     const spriteColors=new Set(Object.values(PLANE_PALETTE).filter(Boolean));
     const nose=Math.max(...scene.g.commands.filter(c=>spriteColors.has(c.color)).flatMap(c=>c.points.map(point=>point[1])));
     assert.ok(cssY(scene,nose-scene.groundY)<3,'nose reaches the runway before any large part passes below it');
-    h.advance(26);assert.ok(scene.crashP>.83);assert.equal(scene.visualAltitude,0);
+    h.advance(26);assert.ok(scene.crashP>.6);assert.equal(scene.visualAltitude,0);
     close(scene._planePosition(scene.time).y,scene.groundY);close(scene._planePosition(scene.time).x,scene._impactPosition().x);
     assert.ok(scene.groundY<scene.h);assert.ok(scene.g.commands.some(c=>c.color==='#e5c9aa'),'impact dust is drawn at ground contact');
     assert.ok(!scene.g.commands.some(c=>c.color==='#f38fa8'),'intact plane disappears on impact');
     await Promise.resolve();assert.equal(complete,false,'impact is visible before completion');
-    h.advance(420);await crash;assert.equal(complete,true);assert.equal(scene.crashP,1);assert.equal(scene.mode,'crashed');
+    h.advance(420);await Promise.resolve();assert.equal(complete,false,'debris and smoke remain visible after the first burst');
+    h.advance(1000);await crash;assert.equal(complete,true);assert.equal(scene.crashP,1);assert.equal(scene.mode,'crashed');
     assert.ok(scene.g.commands.every(command=>command.points.every(point=>point.every(Number.isFinite))));
     scene.reset();assert.equal(scene.flightView,'home');assert.equal(scene.altitude,0);assert.equal(scene.particles.length,0);
   }finally{scene.destroy();h.restore();}
@@ -340,10 +341,10 @@ test('crash has smoke, sparks and air streaks before one impact and duplicate ca
     assert.ok(scene.g.commands.some(command=>command.color==='#758392'),'thick pixel smoke appears');
     assert.ok(scene.g.commands.some(command=>command.color==='#f3c27b'),'small warm sparks appear');
     assert.ok(scene.g.commands.some(command=>command.color==='#b4d2dc'),'air streaks show the falling speed');
-    h.advance(1500);assert.ok(scene.crashP>.83);
+    h.advance(1500);assert.ok(scene.crashP>.6);
     assert.ok(scene.g.commands.some(command=>command.color==='#d7c6a9'),'ground-contact dust ring appears');
     assert.ok(scene.g.commands.some(command=>command.color==='#e5c9aa'),'impact puffs remain visible');
-    h.advance(400);await fall;const end=scene.crashP;await scene.crash();assert.equal(scene.crashP,end,'completed crash cannot restart');
+    h.advance(1400);await fall;const end=scene.crashP;await scene.crash();assert.equal(scene.crashP,end,'completed crash cannot restart');
   }finally{scene.destroy();h.restore();}
 });
 
@@ -418,5 +419,31 @@ test('night setting switches scenery and lighting even on a static reduced-motio
     scene.reset();assert.equal(scene.night,true);
     scene.setNight(false);assert.equal(scene.skyBands[0].color,original);
     assert.equal(h.frames.size,0);
+  }finally{scene.destroy();h.restore();}
+});
+
+test('contact is synchronized with the height readout, even if a frame was dropped',options,async()=>{
+  const h=skyHarness({width:1024,height:768}),scene=new FlightScene(h.canvas);
+  try{
+    ready(scene,7300);
+    const focus=scene.setFlightView('showcase');h.advance(320);await focus;
+    const heights=[];let hits=0,complete=false;
+    const fall=scene.crash({onHeight:value=>heights.push(value),onImpact:()=>hits++}).then(()=>{complete=true;});
+    h.advance(900);
+    h.canvas.getBoundingClientRect=()=>({width:390,height:844});scene.resize();
+    const pose=scene.lastPlanePose;
+    assert.ok(pose.x>0&&pose.x<scene.w&&pose.y>0&&pose.y<scene.h,'tablet rotation keeps the dive in view');
+    assert.equal(hits,0);
+    assert.ok(heights.at(-1)>0&&heights.at(-1)<7300);
+    h.advance(2900);await Promise.resolve();
+    assert.equal(heights.at(-1),0);
+    assert.equal(hits,1);
+    assert.equal(complete,false,'a delayed frame still shows the burst before the result');
+    assert.ok(scene.g.commands.some(c=>c.color==='#ffce52'));
+    h.advance(1500);await fall;
+    assert.equal(hits,1);
+    assert.ok(scene.g.commands.some(c=>c.color==='#c95470'),'broken fuselage stays visible');
+    assert.ok(!scene.g.commands.some(c=>c.color==='#ffce52'),'the burst is transient');
+    assert.equal(scene.altitude,7300,'drawing does not rewrite flight records');
   }finally{scene.destroy();h.restore();}
 });

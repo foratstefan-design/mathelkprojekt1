@@ -648,10 +648,6 @@ body.in-flight .flight-status:has(#hud-condition) .score-chip{top:94px}
 .maneuver-copy>p:last-child{font-family:'IBM Plex Mono',monospace;font-size:16px;line-height:1.65;max-width:600px;margin:14px auto 0;color:#e0f2ef}
 .maneuver-gain,.maneuver-count{display:block;font-family:'VT323',monospace;font-size:clamp(2.8rem,6vw,4.4rem);font-weight:400;line-height:1.1;color:#b9f3d1;margin-top:10px}
 .maneuver-stall .maneuver-gain{color:#ffcad5}
-.maneuver-crash .maneuver-copy{top:112px;width:min(620px,calc(100% - 36px));padding:10px 16px}
-.maneuver-crash .eyebrow{color:#ffbacb;font-size:12px;margin-bottom:6px}
-.maneuver-crash h1{font-size:2rem}
-.maneuver-crash .maneuver-copy>p:last-child{font-size:14px;line-height:1.5;margin-top:8px}
 body[data-screen="maneuver"] .score-chip,
 body[data-screen="takeoff"] .score-chip,
 body[data-screen="crashing"] .score-chip,
@@ -669,16 +665,12 @@ body[data-screen="crashing"] .footer{display:none}
  .maneuver-copy{top:63%;width:calc(100% - 36px)}
  .maneuver-copy h1{font-size:2.5rem;line-height:1.05}
  .maneuver-copy>p:last-child{font-size:14px;line-height:1.7;margin-top:12px}
- .maneuver-crash .maneuver-copy{top:112px}
- .maneuver-crash h1{font-size:2rem}
 }
 @media(max-height:700px){
  .maneuver-copy{top:61%}
  .maneuver-copy h1{font-size:2.1rem}
  .maneuver-copy .eyebrow{margin-bottom:6px}
  .maneuver-gain,.maneuver-count{font-size:2.8rem;margin-top:5px}
- .maneuver-crash .maneuver-copy{top:114px}
- .maneuver-crash .eyebrow,.maneuver-crash .maneuver-copy>p:last-child{display:none}
 }
 @media(prefers-reduced-motion:reduce){.flight-maneuver *{animation:none!important;transition:none!important}}
 
@@ -788,4 +780,28 @@ body[data-screen="feedback"] #hud-condition{position:absolute;width:1px;height:1
  .flight-home.updated-home .home-heading .edition{display:none}
  .flight-home.updated-home .home-heading h1{font-size:clamp(2rem,12svh,3.8rem)}
  .flight-home.updated-home .home-heading{top:6svh}
+}
+
+/* The flight path and the point of contact stay completely unobstructed. */
+body[data-screen="crashing"] :is(#flight-hud,#alt-rail,.brand),
+body[data-screen="crash-demo"] :is(.brand,.footer){display:none}
+.maneuver-crash .fall-readout{
+  display:inline-flex;gap:.55em;justify-content:center;align-items:center;
+  margin-top:20px;padding:7px 12px;color:#ffadc0;background:#0c1e34f2;
+  box-shadow:0 3px 0 #031326;border-top:2px solid #fc8fab;
+  font:1.55rem/1 'VT323',monospace;letter-spacing:.03em
+}
+.fall-readout span{color:#ffe7c0;font-variant-numeric:tabular-nums}
+.replay-controls{
+  position:absolute;bottom:max(4%,env(safe-area-inset-bottom));left:0;right:0;
+  display:flex;gap:12px;justify-content:center;pointer-events:auto
+}
+.replay-controls .button{width:auto;min-width:0;min-height:44px;margin:0;padding:10px 15px;font-size:1.1rem}
+@media(max-width:640px){
+ .maneuver-crash .fall-readout{margin:14px 36px 0 0;font-size:1.15rem;padding:7px 8px;gap:6px}
+ .replay-controls .button{font-size:1rem;padding:9px}
+}
+@media(max-height:460px){
+ .maneuver-crash .fall-readout{margin-top:8px;font-size:1.1rem}
+ .replay-controls{bottom:8px}
 }

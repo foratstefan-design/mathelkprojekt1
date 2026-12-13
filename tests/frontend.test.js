@@ -461,3 +461,19 @@ await execute('flightbook()');
 assert.match(query('#history-content').innerHTML,/3 FEHLER · ABGESTÜRZT/);
 execute('instructions()');
 assert.match(query('#main').innerHTML,/Beim dritten Gesamtfehler stürzt du sofort ab/);
+
+// The direct GitHub Pages link must be safe to share with someone mid-flight.
+execute("store.set('active',{id:'saved-daily'});run=null;screen='home';reduced.matches=false");
+location.hash='#absturz';
+calls.length=0;scenes[0].calls.length=0;
+const storedBefore=[...storage];
+await execute('route()');
+assert.equal(execute('screen'),'crash-demo');
+assert.equal(query('#fall-altitude').textContent,'0 m');
+assert.match(query('#main').innerHTML,/href="#start"/);
+assert.equal(query('#replay-dive').hidden,false);
+await query('#replay-dive').onclick();
+assert.equal(scenes[0].calls.filter(call=>call[0]==='crash').length,2);
+assert.equal(execute('run'),null);
+assert.deepEqual([...storage],storedBefore);
+assert.equal(calls.length,0,'the standalone replay must not contact the game API');
