@@ -6,20 +6,38 @@ export function skyHarness({ width = 1280, height = 900, reduced = false, dpr = 
   const contexts = [];
   const media = { matches: reduced, listeners: new Set(), addEventListener(type, cb) { this.listeners.add(cb); }, removeEventListener(type, cb) { this.listeners.delete(cb); } };
   class Recorder {
-    constructor() { this.commands = []; this.fillStyle = '#000'; this.globalAlpha = 1; this.matrix = [1, 0, 0, 1, 0, 0]; this.stack = []; }
+    constructor() { this.ops = []; this.fillStyle = '#000'; this.globalAlpha = 1; this.matrix = [1, 0, 0, 1, 0, 0]; this.stack = []; }
+    // Expand cached layers only for inspected frames, preserving painter order.
+    get commands() {
+      if (this.ops.some(op => op.image)) {
+        this.ops = this.ops.flatMap(op => {
+          if (!op.image) return op;
+          const [a,b,c,d,e,f] = op.matrix;
+          return op.image.context.commands.map(({points,color,alpha}) => ({
+            points:points.map(([x,y])=>[a*x+c*y+e,b*x+d*y+f]), color, alpha:alpha*op.alpha
+          }));
+        });
+      }
+      return this.ops;
+    }
     point(x, y) { const [a, b, c, d, e, f] = this.matrix; return [a * x + c * y + e, b * x + d * y + f]; }
     save() { this.stack.push({ matrix: [...this.matrix], alpha: this.globalAlpha, color: this.fillStyle }); }
     restore() { const saved = this.stack.pop(); this.matrix = saved.matrix; this.globalAlpha = saved.alpha; this.fillStyle = saved.color; }
     translate(x, y) { const [a, b, c, d, e, f] = this.matrix; this.matrix = [a, b, c, d, a * x + c * y + e, b * x + d * y + f]; }
     rotate(angle) { const [a,b,c,d,e,f]=this.matrix, cs=Math.cos(angle),sn=Math.sin(angle);this.matrix=[a*cs+c*sn,b*cs+d*sn,c*cs-a*sn,d*cs-b*sn,e,f]; }
     scale(x, y) { const [a, b, c, d, e, f] = this.matrix; this.matrix = [a * x, b * x, c * y, d * y, e, f]; }
-    fillRect(x, y, w, h) { this.commands.push({ points: [this.point(x, y), this.point(x + w, y), this.point(x + w, y + h), this.point(x, y + h)], color: this.fillStyle, alpha: this.globalAlpha }); }
+    fillRect(x, y, w, h) { this.ops.push({ points: [this.point(x, y), this.point(x + w, y), this.point(x + w, y + h), this.point(x, y + h)], color: this.fillStyle, alpha: this.globalAlpha }); }
     beginPath() { this.path = []; }
     moveTo(x, y) { this.path.push(this.point(x, y)); }
     lineTo(x, y) { this.path.push(this.point(x, y)); }
     closePath() {}
-    fill() { this.commands.push({ points: [...this.path], color: this.fillStyle, alpha: this.globalAlpha }); }
-    drawImage() { this.drawn = true; }
+    fill() { this.ops.push({ points: [...this.path], color: this.fillStyle, alpha: this.globalAlpha }); }
+    drawImage(image,x,y,w=image.width,h=image.height) {
+      this.drawn = true;
+      if(arguments.length===9)return; // The final full-surface presentation.
+      this.save();this.translate(x,y);this.scale(w/image.width,h/image.height);
+      this.ops.push({image,matrix:[...this.matrix],alpha:this.globalAlpha});this.restore();
+    }
   }
   class Canvas {
     constructor() { this.style = {}; this.attrs = {}; this.context = new Recorder(); contexts.push(this.context); }
@@ -34,7 +52,7 @@ export function skyHarness({ width = 1280, height = 900, reduced = false, dpr = 
   globalThis.requestAnimationFrame = fn => { const id = ++nextFrame; frames.set(id, fn); return id; };
   globalThis.cancelAnimationFrame = id => frames.delete(id);
   return { canvas, media, contexts, frames,
-    advance(ms) { now += ms; for(const c of contexts)c.commands.length=0; const pending = [...frames.values()]; frames.clear(); for (const fn of pending) fn(now); },
+    advance(ms) { now += ms; for(const c of contexts.slice(0,2))c.ops.length=0; const pending = [...frames.values()]; frames.clear(); for (const fn of pending) fn(now); },
     frameAt(ms,scene) { now=ms; scene._animate(ms);scene._render(ms/1000,0); },
     changeMotion(value) { media.matches = value; for (const cb of media.listeners) cb(); },
     svg(scene) {

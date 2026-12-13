@@ -1,22 +1,39 @@
-import { PLANE_SPRITE, PLANE_PALETTE } from './art.js';
+import { PLANE_SPRITE, PLANE_PALETTE } from './art.js?v=alpen-1';
+import {paintValley,paintSkies} from './scenery.js?v=alpen-1';
 
 const ease=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
 const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
 const ACTION_MS={takeoff:1400,ascend:1400,recover:1400,stall:1100,crash:2600};
 const CRASH_IMPACT=.83;
 const MAX_FLIGHT_PARTICLES=96;
-const MIX_SKIES=[{top:[115,183,201],horizon:[192,220,213]},{top:[76,100,158],horizon:[218,150,164]},{top:[15,28,64],horizon:[36,58,102]}];
+const MIX_SKIES=[
+  {top:[92,177,212],horizon:[255,232,186]},
+  {top:[69,79,148],horizon:[255,153,119]},
+  {top:[11,21,56],horizon:[56,87,143]}
+];
+const NIGHT_SKIES=[
+  {top:[15,31,70],horizon:[81,117,166]},
+  {top:[26,27,73],horizon:[156,99,148]},
+  {top:[7,15,41],horizon:[31,57,105]}
+];
 const mixZone=altitude=>altitude>=6000?2:altitude>=3000?1:0;
 const SKY_ZONE_MS=700;
-const SKY_STOPS=[[0,[115,183,201]],[2500,[86,146,181]],[7000,[58,104,151]],[14000,[36,62,109]],[26000,[19,33,71]],[50000,[10,20,47]]];
-// Compile the fixed sprite once instead of scanning its transparent pixels on
-// every frame. Canvas drawing stays identical to the original pixel artwork.
-const PLANE_RUNS=[];
-for(let y=0;y<PLANE_SPRITE.length;y++)for(let x=0;x<48;){
-  const color=PLANE_PALETTE[PLANE_SPRITE[y][x]];
-  if(!color){x++;continue;}
-  let end=x+1;while(end<48&&PLANE_SPRITE[y][end]===PLANE_SPRITE[y][x])end++;
-  PLANE_RUNS.push({x:x-24,y:y-11,width:end-x,color});x=end;
+
+// Composite the biplane before rotating it. This keeps fractional scales
+// crisp and prevents seams between the wing and fuselage during a bank.
+function paintAircraft(){
+  const sprite=document.createElement('canvas');
+  sprite.width=48;sprite.height=PLANE_SPRITE.length;
+  const g=sprite.getContext('2d');
+  for(const [y,row] of PLANE_SPRITE.entries()){
+    for(let x=0;x<row.length;x++){
+      const color=PLANE_PALETTE[row[x]];
+      if(!color)continue;
+      g.fillStyle=color;
+      g.fillRect(x,y,1,1);
+    }
+  }
+  return sprite;
 }
 /** A procedural pixel world: ascent moves clouds and landscape down the screen. */
 export class FlightScene {
@@ -27,6 +44,8 @@ export class FlightScene {
     if(!this.ctx||!this.g)throw new Error('Canvas 2D is unavailable.');
     canvas.setAttribute('aria-hidden','true');canvas.style.imageRendering='pixelated';
     this.motion=window.matchMedia('(prefers-reduced-motion: reduce)');this.reduced=this.motion.matches;
+    this.night=false;this.light=[1,0,0];this.skies=paintSkies();this.aircraft=paintAircraft();
+    this.cloudDrift=0;this.slipstream=0;this.runwayDistance=0;
     this.course='';this.skyZone=0;this.skyWeights=[1,0,0];this.skyZoneTween=null;this.skyStyleVersion=0;
     this.mode='home';this.altitude=0;this.targetAltitude=0;this.visualAltitude=0;
     this.speed=0;this.targetSpeed=0;this.climb=0;this.takeoffP=0;this.crashP=0;
@@ -49,6 +68,11 @@ export class FlightScene {
       const velocity=dt?Math.max(0,this.altitude-previous)/dt:0;
       this.climb+=(Math.min(1,velocity/1000)-this.climb)*Math.min(1,dt*6);
       this.speed+=(this.targetSpeed-this.speed)*Math.min(1,dt*3);
+      // Integrate velocity. Multiplying the entire flight time by a new
+      // speed makes the clouds jump when a streak or a boost changes.
+      this.cloudDrift+=dt*this.speed*8;
+      this.slipstream+=dt*(this.boostUntil>this.time?65:12+this.speed*25);
+      if(this.mode==='flying')this.runwayDistance+=dt*(this.action?.type==='takeoff'?this.takeoffP*55:12+this.speed*12);
       this.time+=dt;this._render(this.time,dt);if(!this.dead&&!this.reduced)this.frame=requestAnimationFrame(this._tick);
     };
     window.addEventListener('resize',this._onResize,{passive:true});this.motion.addEventListener?.('change',this._onMotion);
@@ -63,8 +87,13 @@ export class FlightScene {
     if(width===this.cssWidth&&height===this.cssHeight&&pixelRatio===this.pixelRatio)return;
     this.pixelRatio=pixelRatio;
     this.cssWidth=width;this.cssHeight=height;this.w=Math.max(100,Math.ceil(width/3));this.h=Math.max(120,Math.ceil(height/3));
-    this.buffer.width=this.w;this.buffer.height=this.h;this.canvas.width=Math.round(width*pixelRatio);this.canvas.height=Math.round(height*pixelRatio);
+    this.valley=null;this.buffer.width=this.w;this.buffer.height=this.h;this.canvas.width=Math.round(width*pixelRatio);this.canvas.height=Math.round(height*pixelRatio);
     this.ctx.imageSmoothingEnabled=this.g.imageSmoothingEnabled=false;this._render(this.reduced?0:this.time,0);
+  }
+  setNight(night){
+    if(this.dead||this.night===night)return;
+    this.night=night;this.valley=null;this.skyBands=null;
+    this._render(this.reduced?0:this.time,0);
   }
   /** Match the answering plane to the responsive panel's free sky band.
    * centerY and full sprite width are CSS pixels, independent of canvas DPR.
@@ -190,12 +219,12 @@ export class FlightScene {
   }
   reset(){
     if(this.dead)return;this._settleAction();this._settleView();this.mode='home';this.flightView='home';this.maneuverLift=0;
-    this.altitude=this.targetAltitude=0;this.altitudeTween=null;this.skyZone=0;this.skyWeights[0]=1;this.skyWeights[1]=this.skyWeights[2]=0;this.skyZoneTween=null;this.skyStyleVersion++;this.takeoffP=this.crashP=this.climb=0;
+    this.altitude=this.targetAltitude=0;this.altitudeTween=null;this.skyZone=0;this.skyWeights[0]=1;this.skyWeights[1]=this.skyWeights[2]=0;this.skyZoneTween=null;this.skyStyleVersion++;this.runwayDistance=0;this.takeoffP=this.crashP=this.climb=0;
     this.danger=this.staticStall=this.stallLevel=0;this.stallP=this.recoverP=this.ascendP=1;this.speed=this.targetSpeed=0;
     this.boostUntil=this.recoveryFxUntil=0;this.lastPlanePose=this.crashOrigin=this.takeoffOrigin=null;this.particles.length=0;this._render(this.reduced?0:this.time,0);
   }
   destroy(){
-    if(this.dead)return;this.dead=true;cancelAnimationFrame(this.frame);this._settleAction();this._settleView();window.removeEventListener('resize',this._onResize);this.motion.removeEventListener?.('change',this._onMotion);this.observer?.disconnect();this.particles.length=0;this.recoveryFxUntil=0;this.buffer.width=this.buffer.height=1;
+    if(this.dead)return;this.dead=true;cancelAnimationFrame(this.frame);this._settleAction();this._settleView();window.removeEventListener('resize',this._onResize);this.motion.removeEventListener?.('change',this._onMotion);this.observer?.disconnect();this.particles.length=0;this.recoveryFxUntil=0;this.valley=this.skies=this.aircraft=null;this.buffer.width=this.buffer.height=1;
   }
   _beginAction(type,origin){
     const anchor=this._flightAnchor(),bob=this.reduced?0:this._cssY(Math.sin(this.time*1.9)*3);
@@ -225,17 +254,23 @@ export class FlightScene {
   _random(seed){let n=Math.imul((seed|0)^0x9e3779b9,1597334677);n=Math.imul(n^n>>>16,2246822507);return((n^n>>>13)>>>0)/4294967296;}
   _rect(x,y,w,h,color){if(w<=0||h<=0)return;this.g.fillStyle=color;this.g.fillRect(Math.round(x),Math.round(y),Math.ceil(w),Math.ceil(h));}
   _poly(points,color){const g=this.g;g.fillStyle=color;g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(Math.round(x),Math.round(y)):g.moveTo(Math.round(x),Math.round(y)));g.closePath();g.fill();}
-  _mix(a,b,p){return a.map((n,i)=>Math.round(n+(b[i]-n)*clamp(p,0,1)));}
+  _lighting(height){
+    if(this._mixSkyEnabled())return this.skyWeights;
+    // Outside the Mix, sunset arrives gradually with altitude.
+    const dusk=clamp(height/8500,0,1),night=clamp((height-8500)/9500,0,1);
+    this.light[0]=1-dusk;this.light[1]=dusk-night;this.light[2]=night;
+    return this.light;
+  }
   _skyColor(altitude,y){
-    if(this._mixSkyEnabled()){
-      const rgb=[0,0,0];
-      for(let zone=0;zone<3;zone++)for(let channel=0;channel<3;channel++){
-        const sky=MIX_SKIES[zone];rgb[channel]+=(sky.top[channel]+(sky.horizon[channel]-sky.top[channel])*y*.65)*this.skyWeights[zone];
-      }
-      return 'rgb('+rgb.map(Math.round).join(',')+')';
+    const weights=this._lighting(altitude),palette=this.night?NIGHT_SKIES:MIX_SKIES;
+    const horizon=clamp(y/(.53+.47*clamp(altitude/2000,0,1)),0,1);
+    const rgb=[0,0,0];
+    for(let i=0;i<3;i++){
+      if(!weights[i])continue;
+      const {top,horizon:bottom}=palette[i];
+      for(let j=0;j<3;j++)rgb[j]+=(top[j]+(bottom[j]-top[j])*horizon*horizon)*weights[i];
     }
-    let a=SKY_STOPS[0],b=SKY_STOPS.at(-1);for(let i=1;i<SKY_STOPS.length;i++){b=SKY_STOPS[i];if(altitude<=b[0])break;a=b;}
-    const base=this._mix(a[1],b[1],(altitude-a[0])/Math.max(1,b[0]-a[0]));return 'rgb('+this._mix(base,[192,220,213],Math.max(0,1-altitude/11000)*y*.5).join(',')+')';
+    return 'rgb('+rgb.map(Math.round).join(',')+')';
   }
   _render(time,dt){
     if(this.dead||!this.w)return;const g=this.g,w=this.w,h=this.h;g.globalAlpha=1;
@@ -243,68 +278,140 @@ export class FlightScene {
     const takingOff=this.action?.type==='takeoff',flightHeight=this.altitude+(this.mode==='flying'?350*this.takeoffP:0);
     this.visualAltitude=crash?Math.max(0,(this.crashFrom||this.altitude)*(1-ease(Math.min(1,this.crashP/.74)))):takingOff?this.takeoffWorldFrom+(this.altitude+350-this.takeoffWorldFrom)*this.takeoffP:flightHeight;
     this.camera=this.visualAltitude*h/2200;
-    // Start controls begin below 56%; keep the runway and parked plane above them.
-    const groundBase=this.mode==='home'?.52:this.mode==='flying'?.52+.25*this.takeoffP:.77;
-    this.groundY=h*groundBase+this.camera;
+    const home=this._viewAnchor('home'),parked=home.y+11*home.scale;
+    const lift=this.mode==='home'?0:crash?1:this.takeoffP;
+    this.groundY=parked+(.77*h-parked)*lift+this.camera;
     this._syncSkyZone(performance.now());
     const skyAltitude=Math.round(this.visualAltitude),styleKey=this._mixSkyEnabled()?this.skyStyleVersion:-1;
-    if(this.skyAltitude!==skyAltitude||this.skyHeight!==h||this.skyStyleKey!==styleKey){
+    if(!this.skyBands||this.skyAltitude!==skyAltitude||this.skyHeight!==h||this.skyStyleKey!==styleKey){
       this.skyAltitude=skyAltitude;this.skyHeight=h;this.skyStyleKey=styleKey;this.skyBands=[];
-      for(let y=0;y<h;y+=8)this.skyBands.push({y,color:this._skyColor(skyAltitude,y/h)});
+      for(let y=0;y<h;y+=4)this.skyBands.push({y,color:this._skyColor(skyAltitude,y/h)});
     }
-    for(const band of this.skyBands)this._rect(0,band.y,w,9,band.color);
-    this._stars(time);this._sun(time);this._clouds(time);
-    if(this.groundY<h+70)this._landscape(time);
+    for(const band of this.skyBands)this._rect(0,band.y,w,4,band.color);
+    const light=this._lighting(skyAltitude);
+    this._stars(light);this._sun(light);this._clouds(time,light);
     const pose=this._planePose(time);
+    this._landscape(time,parked,pose);
     this._trails(time,pose);this._flightAura(time,pose);this._plane(time,pose);this._effects(dt,time,pose);
     if(crash&&this.crashP>=CRASH_IMPACT)this._impact(time);
     this.ctx.imageSmoothingEnabled=false;this.ctx.drawImage(this.buffer,0,0,w,h,0,0,this.canvas.width,this.canvas.height);
   }
-  _stars(time){
-    const strength=this._mixSkyEnabled()?this.skyWeights[1]*.08+this.skyWeights[2]*.92:clamp((this.visualAltitude-5500)/11000,0,1);if(!strength)return;this.g.globalAlpha=strength;
+  _stars(light){
+    const strength=this.night?.78:light[1]*.08+light[2]*.92;if(!strength)return;this.g.globalAlpha=strength;
     for(let i=0;i<65;i++){const x=this._random(i+313)*this.w,y=((this._random(i+417)*this.h+this.visualAltitude*.002*(.4+this._random(i+215)))%this.h+this.h)%this.h;this._rect(x,y,i%13===0?2:1,1,i%4?'#b4cddd':'#f5e6bd');if(i%13===0)this._rect(x+1,y-1,1,3,'#d7e3dc');}
-    if(this.visualAltitude>21000){this.g.globalAlpha=strength*.16;this._poly([[0,this.h*.26],[this.w*.42,this.h*.1],[this.w,this.h*.25],[this.w,this.h*.3],[this.w*.4,this.h*.18],[0,this.h*.33]],'#a99aca');}
+    if(this.visualAltitude>21000){this.g.globalAlpha=strength*.16*clamp((this.visualAltitude-21000)/3000,0,1);this._poly([[0,this.h*.26],[this.w*.42,this.h*.1],[this.w,this.h*.25],[this.w,this.h*.3],[this.w*.4,this.h*.18],[0,this.h*.33]],'#a99aca');}
     this.g.globalAlpha=1;
   }
-  _sun(time){
-    const alpha=this._mixSkyEnabled()?this.skyWeights[0]+this.skyWeights[1]*.7+this.skyWeights[2]*.08:clamp(1-this.visualAltitude/14000,0,1);if(!alpha)return;this.g.globalAlpha=alpha;const x=this.w*.81,y=this.h*.19+this.camera*.05;
-    this._rect(x-12,y-7,24,14,'#f4d9aa');this._rect(x-8,y-11,16,22,'#f4d9aa');this._rect(x-4,y-13,8,26,'#f4d9aa');this._rect(x-7,y-6,14,11,'#fbeac2');this.g.globalAlpha=1;
+  _sun(light){
+    const g=this.g,w=this.w,h=this.h,portrait=w<180;
+    const x=Math.round(w*(portrait?.878:.825));
+    const y=Math.round(h*(portrait?.25:.198)+Math.min(h*.11,this.camera*.035)+light[1]*h*.13);
+    const size=portrait?57:81;
+    for(let i=0;i<3;i++){
+      if(this.night&&i!==2)continue;
+      g.globalAlpha=this.night?1:light[i];
+      if(g.globalAlpha)g.drawImage(this.skies.bodies[i],x-(size>>1),y-(size>>1),size,size);
+    }
+    g.globalAlpha=1;
   }
-  _cloud(x,y,size,color='#d4e9df',shadow='#9fc8cf'){
-    this._rect(x,y,size,5,shadow);this._rect(x+size*.08,y-4,size*.82,7,color);this._rect(x+size*.2,y-8,size*.56,7,color);this._rect(x+size*.39,y-11,size*.25,6,color);this._rect(x+size*.64,y-5,size*.24,5,'#e3eee2');
-  }
-  _clouds(time){
-    const altitude=this.visualAltitude,w=this.w,h=this.h;
+  _clouds(time,light){
+    const altitude=this.visualAltitude,w=this.w,h=this.h,g=this.g;
     for(let layer=0;layer<3;layer++){
-      const spacing=500+layer*180,base=Math.floor(altitude/spacing),parallax=.55+layer*.23;
-      for(let level=base-3;level<=base+4;level++){
+      const spacing=500+layer*180,parallax=.55+layer*.23;
+      const scale=h/2200*parallax;
+      // Include every cloud which could touch the viewport. A fixed number
+      // of levels clips the slowest layer when a new level enters from above.
+      const first=Math.floor((altitude-(h*.33+30)/scale)/spacing)-1;
+      const last=Math.ceil((altitude+(h*.67+30)/scale)/spacing);
+      for(let level=first;level<=last;level++){
         const seed=level*19+layer*131,worldAltitude=(level+.35+this._random(seed+104)*.4)*spacing;
-        const y=h*.67+(altitude-worldAltitude)*h/2200*parallax;
-        if(y<-25||y>h+25)continue;
-        const width=20+this._random(seed+208)*32,x=((this._random(seed+317)*(w+80)-time*(1.8+layer*2.5+this.speed*8))%(w+80)+(w+80))%(w+80)-40;
-        this.g.globalAlpha=(this._mixSkyEnabled()?this.skyWeights[0]+this.skyWeights[1]*.7+this.skyWeights[2]*.25:clamp(1-altitude/19000,.09,1))*(layer===0?.4:layer===1?.6:.85);
-        this._cloud(x,y,width,layer===0?'#b7d6d5':'#d4e9df',layer===0?'#91b9c8':'#a2c7cc');
+        const y=Math.round(h*.67+(altitude-worldAltitude)*scale);
+        if(y<-4||y>h+28)continue;
+        const shape=Math.floor(this._random(seed+15)*3);
+        const sprite=this.skies.clouds[0][shape];
+        const factor=(.65+layer*.23)*(.8+this._random(seed+208)*.55);
+        const width=Math.round(sprite.width*factor),height=Math.round(sprite.height*factor);
+        const span=w+width+4,drift=time*(1.8+layer*2.5)+this.cloudDrift;
+        const x=Math.round(((this._random(seed+317)*span-drift)%span+span)%span)-width-2;
+        const alpha=(layer===0?.37:layer===1?.64:.91)*(this.night?.56:1-.56*light[2]);
+        for(let i=0;i<3;i++){
+          const amount=this.night?Number(i===2):light[i];
+          if(amount<.001)continue;
+          g.globalAlpha=alpha*amount;
+          g.drawImage(this.skies.clouds[i][shape],x,y-height+3,width,height);
+        }
       }
     }
-    this.g.globalAlpha=1;
+    g.globalAlpha=1;
   }
-  _landscape(time){
-    const w=this.w,h=this.h,ground=this.groundY;
-    this._poly([[0,ground-13],[0,ground-45],[w*.12,ground-69],[w*.23,ground-44],[w*.35,ground-91],[w*.48,ground-43],[w*.61,ground-70],[w*.74,ground-35],[w*.9,ground-61],[w,ground-30],[w,ground]],'#779ca8');
-    this._poly([[w*.26,ground-72],[w*.35,ground-91],[w*.42,ground-69],[w*.35,ground-74],[w*.32,ground-68]],'#c8d8d0');
-    for(let i=0;i<16;i++){const x=i*w/16,building=8+this._random(i+99)*19;this._rect(x,ground-building,w/18,building,'#608b9d');if(i%2===0)this._rect(x+2,ground-building+4,2,2,'#c5d9ca');}
-    this._rect(0,ground,w,h-ground,'#637e85');this._rect(0,ground+4,w,11,'#b6b7a0');this._rect(0,ground+16,w,20,'#455d70');this._rect(0,ground+17,w,1,'#d0dac4');this._rect(0,ground+34,w,1,'#96b0b2');
-    const shift=this.mode==='home'?time*2:time*(6+this.speed*12);
-    for(let i=-1;i<w/25+1;i++)this._rect(i*25-((shift%25)+25)%25,ground+25,12,2,'#d9d7b4');
-    this._rect(0,ground+37,w,h-ground,'#628f82');
-    for(let i=0;i<18;i++){const x=this._random(i+731)*w,y=ground+40+this._random(i+881)*60;this._rect(x,y,3,1,i%2?'#82a191':'#527b78');}
-    // A tiny windsock supplies scale and a direction for the takeoff.
-    const sx=w*.13,sy=ground+2;this._rect(sx,sy-24,1,24,'#315d71');this._rect(sx+1,sy-24,8,3,'#f09c9d');this._rect(sx+9,sy-23,5,3,'#efcead');this._rect(sx+14,sy-22,4,2,'#f09c9d');
+  _landscape(time,parked,plane){
+    const w=this.w,h=this.h,g=this.g,ground=Math.round(this.groundY);
+    const travel=this.groundY-parked;
+    const peaksY=Math.round(parked+travel*.36);
+    if(peaksY>h+115)return;
+    const {peaks,woods,field,grass}=this.valley??=paintValley(w,h,this.night,this._random);
+    // The lake between the ridges only becomes visible as the plane climbs.
+    const woodsY=Math.round(parked+travel*.65);
+    const ridgeTop=peaksY-peaks.height;
+    const treesTop=woodsY-woods.height;
+    if(ridgeTop<h){
+      g.drawImage(peaks,0,ridgeTop);
+      this._rect(0,peaksY,w,h-peaksY,this.night?'#425d89':'#83b6ca');
+      const water=Math.min(woodsY-peaksY,h-peaksY);
+      if(water>0){
+        const glint=this.night?'#7798be':'#d6e4db';
+        for(let i=0;i<36;i++){
+          const dy=this._random(i+61)*h*.22;
+          if(dy>=water)continue;
+          const offset=this.reduced?0:Math.round(Math.sin(time*1.1+i)*1.5);
+          this._rect(w*this._random(i+45)+offset,peaksY+dy,2+i%8,1,glint);
+        }
+      }
+    }
+    if(treesTop<h){
+      g.drawImage(woods,0,treesTop);
+      this._rect(0,woodsY,w,h-woodsY,this.night?'#1b304a':'#386876');
+    }
+    if(ground>h+field.height)return;
+    g.drawImage(field,0,ground-field.height);
+    // Windsock ripples in short steps. The painted mast stays anchored.
+    const sx=Math.round(w*.79),sy=ground-5;
+    this._rect(sx,sy-22,1,22,'#22435e');
+    this._rect(sx-1,sy-23,3,2,'#ffb475');
+    for(let i=0;i<5;i++){
+      const dy=this.reduced?0:Math.round(Math.sin(time*3-i*.84)*i*.39);
+      this._rect(sx+1+i*3,sy-21+Math.floor(i*.75)+dy,3,5-Math.floor(i*.6),i%2?'#fff1c6':'#f67d69');
+    }
+    const distance=this.runwayDistance;
+    this._rect(0,ground,w,22,this.night?'#273452':'#475e73');
+    this._rect(0,ground,w,1,this.night?'#788dae':'#cad4c5');
+    this._rect(0,ground+19,w,1,'#8ba0ad');
+    for(let x=-Math.round(distance%33);x<w;x+=33){
+      this._rect(x,ground+9,17,2,this.night?'#8295b4':'#e6dfbb');
+      this._rect(x,ground+17,3,1,'#ffdc96');
+      if(this.night){
+        g.globalAlpha=.18;
+        this._rect(x-2,ground+16,7,3,'#ffb963');
+        g.globalAlpha=1;
+      }
+    }
+    if(ground+21<h){
+      g.drawImage(grass,0,ground+21);
+      this._rect(0,ground+21+grass.height,w,h,this.night?'#0e1e35':'#204150');
+    }
+    // Contact shadow separates from the tires as the aircraft lifts.
+    const clearance=Math.max(0,ground-plane.y-11*plane.scale);
+    if(this.mode!=='crashed'&&clearance<40){
+      const size=(1-clearance/40)*plane.scale;
+      g.globalAlpha=.44*size;
+      this._rect(plane.x-size*19,ground,32*size,2,'#0e253a');
+      g.globalAlpha=1;
+    }
   }
   _cssY(pixels){return pixels*this.h/this.cssHeight;}
   _cssX(pixels){return pixels*this.w/this.cssWidth;}
   _viewAnchor(view){
-    if(view==='home')return{x:this.w*.5,y:this.h*.48,scale:this.cssWidth<550?.75:1};
+    if(view==='home')return{x:this.w*.5,y:this.h*.48,scale:this.cssWidth<550||this.cssHeight<720?1:1.5};
     if(view==='showcase')return{x:this.w*.5,y:this.h*.38,scale:this.cssWidth<550?1.3:1.65};
     if(this.questionLayout)return{x:this.w*.5,y:this._cssY(clamp(this.questionLayout.centerY,24,Math.max(24,this.cssHeight-24))),scale:this._cssX(this.questionLayout.size)/48};
     return{x:this.w*.5,y:this._cssY(Math.min(180,this.cssHeight*.3)),scale:this.cssWidth<550?.78:.9};
@@ -350,8 +457,8 @@ export class FlightScene {
     if(this.mode==='crashed'&&this.crashP>=CRASH_IMPACT)return;
     const g=this.g,shake=this.mode==='crashed'&&this.crashP<.13&&!this.reduced?this._cssX(Math.sin(time*24)*5):0;
     g.save();g.translate(Math.round(p.x+shake),Math.round(p.y));g.rotate(p.tilt);g.scale(p.scale,p.scale);
-    for(const run of PLANE_RUNS)this._rect(run.x,run.y,run.width,1,run.color);
-    if(this.mode!=='crashed'&&!this.reduced){g.globalAlpha=.65;this._rect(14,Math.floor(time*14)%2?-5:-8,1,12,'#e4efdf');g.globalAlpha=1;}
+    g.drawImage(this.aircraft,-24,-11);
+    if(this.mode!=='crashed'&&!this.reduced){g.globalAlpha=.65;this._rect(16,Math.floor(time*14)%2?-5:-8,1,12,'#e4efdf');g.globalAlpha=1;}
     g.restore();
   }
   _trails(time,p=this._planePose(time)){
@@ -369,7 +476,7 @@ export class FlightScene {
     }
     if(this.mode!=='flying')return;this.g.globalAlpha=.18;
     const boost=this.boostUntil>time,recovering=this.recoveryFxUntil>time;
-    for(let i=0;i<(boost?9:5);i++){const length=(boost?24:12)+i*4,wind=((time*(boost?65:12+this.speed*25)+i*21)%100);this._rect(p.x-25-wind,p.y+(i-(boost?4:2))*4,length,1,recovering?'#a1ecd7':boost?'#f8e3ac':i%2?'#e0eee0':'#aacbd4');}
+    for(let i=0;i<(boost?9:5);i++){const length=(boost?24:12)+i*4,wind=((this.slipstream+i*21)%100);this._rect(p.x-25-wind,p.y+(i-(boost?4:2))*4,length,1,recovering?'#a1ecd7':boost?'#f8e3ac':i%2?'#e0eee0':'#aacbd4');}
     this.g.globalAlpha=1;
   }
   /** A local low-contrast aura fits inside the protected aircraft band. */

@@ -18,6 +18,7 @@ function query(selector){const id=selector.replace(/^#/,'');if(!elements.has(id)
 const body=new Element('body'),storage=new Map();
 class Scene {
   constructor(){this.calls=[];scenes.push(this);}
+  setNight(on){this.calls.push(['night',on]);}
   setMode(mode){this.calls.push(['mode',mode]);}
   setCourse(course){this.calls.push(['course',course]);}
   setFlightView(view){this.calls.push(['flightView',view]);return Promise.resolve();}

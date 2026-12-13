@@ -1,14 +1,13 @@
 /* Höhenflug keeps the original pixel interface, with a new sky and flight controls. */
-#sky-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-3;pointer-events:none;image-rendering:pixelated;transition:filter .6s ease}
-body.dark #sky-canvas{filter:brightness(.65) saturate(.88)}
-body.in-flight.dark #sky-canvas,body.in-dive.dark #sky-canvas{filter:brightness(.79) saturate(.92)}
+#sky-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-3;pointer-events:none;image-rendering:pixelated}
+
 body[data-screen="question"] .footer,body[data-screen="feedback"] .footer,body[data-screen="crash"] .footer,body[data-screen="descent"] .footer,body[data-screen="intro"] .footer{display:none}
 .flight-home{min-height:100svh;min-height:100dvh}
 .flight-home .home-heading{top:6vh;left:24px;right:24px}
-.flight-home .home-heading .edition{font-size:12px;letter-spacing:.2em;margin-bottom:14px;color:#315f74}
+.flight-home .home-heading .edition{font-size:12px;letter-spacing:.2em;margin-bottom:14px;color:#193e57}
 .flight-home .home-heading h1{font-size:clamp(5.8rem,9vw,7.5rem);line-height:.79;letter-spacing:.075em;margin-bottom:20px;white-space:normal}
 .flight-home .home-heading h1 br{display:block}
-.flight-home .home-heading .tagline{font-size:14px;line-height:1.65;max-width:620px;margin:0 auto;color:#31576d}
+.flight-home .home-heading .tagline{font-size:14px;line-height:1.65;max-width:620px;margin:0 auto;color:#173b54}
 .flight-home .home-bottom{top:58%;width:min(700px,calc(100% - 64px))}
 .flight-home .home-bottom .primary{min-height:65px;font-size:1.8rem;letter-spacing:.08em;margin-top:17px}
 .flight-home .home-meta{margin-top:17px;gap:18px;justify-content:center;font-size:12px;line-height:1.6}
@@ -324,7 +323,7 @@ body:has(.flight-home.updated-home) .footer{position:relative;left:auto;right:au
 .daily-state.finished,.daily-state[data-state="finished"],.daily-launch.finished .daily-state,.daily-launch[data-state="finished"] .daily-state{color:#aed9c7}
 .daily-launch.active,.daily-launch[data-state="active"]{border-color:#b3a575}
 .daily-launch.finished,.daily-launch[data-state="finished"]{border-color:#659b92}
-.mode-section-label{font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:1.7;letter-spacing:.12em;color:#92b2c5;text-align:left;padding-left:2px;margin:0 0 11px}
+.mode-section-label{font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:1.7;letter-spacing:.12em;color:#e1f3ee;text-shadow:1px 2px 0 #092236;text-align:left;padding-left:2px;margin:0 0 11px}
 .updated-home .mode-picker{margin-top:0}
 .updated-home .home-meta{font-size:12px;line-height:1.75;gap:11px 18px;justify-content:center}
 .updated-home .resume-link{font-size:12px;line-height:1.8;display:table;margin:15px auto 0;max-width:100%;text-align:center;padding:4px 0}
@@ -429,9 +428,9 @@ body:has(.flight-home.updated-home) .footer{position:relative;left:auto;right:au
 /* Keep the enlarged station in normal flow, so translated copy and resumed flights
    can add height without ever crossing the legal footer. The top spacer leaves
    the parked aircraft visible at its existing viewport position. */
-.flight-home.updated-home .home-bottom{position:relative;left:auto;top:auto;transform:none;translate:none;margin:0 auto;padding-top:max(470px,52svh);padding-bottom:28px}
-@media(min-height:1000px){.flight-home.updated-home .home-bottom{padding-top:53svh}}
-@media(max-width:640px){.flight-home.updated-home .home-bottom{top:auto;left:auto;padding-top:470px;position:relative;margin:0 auto;transform:none;translate:none}}
+.flight-home.updated-home .home-bottom{position:relative;left:auto;top:auto;transform:none;translate:none;margin:0 auto;padding-top:max(470px,calc(48svh + 72px));padding-bottom:28px}
+
+@media(max-width:640px){.flight-home.updated-home .home-bottom{top:auto;left:auto;padding-top:max(470px,calc(48svh + 56px));position:relative;margin:0 auto;transform:none;translate:none}}
 @media(max-width:640px) and (max-height:720px){.flight-home.updated-home .home-bottom{top:auto;padding-top:max(380px,calc(48svh + 60px))}}
 body:has(.flight-game.recovering) #hud-condition{color:var(--gold)}
 body:has(.flight-game .recovery-banner.danger) #hud-condition,body:has(.flight-game .recovery-banner.last-chance) #hud-condition,body:has(.flight-game .recovery-banner[data-level="2"]) #hud-condition{color:#ffafbd}
@@ -772,3 +771,21 @@ body[data-screen="feedback"] #hud-condition{position:absolute;width:1px;height:1
 .learning-kicker .error-reserve-badge{margin-bottom:0}
 .maneuver-reserve{color:var(--gold);font-size:14px;line-height:1.6}
 .flight-game.recovering .recovery-banner{border-left-width:4px;box-shadow:0 0 18px #f5db8318}
+
+/* Keep the alpine skyline and the plane clear of the title on short screens. */
+@media(max-height:820px) and (min-width:641px){
+ .flight-home.updated-home .home-heading{top:4.5svh}
+ .flight-home.updated-home .home-heading h1{font-size:clamp(3.6rem,11svh,5.5rem);margin-bottom:13px}
+}
+@media(max-height:760px) and (max-width:640px){
+ .flight-home.updated-home .home-heading{top:max(54px,7svh)}
+ .flight-home.updated-home .home-heading h1{font-size:clamp(3.1rem,9svh,4rem);margin-bottom:13px}
+}
+@media(max-height:600px){
+ .flight-home.updated-home .home-heading .tagline{display:none}
+}
+@media(max-height:480px){
+ .flight-home.updated-home .home-heading .edition{display:none}
+ .flight-home.updated-home .home-heading h1{font-size:clamp(2rem,12svh,3.8rem)}
+ .flight-home.updated-home .home-heading{top:6svh}
+}

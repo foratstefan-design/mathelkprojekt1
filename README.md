@@ -67,6 +67,7 @@ public/
   base.css                Gemeinsame responsive Bedienelemente
   style.css               Pixel-Flugoberfläche und Antwortmöglichkeiten
   sky.js                  Eigene Pixel-Flugwelt und Animationen
+  scenery.js              Bergtal, Tower, Wolken und Himmelskörper
   art.js                  Eigene Flugzeug- und Figurenillustrationen
 lib/
   questions.js            Gemeinsamer Fragenkatalog
@@ -242,6 +243,10 @@ GitHub-Repository: [foratstefan-design/mathelkprojekt1](https://github.com/forat
 
 Die aktive Frage nutzt die sichtbare Browserhöhe (`visualViewport` auf iPad/Safari) und bis zu drei Abstandsstufen. Frage, vier Antworten und Timer bleiben auf typischen Tablet-Ansichten gemeinsam sichtbar; Antworten bleiben mindestens 16 CSS-Pixel groß. Extrem lange Texte und vergrößerte Schrift dürfen weiterhin natürlich scrollen. Größenwechsel ändern weder die Aufgabe noch ihre Frist. Lernkarten sind absichtlich ohne Zeitdruck scrollbar.
 
-Die gewählte Antwort und der Weiterflug zeigen sofort einen Übertragungszustand. Der Countdown schreibt seine Zehntelsekunden höchstens zehnmal pro Sekunde ins DOM. Die Canvas-Zeichenfläche verwendet höchstens DPR 1,5; kompilierte Sprite-Zeilen und zwischengespeicherte Himmelsfarben reduzieren Zeichenarbeit. Reduced Motion und alle Steig-, Rettungs- und Absturzphasen bleiben erhalten.
+Die gewählte Antwort und der Weiterflug zeigen sofort einen Übertragungszustand. Der Countdown schreibt seine Zehntelsekunden höchstens zehnmal pro Sekunde ins DOM. Die Canvas-Zeichenfläche verwendet höchstens DPR 1,5. Flugzeug, Landschaftsebenen und Wolken werden als kleine Pixelbilder im Speicher wiederverwendet. Bei reduzierter Bewegung zeigt das Spiel den Endzustand eines Manövers sofort.
+
+Für das Bergtal und die Lichtwechsel haben die Stilbeispiele [16-bit Pixel RPG](https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/pixel-rpg) und [2.5D Pixel Art](https://github.com/lemomo-ai/lemo-opuscar/tree/main/styles/hd-2d) von Lemomo (LemoLab) als Anregung gedient. Alle Grafiken und Animationen sind für Höhenflug in Canvas 2D gezeichnet. Das Spiel lädt dafür keine externen Filme, Bilder oder Bibliotheken.
+
+[Vier Ausschnitte aus der Flugszene bei Tag, Nacht und an beiden Höhengrenzen](qa/alpine-flight.png)
 
 Backend-Leseergebnisse werden ausschließlich innerhalb einer Anfrage wiederverwendet. Im warmen lokalen Test benötigt `/api/next` statt 21 nun 13 SQL-Aufrufe im freien Flug und statt 19 nun 12 im Tagesflug (Auswahlgrenzen können zusätzliche Abfragen erfordern). Die erlaubte GitHub-Pages-Herkunft darf die CORS-Vorabfreigabe 600 Sekunden wiederverwenden. Antworten und Spielstände werden weiterhin nicht öffentlich zwischengespeichert; die erste Antwort wird vor weiteren Datenbank-Lesezugriffen atomar gespeichert. Die tatsächliche Wartezeit hängt weiterhin von Netzwerk und Hosting ab.

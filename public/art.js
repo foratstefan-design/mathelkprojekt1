@@ -1,29 +1,29 @@
 /** Original coral-and-cream pixel biplane; the canvas uses the same sprite. */
 export const PLANE_PALETTE = { '.':null, O:'#183b51', B:'#f38fa8', S:'#cb5d83', H:'#ffd5c7', C:'#fff0ce', W:'#c4eff0', N:'#638ea6', P:'#a9d9d2' };
 export const PLANE_SPRITE = [
-'................................................',
-'....................OOOOOOOOOOOOOO..............',
-'...................OHHHHHHHHHHHHHHO.............',
-'.................OOOCCCCCCCCCCCCCCOOO...........',
-'....................OOOOSOOOOO..................',
-'....OOOO...............OSO...OO..................',
-'....OBBO...............OSO..OWWO.................',
-'....OBBBO..............OSO..OWWO........O........',
-'....OBBBBO..........OOOOSOOOOOOO.......OP.......',
-'....OBBBBBOOOOOOOOOOHHHHHHHHHHHHOO.....OP.......',
-'....OBBBBBBBBBBBBBBBBBBBBBBBBBBBBBOOOOOP.......',
-'...OHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHNO.......',
-'..OCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCNOOO......',
-'...OSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSNO.......',
-'....OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOP.......',
-'............OOOOSOOOOOOOOOOO..........OP.......',
-'..........OHHHHHHHHHHHHHHHHHHO........O........',
-'.........OCCCCCCCCCCCCCCCCCCCCO.................',
-'..........OOOOOOOOOOOOOOOOOOOO..................',
+'...................OOOOOOOOOOOOOOOOO............',
+'..................OBBHCCCCCCCCCCCCBBO...........',
+'................OOCCCCHHHHHHHHHHHHCCCOO.........',
+'..................OOOOOOOOOOOOOOOOOOO...........',
+'...OOOO..............OO...O.....OO.......O......',
+'...OHBBO.............O.O..O.....O.......OP......',
+'...OCBBBO............O..OOOOOO.OO.......OP......',
+'...OBBBBO...........OOOOOWWPNOOOOOO.....OP......',
+'...OBBCBBOOOOOOOOOOOHBBOOWPNNOHHHCCO....OP......',
+'...OBBCCBBBBBBBBBBBBBBBBBOOOOBBBBBBBO...OP......',
+'..OHBBBBBHHHHHHHHHHCCCCHHHHHHHHBBCBBNO..OP......',
+'.OHHHCCCCCCCCCCCCCCCCCCCCCCCCCCBBOOBNOOONOO.....',
+'..OOOSSSBBBBBBBBBBBBBBBBBBBBBBBBBCBBNO..OP......',
+'.....OOOOOSSSSSSSSSSSSSSSSSSSSSSSSSOO...OP......',
+'..........OOOOOOOOOOOOOOOOOOOOOOOOO.....OP......',
+'..............OBBHHHHHHHHHHHHHBO........OP......',
+'............OBBCCCCCCCCCCCCCCCBBBO......OP......',
+'.............OOOOOOOOOOOOOOOOOOOO.......O.......',
 '................OO......OO......................',
-'...............ONNO....ONNO.....................',
-'................OO......OO......................',
-].map(row=>row.padEnd(48,'.').slice(0,48));
+'...............OOOO....OOOO.....................',
+'...............ONPO....ONPO.....................',
+'................OO......OO......................'
+];
 export function plane(className='') {
   const safe=String(className).replace(/[^a-zA-Z0-9 _-]/g,'');
   const rects=[];

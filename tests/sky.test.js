@@ -364,3 +364,59 @@ test('flight particles stay bounded and new effect state clears on reset, motion
     assert.equal(scene.recoveryFxUntil,0);assert.equal(scene.particles.length,0);assert.equal(h.frames.size,0);
   }finally{if(!scene.dead)scene.destroy();h.restore();}
 });
+
+test('takeoff separates the distant peaks, woods and runway without repainting the valley',options,async()=>{
+  for(const [width,height] of [[390,844],[1024,768],[1440,900]]){
+    const h=skyHarness({width,height}),scene=new FlightScene(h.canvas);
+    try{
+      const cached=scene.valley;
+      const top=image=>scene.g.ops.find(op=>op.image===image).matrix[5];
+      const positions=()=>[cached.peaks,cached.woods,cached.field].map(top);
+      const initial=positions();
+      const wheels=scene.lastPlanePose.y+11*scene.lastPlanePose.scale;
+      close(wheels,scene.groundY);
+      assert.ok(scene.g.commands.some(c=>c.color==='#0e253a'),'parked plane has a contact shadow');
+      const launch=scene.takeoff();
+      h.advance(700);
+      const [mountain,forest,field]=positions().map((n,i)=>n-initial[i]);
+      assert.ok(mountain>0&&mountain<forest&&forest<field);
+      assert.equal(scene.valley,cached);
+      assert.ok(!scene.g.commands.some(c=>c.color==='#0e253a'),'shadow fades as wheels leave runway');
+      h.advance(700);await launch;
+      assert.equal(scene.valley,cached);
+    }finally{scene.destroy();h.restore();}
+  }
+});
+
+test('clouds remain continuous when speed changes late in a flight',()=>{
+  const h=skyHarness(),scene=new FlightScene(h.canvas);
+  try{
+    scene.setCourse('mix');ready(scene,3800);
+    const clouds=new Set(scene.skies.clouds[1]);
+    const positions=()=>scene.g.ops.filter(op=>clouds.has(op.image)).map(op=>op.matrix[4]);
+    scene.time=600;h.advance(16);
+    const before=positions();assert.ok(before.length>2);
+    scene.setSpeed(30);h.advance(16);
+    const after=positions();
+    assert.equal(after.length,before.length);
+    assert.ok(after.every((x,i)=>Math.abs(x-before[i])<=1),'no abrupt displacement when the streak changes');
+  }finally{scene.destroy();h.restore();}
+});
+
+test('night setting switches scenery and lighting even on a static reduced-motion frame',()=>{
+  const h=skyHarness({reduced:true}),scene=new FlightScene(h.canvas);
+  try{
+    const original=scene.skyBands[0].color,day=scene.valley;
+    scene.setNight(true);
+    assert.notEqual(scene.skyBands[0].color,original);
+    assert.notEqual(scene.valley,day);
+    const night=scene.valley;
+    scene.setNight(true);assert.equal(scene.valley,night);
+    scene.setCourse('mix');ready(scene,3000);
+    const twilight=scene.skyBands[0].color;
+    scene.setAltitude(6000);assert.notEqual(scene.skyBands[0].color,twilight);
+    scene.reset();assert.equal(scene.night,true);
+    scene.setNight(false);assert.equal(scene.skyBands[0].color,original);
+    assert.equal(h.frames.size,0);
+  }finally{scene.destroy();h.restore();}
+});
